@@ -17,43 +17,43 @@ generated_by: Google Gemini API (scripts/generate_market_news.py)
 2026-11-28
 
 ## 🏢 公司概覽
-Planet Labs PBC（NYSE: PL）隸屬於工業板塊（Industrials），核心業務致力於設計、建造並發射衛星星座，透過線上平台向美國及國際客戶提供高頻次的地理空間數據服務。公司旗下的 SuperDove 衛星群建構了針對地球的常態化掃描網絡，致力於以最高達 3.5 米的地面採樣距離（GSD）解析度實現每日地球成像，並結合公共衛星數據計畫的科研級輻射測量數據；同時，公司擁有 SkySat 與 Pelican 衛星，能針對特定地點提供每日多次的高頻重訪成像，經處理後解析度可達 50 公分，並支援 API 串接調用。此外，Planet Labs 亦拓展了 Tanager 等高光譜成像衛星業務。截至 2026 年 11 月 27 日，公司收盤價為 11.2 美元；2026 年 11 月 28 日市場休市或尚未產生成交收盤數據。
+Planet Labs PBC（NYSE: PL）隸屬於工業板塊（Industrials），核心業務為設計、建造與發射衛星星座，透過線上平台向美國及國際客戶提供高頻次地球空間地理數據。公司旗下擁有 SuperDove 衛星群，做為全天候「地球掃描儀」，旨在以最高達 3.5 米的地面取樣距離（GSD）解析度實現每日地球影像監控，並整合來自公共衛星數據項目的科學級輻射測量數據；同時運營 SkySat 與 Pelican 衛星，針對特定地點提供每日多次重訪拍攝，經處理後解析度可達 50 公分，並支援 API 驅動介面。此外，公司亦提供 Tanager 高光譜衛星等產品，滿足多樣化的遙測與監控需求。截至 2026-11-27 收盤，PL 股價為 11.2 美元。
 
 ---
 
 ## 📝 新聞摘要總覽
-回顧近期圍繞 Planet Labs PBC 的市場資訊，公司在業務擴展與資本市場定價之間呈現明顯的分歧拉鋸。在業務合約層面，公司迎來防務領域的實質進展，宣布擴大與歐洲國防及情報客戶的合約規模，此舉是在既有的 7 位數合約基礎上進一步延伸，標誌著公司在歐洲防務版圖的深化拓展；此外，公司亦贏得歐洲太空總署（ESA）的試點項目，顯示其高頻地理空間與衛星監控技術在主權機構與國際航太防務市場中的持續滲透。
+回顧 2026 年 11 月下旬的市場動態，Planet Labs PBC（PL）展現了高度分歧的營運進展與二級市場情緒。在業務拓展方面，公司於 2026-11-24 正式獲頒並擴展與歐洲國防及情報客戶的合約，該項目建立在既有的七位數美元協議基礎上，進一步深化了 Planet 在歐洲國防體系內的立足點（Footprint）；此外，相關報導亦提及公司近期贏得歐洲太空總署（European Space Agency, ESA）的先導試驗計畫，突顯其在主權與政府國防應用領域的技術黏著度持續提升。
 
-然而，市場盤面反應卻與合約進展形成鮮明反差。據 Benzinga 報導，儘管公司公布了與歐洲國防與情報客戶擴大合約的消息，股價仍回吐漲幅並急跌逼近 52 週低點。市場分析觀點高度分歧：據 24/7 Wall St. 報導，PL 在 2026 年經歷了 45% 的下行回調，但有知名分析師預期後續可能有高達 375% 的上行空間；據 Motley Fool 報導指出，該股已自歷史高點回調 68%；而在長期視角下，據報導其 3 年期累積漲幅曾達 385%，使得部分市場觀點質疑當前價格是否已被充分反映（Fully Priced）。Trefis 則連續發布多篇專題分析，聚焦於探討 PL 股票的持有成本、下一次潛在下跌幅度以及影響股價的核心關鍵日程。
-
-整體而言，投資人正密切注視主權衛星合約（Sovereign Satellite Deal）的兌現節奏，防務端訂單能否有效轉化為整體營運拐點，將是打破目前股價貼近低點沉重氛圍的關鍵。
+然而，合約利多並未在短線上對股價形成有效支撐。據 Bing News 報導，在合約擴展消息公布後，PL 股價迅速回吐週一漲幅，並急跌逼近 52 週低點。市場觀點方面，機構評估出現極大落差：Trefis 發布多篇分析探討 PL 股票的持有效益、潛在下跌幅度及關鍵日程；24/7 Wall St. 指出 PL 在 2026 年經歷 45% 的低迷回檔，但亦有分析師給出大幅反彈預期；Motley Fool 則強調該股已自歷史高點回落 68%，討論當前價位是否具備長線建倉價值。與此同時，部分早期觀點（如 Yahoo Finance 報導）曾提及 PL 經歷 385% 的長期波段反彈後估值或已充分反映。整體而言，市場目前正處於「主權衛星大單等待期」與「地緣防務利多無法抵銷拋售壓力」的矛盾情緒中。
 
 ---
 
 ## 💡 關鍵洞察
-- **防務領域合約黏性增強，歐洲市場成關鍵成長引擎**：公司成功在既有 7 位數合約基礎上擴大歐洲國防與情報合約，並取得歐洲太空總署（ESA）試點項目。這表明主權實體對高頻次地緣情報數據的需求正轉化為增量訂單，或將有助於強化其經常性收入基礎。
-- **好消息引發利多出盡賣壓，市場對短期基本面信心脆弱**：據 Benzinga 報導，合約擴大消息公布後股價反轉大跌逼近 52 週低點。這種「利多不漲反跌」的盤面走勢，顯示市場投資人短期內更聚焦於整體盈利時程、資本支出壓力或成長放緩隱憂，而非單一合約的激勵。
-- **市場評價分歧巨大，極端預期並存**：外部觀點呈現罕見的兩極化現象。據 24/7 Wall St. 報導，有分析師在經歷 45% 的年度回調後喊出 375% 的反彈空間；但同時 Seeking Alpha 等論壇則指出市場仍在苦等下一個大型主權衛星合約落地，且部分機構開始示警股價或已充分定價。
-- **合約兌現與主權級大單為核心催化劑**：Seeking Alpha 標題指出「Waiting On The Next Sovereign Satellite Deal」，顯示市場現階段不再滿足於小規模合約增補，而是高度關注具備規模效應的國家級、政府級大型主權專案能否正式簽約落地。
-- **股價高波動性促使投資人聚焦下行保護與關鍵日程**：Trefis 密集發布針對該股成本結構、潛在下行幅度與重大日程的分析，反映出在股價逼近 52 週低點之際，機構與散戶正審慎評估下檔支撐力道與後續財報或發射日程的風險。
+- **歐洲國防版圖深化鞏固經常性營收**：Planet Labs 擴大與歐洲國防及情報客戶的七位數美元合約，加上獲得歐洲太空總署（ESA）先導試驗，顯示歐洲地緣政治緊張推動了盟國對商業衛星情資的長期需求，有助於奠定穩固的高毛利合約基石。
+- **好消息引發獲利了結，市場反應疲弱**：據 Bing News 報導，在歐洲防務合約擴展公告發布後，股價並未走高，反而回吐先前漲幅並逼近 52 週低點，這反映出投資人對單一中小型防務合約已產生鈍化，短線拋壓與避險情緒佔據主導。
+- **市場聚焦「下一個主權級衛星大單」**：Seeking Alpha 分析指出，市場目前普遍處於等待下一筆大規模主權衛星訂單（Sovereign Satellite Deal）的觀望狀態。在缺乏規模更大、能顯著推動獲利拐點的政府級專案落地前，買盤動能相對受限。
+- **分析機構評價呈現兩極化定價落差**：市場評估出現顯著分歧，24/7 Wall St. 提及有分析師在 45% 回檔後看好潛在倍數漲幅，而 Motley Fool 亦指出股價自高點回檔 68%；然而 Trefis 與部分媒體則持續警示下行風險與充分定價問題，反映基本面與估值模型存在巨大解讀落差。
+- **宏觀與原油市場波動間接牽動產業預算**：雖然 Standard Chartered 的原油市場報告屬於宏觀能源範疇，但大宗商品與能源產業作為商業衛星監控的重要民營客戶端，其資本支出週期的變化可能間接影響商業遙測應用的採購節奏。
 
 ---
 
 ## 📰 近期新聞總覽
 - 2026-11-27 | What Could Planet Labs Stock Cost You? — Trefis
 - 2026-11-27 | What Could Planet Labs Stock Cost You? - Trefis — Google News
-- 2026-11-26 | Standard Chartered: Oil Needs a New Shock to Fall Further — Oilprice.com *(註：宏觀能源新聞，與公司直接營運無關)*
+- 2026-11-26 | Standard Chartered: Oil Needs a New Shock to Fall Further — Oilprice.com
 - 2026-11-26 | Planet Labs: Waiting On The Next Sovereign Satellite Deal (NYSE:PL) - Seeking Alpha — Google News
 - 2026-11-25 | How Big Could Planet Labs Stock's Next Fall Be? — Trefis
-- 2026-11-25 | Planet Labs Stock Nears 52-Week Low - Here's Why - Benzinga — Google News
 - 2026-11-25 | PL Expands European Defense Footprint: A New Growth Opportunity Ahead? — Zacks
 - 2026-11-25 | Planet Labs stock nears 52-week low - here's why — Bing News
+- 2026-11-25 | Planet Labs PBC (PL) Stock Price, News & Analysis - Stock Titan — Google News
 - 2026-11-24 | The Dates That Matter Most For Planet Labs Stock — Trefis
 - 2026-11-24 | Planet Labs Expands Contract With European Defense And Intelligence Customer, Builds On 7-Figure Deal — Stocktwits
 - 2026-11-24 | Planet Labs Gets Contract Expansion With European Defense Customer — MT Newswires
+- 2026-11-24 | $PL - Planet Awarded Contract Expansion with European Defense and Intelligence Customer — X
 - 2026-11-24 | Planet Awarded Contract Expansion with European Defense and Intelligence Customer — Business Wire
 - 2026-11-23 | Planet Labs 45% Downturn in 2026: Why This Prominent Analyst Expects 375% Gains From Here — 24/7 Wall St.
 - 2026-11-23 | Planet Labs Is Down 68% From Its High and Just Won a European Space Agency Pilot. Here's Whether a $1,000 Investment Makes Sense Now. — Motley Fool
+- 2026-11-20 | Planet Labs (PL) Stock Looks Fully Priced As Its 385% Run Continues - Yahoo Finance — Google News
 - 2026-11-20 | Planet Labs PBC (PL) Latest Stock Analysis - Seeking Alpha — Google News
 - 2026-11-19 | Planet Labs (PL) Stock Looks Fully Priced As Its 385% Run Continues — Bing News
 
@@ -61,84 +61,92 @@ Planet Labs PBC（NYSE: PL）隸屬於工業板塊（Industrials），核心業�
 
 ## 🔍 重點新聞深度分析
 
-### 1. 歐洲國防與情報合約擴大及 ESA 試點項目得標
-- **涉及新聞**：
-  - *Planet Awarded Contract Expansion with European Defense and Intelligence Customer (Business Wire, 2026-11-24)*
-  - *PL Expands European Defense Footprint: A New Growth Opportunity Ahead? (Zacks, 2026-11-25)*
-  - *Planet Labs Is Down 68% From Its High and Just Won a European Space Agency Pilot (Motley Fool, 2026-11-23)*
-- **核心內容**：公司宣布擴大與一家歐洲國防和情報客戶的既有合約，該合約建立在既有的 7 位數合約基礎上；此外，公司近期亦贏得了歐洲太空總署（ESA）的試點項目。
-- **具體影響分析**：
-  - **營運層面**：印證了公司 Pelican 與 SuperDove 數據在高安全性、高規格的軍事情報領域具有不可替代性。歐洲地緣安全局勢推動主權機構對商業衛星情報的依賴，合約由原有規模擴展，顯示客戶留存率與升售（upsell）機制運作正常。
-  - **財務層面**：防務情報客戶通常合約週期穩定、違約風險極低，7 位數規模的持續疊加為公司帶來具防禦屬性的現金流，有助於平抑商業客戶端潛在的預算波動。
-  - **股價層面**：雖然是明確的商業進展，但市場並未給予正面估值重估，反而因金額未達「巨額震撼」而未能阻擋拋售，表明投資人期望看到更大規模的營收加速信號。
+### 1. 歐洲國防與情報合約擴展（七位數美元規模）
+- **發布時間**：2026-11-24（多個來源整合：Business Wire、MT Newswires、Stocktwits）
+- **事件內容**：Planet Labs 宣布擴展與歐洲某國防及情報客戶的服務合約，該合約是在原有的七位數美元協議之上進行追加與擴充；Zacks 亦同步報導 PL 正在擴大歐洲防務版圖。
+- **深度分析**：
+  - **營運與業務**：國防情資單位對衛星數據的要求極高，具備長週期、高黏著度與高預算穩定性的特點。能夠在既有七位數美元合約上進一步擴展，驗證了 Pelican 與 SkySat 高解析度影像在戰術情報與邊界監控的實用價值。
+  - **財務層面**：七位數美元追加訂單將為未來數個季度的營收認列提供穩定增量，有助於維持高毛利率水準。
+  - **股價影響**：雖然該消息確立了防務端成長邏輯，但因合約金額並未達到重塑公司財務基本盤的「超大主權專案」等級，市場在短暫反應後並未維持漲勢。
 
-### 2. 利多不漲反跌：股價逼近 52 週低點引發市場防禦性討論
-- **涉及新聞**：
-  - *Planet Labs stock nears 52-week low - here's why (Benzinga / Bing News, 2026-11-25)*
-  - *How Big Could Planet Labs Stock's Next Fall Be? (Trefis, 2026-11-25)*
-  - *What Could Planet Labs Stock Cost You? (Trefis, 2026-11-27)*
-- **核心內容**：Benzinga 指出，儘管發布了歐洲國防客戶合約擴展的利多消息，PL 股價仍迅速回吐先前漲幅，大幅收低並逼近 52 週低點。隨後 Trefis 連續發布報告，深入探討股價進一步回調的風險與投資人的潛在成本。
-- **具體影響分析**：
-  - **市場結構與情緒**：當重大商業利多無法帶動股價反彈反而破底時，通常意味著市場面臨沉重的機構減碼或獲利了結壓力。此現象打擊了短期動能交易者的信心。
-  - **估值壓力測試**：Trefis 聚焦於下行幅度與成本分析，說明投資界正重新評估 PL 的下檔支撐位。在資本成本高企的背景下，高研發、高資本支出的太空科技股若無法迅速達成自由現金流轉正，估值倍數容易面臨壓縮。
+### 2. 利多公告後股價走低，逼近 52 週低點
+- **發布時間**：2026-11-25 05:22 EST（來源：Bing News）
+- **事件內容**：據 Bing News 報導，Planet Labs 在正式發布擴展歐洲國防與情報客戶合約消息後，股價逆轉了週一的漲幅，大幅收低並逼近其 52 週低點。
+- **深度分析**：
+  - **市場心理**：典型的「利多出盡（Sell the News）」走勢，顯示機構或短線資金趁利多消息釋出流動性時進行減碼，市場對中小型訂單的公布缺乏追價意願。
+  - **估值壓力**：在未實現持續獲利前，成長型太空科技股對總體流動性極為敏感，技術面跌破或逼近 52 週低點可能引發技術性停損賣壓。
+  - **投資啟示**：投資人當前更重視自由現金流轉正的確切時間點，單純業務擴展新聞已不足以扭轉短線下行趨勢。
 
-### 3. 主權大單預期與多空極端博弈
-- **涉及新聞**：
-  - *Planet Labs: Waiting On The Next Sovereign Satellite Deal (Seeking Alpha, 2026-11-26)*
-  - *Planet Labs 45% Downturn in 2026: Why This Prominent Analyst Expects 375% Gains From Here (24/7 Wall St., 2026-11-23)*
-  - *Planet Labs (PL) Stock Looks Fully Priced As Its 385% Run Continues (Bing News, 2026-11-19)*
-- **核心內容**：Seeking Alpha 聚焦於市場正靜待下一個重大「主權衛星交易」（Sovereign Satellite Deal）；24/7 Wall St. 報導指出，該股在 2026 年出現 45% 的大幅下跌後，有知名分析師預期自當前水平將有 375% 的上行空間；然而 Bing News 報導亦提及該股 3 年長期漲幅達 385%，部分市場觀點質疑其定價已充分。
-- **具體影響分析**：
-  - **核心驅動因子**：主權國家自主衛星監控需求的興起，被視為 Planet Labs 轉向超大規模訂單的關鍵突破口。此類合約通常伴隨長約與高額預付款，若能落地將直接扭轉市場悲觀預期。
-  - **預期落差風險**：分析師高達 375% 的看多預期，建立在大型主權合約順利落地的假設上；若談判週期延宕或訂單被同業瓜分，巨大的預期落差可能加劇股價震盪。
+### 3. 主權衛星專案的市場等待期
+- **發布時間**：2026-11-26 04:04 EST（來源：Seeking Alpha）
+- **事件內容**：Seeking Alpha 刊登分析文章《Planet Labs: Waiting On The Next Sovereign Satellite Deal》，討論 PL 在主權級別衛星合約上的進展與市場預期。
+- **深度分析**：
+  - **產業轉型**：主權國家自主衛星能力（Sovereign Satellite Programs）需求激增，各國政府傾向採購專屬衛星或簽署長期專屬數據協議，這是 Planet Labs 當前極具爆發潛力的業務分支。
+  - **營運瓶頸**：主權合約採購決策週期漫長且涉及地緣政治審查，在下一筆大型主權專案敲定前，營收成長率可能出現空窗期，導致市場評價呈現觀望與停滯。
+
+### 4. 股價大幅回檔背景下的多空論戰
+- **發布時間**：2026-11-23 至 2026-11-25（來源：Motley Fool、24/7 Wall St.、Trefis）
+- **事件內容**：Motley Fool 指出 PL 股價已自歷史高點下跌 68%，但近期亦贏得歐洲太空總署（ESA）先導試驗；24/7 Wall St. 提及該股在 2026 年下跌 45%，但有知名分析師預期存在 375% 的上行潛力；Trefis 則連續發文探討股價成本、下挫幅度與關鍵日期。
+- **深度分析**：
+  - **估值修復 VS 風險釋放**：高達 45% 至 68% 的回檔幅度大幅壓縮了企業價值倍數，為長期看好地球觀測市場的投資人提供了較低的介入成本。
+  - **分析師共識分歧**：目前 12 位分析師共識目標價為 29.23 美元（相對現價 11.2 美元高出 161.0%），但市場價格走勢與目標價產生嚴重背離，意味著在財報展現營運槓桿之前，空方壓制力道依然不可忽視。
 
 ---
 
 ## 📊 市場情緒評估
-**整體市場情緒**：🟡 中性偏負面（Neutral-to-Bearish）
+
+**整體市場情緒**：🟡 中性偏空（Neutral / Bearish）
 
 ### 評估依據：
-| 影響維度 | 評估指標 | 具體分析依據 |
-| :--- | :---: | :--- |
-| **正面因素 🟢** | 業務合約進展 | 成功擴大歐洲國防與情報客戶合約（在 7 位數基礎上擴展），獲取歐洲太空總署（ESA）試點項目；知名分析師給予長線樂觀評價。 |
-| **負面因素 🔴** | 股價與籌碼結構 | 據 Benzinga 報導，股價在利多消息下逆勢重挫逼近 52 週低點；2026 年內出現顯著回調（據報導達 45%），距高點回調達 68%。 |
-| **觀望因素 🟡** | 催化劑等待期 | Seeking Alpha 與 Trefis 分析顯示，市場處於等待大型主權衛星協議落地及審視關鍵財務日程的觀望階段。 |
+- **正面因素（🟢）**：
+  - 成功擴展歐洲國防與情報客戶合約（七位數美元規模），鞏固海外政府業務。
+  - 贏得歐洲太空總署（ESA）先導試驗專案，維持技術與數據權威地位。
+  - 華爾街 12 位分析師共識目標價達 29.23 美元，遠高於現價 11.2 美元。
+- **負面因素（🔴）**：
+  - 利多公布後股價急轉直下，逼近 52 週低點，買盤承接力道薄弱。
+  - 據新聞報導，股價在 2026 年回檔達 45%，且自高點回落幅度達 68%。
+  - Trefis 連續發布警示文章探討潛在下跌風險，市場正焦慮等待實質性主權大單。
 
 ---
 
 ## ⚠️ 主要風險因素
-- 🔴 **主權大單延宕與兌現風險**：市場目前高度寄望於下一筆主權級衛星合約（Sovereign Satellite Deal），但此類政府合約採購與審批流程漫長且極易受政治因素干擾，若延期可能進一步引發拋售。
-- 🔴 **技術面破位與動能衰退風險**：股價逼近 52 週低點且利多反應疲弱，技術結構相對脆弱，容易引發停損賣壓或放空壓力。
-- 🟡 **防務訂單轉化規模有限風險**：目前公開的合約擴展為「建立在 7 位數基礎上」，雖然能提供穩定基礎，但對扭轉整體營收增速的邊際貢獻可能不及市場預期。
-- 🟡 **資本支出與星座維護成本**：SuperDove、Pelican 以及 Tanager 等衛星群的研發、製造與發射需要持續的資金投入，在高利率環境下對流動性形成持續考驗。
+
+| 風險項目 | 風險等級 | 說明與潛在衝擊 |
+| :--- | :---: | :--- |
+| **主權合約進展延遲** | 🔴 高風險 | 市場高度關注下一批「主權衛星專案」，若政府採購談判週期拉長，可能導致營收增長低於預期。 |
+| **技術面低點破底壓力** | 🔴 高風險 | 股價逼近 52 週低點，且對利多消息反應鈍化，若跌破支撐可能引發停損賣壓。 |
+| **政府預算與政策審查** | 🟡 中風險 | 歐洲及跨國防務採購受政策與預算審批影響，存在專案被推遲或變更規模的行政不確定性。 |
+| **商業市場需求週期** | 🟢 低風險 | 能源與農業等商業客戶的採購受總體經濟波動影響，但防務與政府數據合約提供了一定程度的下行保護。 |
 
 ---
 
 ## 🔮 短期關注重點
-1. **下一個主權衛星合約（Sovereign Satellite Deal）進展**：追蹤公司是否能在近期敲定具備重大營收規模的跨國政府級衛星採購或專案合作。
-2. **52 週低點支撐有效性**：關注 11.2 美元附近及 52 週低點區域是否能構築底部形態，觀察拋售潮是否出現放緩或量縮跡象。
-3. **歐洲國防業務延伸效應**：關注與歐洲國防客戶合約擴大後，是否能進一步帶動北約或其他歐洲盟國機構的衍生訂單。
-4. **Trefis 所提及的關鍵日程（Important Dates）**：密切留意即將到來的營運數據披露、投資人會議或後續衛星發射時程。
+1. **主權衛星專案進展**：追蹤公司是否能在近期敲定如 Seeking Alpha 所強調的下一個主權級衛星大單，此為扭轉估值折價的重要催化劑。
+2. **52 週低點支撐測試**：觀察股價在 11.2 美元附近的量價結構，確認在近期拋售潮後是否能形成築底訊號。
+3. **歐洲專案轉化進度**：密切關注與歐洲國防客戶擴展合約後的履約進度，以及歐洲太空總署（ESA）先導專案後續是否能轉化為正式商業或機構採購合約。
+4. **Trefis 提及之關鍵日程**：留意公司即將到來的營運里程碑或財報發布日，以檢視經常性營收（ARR）與自由現金流是否符合預期。
 
 ---
 
 ## 📌 新聞來源索引
 1. What Could Planet Labs Stock Cost You? — Trefis (2026-11-27)
-2. What Could Planet Labs Stock Cost You? - Trefis — Google News (2026-11-27)
+2. What Could Planet Labs Stock Cost You? - Trefis — Google News / Trefis (2026-11-27)
 3. Standard Chartered: Oil Needs a New Shock to Fall Further — Oilprice.com (2026-11-26)
-4. Planet Labs: Waiting On The Next Sovereign Satellite Deal (NYSE:PL) - Seeking Alpha — Google News (2026-11-26)
+4. Planet Labs: Waiting On The Next Sovereign Satellite Deal (NYSE:PL) - Seeking Alpha — Google News / Seeking Alpha (2026-11-26)
 5. How Big Could Planet Labs Stock's Next Fall Be? — Trefis (2026-11-25)
-6. Planet Labs Stock Nears 52-Week Low - Here's Why - Benzinga — Google News (2026-11-25)
-7. PL Expands European Defense Footprint: A New Growth Opportunity Ahead? — Zacks (2026-11-25)
-8. Planet Labs stock nears 52-week low - here's why — Bing News (2026-11-25)
+6. PL Expands European Defense Footprint: A New Growth Opportunity Ahead? — Zacks (2026-11-25)
+7. Planet Labs stock nears 52-week low - here's why — Bing News (2026-11-25)
+8. Planet Labs PBC (PL) Stock Price, News & Analysis - Stock Titan — Google News / Stock Titan (2026-11-25)
 9. The Dates That Matter Most For Planet Labs Stock — Trefis (2026-11-24)
 10. Planet Labs Expands Contract With European Defense And Intelligence Customer, Builds On 7-Figure Deal — Stocktwits (2026-11-24)
 11. Planet Labs Gets Contract Expansion With European Defense Customer — MT Newswires (2026-11-24)
-12. Planet Awarded Contract Expansion with European Defense and Intelligence Customer — Business Wire (2026-11-24)
-13. Planet Labs 45% Downturn in 2026: Why This Prominent Analyst Expects 375% Gains From Here — 24/7 Wall St. (2026-11-23)
-14. Planet Labs Is Down 68% From Its High and Just Won a European Space Agency Pilot. Here's Whether a $1,000 Investment Makes Sense Now. — Motley Fool (2026-11-23)
-15. Planet Labs PBC (PL) Latest Stock Analysis - Seeking Alpha — Google News (2026-11-20)
-16. Planet Labs (PL) Stock Looks Fully Priced As Its 385% Run Continues — Bing News (2026-11-19)
+12. $PL - Planet Awarded Contract Expansion with European Defense and Intelligence Customer — X (2026-11-24)
+13. Planet Awarded Contract Expansion with European Defense and Intelligence Customer — Business Wire (2026-11-24)
+14. Planet Labs 45% Downturn in 2026: Why This Prominent Analyst Expects 375% Gains From Here — 24/7 Wall St. (2026-11-23)
+15. Planet Labs Is Down 68% From Its High and Just Won a European Space Agency Pilot. Here's Whether a $1,000 Investment Makes Sense Now. — Motley Fool (2026-11-23)
+16. Planet Labs (PL) Stock Looks Fully Priced As Its 385% Run Continues - Yahoo Finance — Google News / Yahoo Finance (2026-11-20)
+17. Planet Labs PBC (PL) Latest Stock Analysis - Seeking Alpha — Google News / Seeking Alpha (2026-11-20)
+18. Planet Labs (PL) Stock Looks Fully Priced As Its 385% Run Continues — Bing News (2026-11-19)
 
 ---
 *本報告由 AI 自動生成，僅供參考，不構成任何投資建議。*
