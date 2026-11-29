@@ -1,0 +1,39 @@
+
+============================================================
+
+Recent — last 2 UTC days (2026-11-28, 2026-11-29)
+Total scanned : 124
+Bad reports   : 35  (28.2%)
+
+Issue breakdown:
+  DCF_GAP                 18  the computed DCF value is more than 50% away from the price: a reading to review, not an arithmetic error
+  STALE_PRICE             13  a newer completed session existed before the report date
+  DUPLICATE               11  same ticker+type+date with a -2 / -3 suffix
+  ARITHMETIC               1  a derived valuation (§8.8 total, MOS, DCF premium) does not recompute from the report's own figures
+
+------------------------------------------------------------
+
+All scanned reports
+Total scanned : 2180
+Bad reports   : 49  (2.2%)
+
+Issue breakdown:
+  DCF_GAP                 31  the computed DCF value is more than 50% away from the price: a reading to review, not an arithmetic error
+  STALE_PRICE             13  a newer completed session existed before the report date
+  DUPLICATE               11  same ticker+type+date with a -2 / -3 suffix
+  DERIVATION               1  a step of a $$ … $$ or $ … $ equation chain does not recompute (a = b that is false)
+  ARITHMETIC               1  a derived valuation (§8.8 total, MOS, DCF premium) does not recompute from the report's own figures
+
+Top 10 tickers by bad-report count:
+  skhy            4 / 33   bad
+  amd             3 / 51   bad
+  amzn            3 / 60   bad
+  grab            3 / 63   bad
+  ktos            3 / 58   bad
+  mrvl            3 / 30   bad
+  pltr            3 / 59   bad
+  sndk            3 / 15   bad
+  tsla            3 / 51   bad
+  vst             3 / 65   bad
+
+CSV written → qa/bad_reports_2026-11-29.csv
