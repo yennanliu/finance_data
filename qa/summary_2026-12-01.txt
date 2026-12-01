@@ -1,0 +1,42 @@
+
+============================================================
+
+Recent — last 2 UTC days (2026-11-30, 2026-12-01)
+Total scanned : 145
+Bad reports   : 38  (26.2%)
+
+Issue breakdown:
+  DCF_GAP                 19  the computed DCF value is more than 50% away from the price: a reading to review, not an arithmetic error
+  DUPLICATE               18  same ticker+type+date with a -2 / -3 suffix
+  DERIVATION               1  a step of a $$ … $$ or $ … $ equation chain does not recompute (a = b that is false)
+  ARITHMETIC               1  a derived valuation (§8.8 total, MOS, DCF premium) does not recompute from the report's own figures
+  STORE_BEHIND             1  the committed price store ends days before the close the report was given: the nightly store update is stuck
+
+------------------------------------------------------------
+
+All scanned reports
+Total scanned : 2342
+Bad reports   : 91  (3.9%)
+
+Issue breakdown:
+  DCF_GAP                 54  the computed DCF value is more than 50% away from the price: a reading to review, not an arithmetic error
+  DUPLICATE               29  same ticker+type+date with a -2 / -3 suffix
+  STALE_PRICE             13  a newer completed session existed before the report date
+  DERIVATION               2  a step of a $$ … $$ or $ … $ equation chain does not recompute (a = b that is false)
+  ARITHMETIC               2  a derived valuation (§8.8 total, MOS, DCF premium) does not recompute from the report's own figures
+  STORE_BEHIND             1  the committed price store ends days before the close the report was given: the nightly store update is stuck
+  VALUATION_OVERRIDE       1  the §8.8 table is not the methods and weights the pipeline computed (front matter `valuation`)
+
+Top 10 tickers by bad-report count:
+  skhy            7 / 36   bad
+  amd             6 / 56   bad
+  ktos            6 / 63   bad
+  mrvl            6 / 33   bad
+  sndk            6 / 18   bad
+  vst             6 / 70   bad
+  amzn            5 / 64   bad
+  grab            5 / 67   bad
+  pltr            5 / 63   bad
+  tsla            5 / 55   bad
+
+CSV written → qa/bad_reports_2026-12-01.csv
