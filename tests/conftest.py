@@ -10,9 +10,17 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-import pandas as pd
 import pytest
+
+if TYPE_CHECKING:
+    import pandas as pd
+
+# pandas is imported inside the fixtures that use it, not here. conftest loads
+# for every pytest run, including scraper_smoke.yml, which installs only
+# pytest + requests + beautifulsoup4. A module-level import made that job die
+# at collection with ModuleNotFoundError before a single live test ran.
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 _SCRIPTS = _REPO_ROOT / "scripts"
@@ -42,6 +50,8 @@ def _no_real_step_summary(monkeypatch):
 def sample_hist() -> pd.DataFrame:
     """300 days of trending OHLCV data — enough to exercise every MA window
     (the longest is MA240), not just the short ones."""
+    import pandas as pd
+
     n = 300
     dates = pd.date_range("2024-01-01", periods=n, freq="D")
     prices = [100 + i + (i % 5 - 2) * 0.5 for i in range(n)]
@@ -60,6 +70,8 @@ def sample_hist() -> pd.DataFrame:
 @pytest.fixture
 def minimal_data(sample_hist) -> dict:
     """Minimal-but-valid ``data`` dict accepted by ``build_context`` for any type."""
+    import pandas as pd
+
     empty = pd.DataFrame()
     return {
         "ticker": "TEST",
