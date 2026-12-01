@@ -34,6 +34,18 @@ from .validate import arithmetic, derivation, scorecard
 FUND_PROMPT = "fundamental_etf"
 
 
+def existing_report_today(output_dir: Path, analysis_type: str) -> "Path | None":
+    """Return a report of this type already saved today in ``output_dir``, if any.
+
+    Matches every provider and every ``-N`` same-day copy, so it answers "has
+    today's report been written?" regardless of which model wrote it.
+    """
+    meta = ANALYSIS_TYPES[analysis_type]
+    ext = meta.get("ext", ".md")
+    hits = sorted(Path(output_dir).glob(f"{meta['filename_prefix']}_{TODAY}_*{ext}"))
+    return hits[0] if hits else None
+
+
 def save_analysis_report(ticker: str, content: str, output_dir: Path,
                          analysis_type: str, provider: str = "claude",
                          model: str = "", extra_fields: "dict | None" = None) -> Path:

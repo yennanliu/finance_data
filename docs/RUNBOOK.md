@@ -67,6 +67,39 @@ gh workflow run daily_analysis.yml   -f ticker=NVDA -f analysis_type=technical-a
 gh workflow run daily_market_news.yml -f ticker=NVDA
 ```
 
+### When the crons fire late, or not at all
+
+GitHub runs `schedule:` triggers on a best-effort basis. Under load it delays
+them, sometimes by many hours. On 2026-11-30 the whole 17:00–03:55 UTC window
+fired 13–15 h late, the next morning. Nothing fails, so
+`rerun_failed_cron.sh` finds nothing: the runs simply have not been created yet.
+
+**How to spot it:** `gh run list --event schedule --limit 5` shows nothing newer
+than the previous day, while `gh workflow list` says every workflow is
+`active` and githubstatus.com may show nothing open.
+
+**What to do:** backfill by dispatch, then let the late crons arrive.
+
+```bash
+gh workflow run daily_analysis.yml   -f ticker=NVDA -f analysis_type=technical-analysis
+gh workflow run daily_market_news.yml -f ticker=NVDA
+```
+
+Dispatch about one per minute per workflow, in schedule order: every run
+pushes to `main`, and `commit-and-push` retries only a few times. Both
+workflows set the concurrency group per ticker, so a ticker's fundamental and
+technical dispatches queue rather than cancel each other.
+
+**Why the late crons are then harmless:** scheduled runs pass
+`--skip-if-exists` to `generate_analysis.py` and `generate_market_news.py`.
+A late slot whose report already exists for today (from any provider) exits
+before fetching or calling a model, and its commit step finds nothing to
+commit. A dispatch never skips, so a deliberate rerun still writes a `-2` copy.
+
+Before this guard, every late slot wrote a second `-2` report (analysis) or
+re-fetched and overwrote the file (news). Do not cancel late runs by hand any
+more. They cost about a minute of runner time each and write nothing.
+
 ---
 
 ## Provider fallback chain & common failure modes

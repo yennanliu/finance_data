@@ -287,3 +287,19 @@ def test_filing_jobs_do_not_share_a_concurrency_group():
 
     clashes = {g: n for g, n in sorted(groups.items()) if len(n) > 1}
     assert not clashes, f"filing jobs share a concurrency group: {clashes}"
+
+
+@pytest.mark.parametrize("name", SCHEDULED_FANOUT)
+def test_only_scheduled_runs_skip_an_existing_report(name):
+    """GitHub can fire a whole night of crons 5-15 h late. After a manual
+    backfill, each late slot used to write a second (-2) report for the same
+    day. Scheduled runs pass --skip-if-exists; a dispatch must not, because a
+    person asked for that report on purpose."""
+    text = _read(name)
+    flagged = [l.strip() for l in text.splitlines()
+               if "--skip-if-exists" in l and not l.strip().startswith("#")]
+    assert flagged, f"{name}: scheduled runs do not pass --skip-if-exists"
+    for line in flagged:
+        assert '"$EVENT" = "schedule"' in line, (
+            f"{name}: --skip-if-exists is not gated on the schedule event: {line!r}")
+    assert "EVENT: ${{ github.event_name }}" in text

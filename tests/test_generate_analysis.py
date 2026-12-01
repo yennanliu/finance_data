@@ -332,3 +332,45 @@ def test_header_lists_only_the_sources_that_answered():
 
 def test_header_left_alone_without_status():
     assert pipeline.stamp_sources(HEADER, {}) == HEADER
+
+
+# ── --skip-if-exists (scheduled CI runs) ─────────────────────────────────────
+
+def _run_main(monkeypatch, tmp_path, *extra, atype="fundamental-analysis"):
+    """Run main() with every layer stubbed; return how many times the LLM ran."""
+    calls = []
+    monkeypatch.setattr(pipeline, "fetch_data", lambda ticker: {"hist": None})
+    monkeypatch.setattr(pipeline, "build_context", lambda data, atype: "CONTEXT")
+    monkeypatch.setattr(pipeline, "call_llm",
+                        lambda *a, **k: calls.append(a) or "# Report\nbody")
+    monkeypatch.setattr("sys.argv", [
+        "generate_analysis.py", "MSFT", "--analysis-type", atype,
+        "--provider", "claude", "--output-dir", str(tmp_path), *extra,
+    ])
+    ga.main()
+    return len(calls)
+
+
+def test_skip_if_exists_skips_when_todays_report_is_there(monkeypatch, tmp_path):
+    """A cron GitHub fires hours late, after a manual backfill, must not write a
+    -2 copy of a report that already exists for today, whichever provider wrote it."""
+    (tmp_path / f"fundamental_analysis_{TODAY}_openai.md").write_text("already here")
+    assert _run_main(monkeypatch, tmp_path, "--skip-if-exists") == 0
+    assert sorted(p.name for p in tmp_path.iterdir()) == [f"fundamental_analysis_{TODAY}_openai.md"]
+
+
+def test_skip_if_exists_still_generates_when_missing(monkeypatch, tmp_path):
+    """Only today's report of the same type counts: yesterday's report, or
+    today's report of another type in the same directory, does not."""
+    (tmp_path / "fundamental_analysis_2000-01-01_openai.md").write_text("old")
+    (tmp_path / f"stock_eval_{TODAY}_openai.md").write_text("other type")
+    assert _run_main(monkeypatch, tmp_path, "--skip-if-exists") == 1
+    assert (tmp_path / f"fundamental_analysis_{TODAY}_claude.md").exists()
+
+
+def test_without_the_flag_a_same_day_rerun_still_writes_a_copy(monkeypatch, tmp_path):
+    """A manual dispatch never passes the flag: an explicit rerun keeps the old
+    same-day -2 behaviour."""
+    (tmp_path / f"fundamental_analysis_{TODAY}_claude.md").write_text("first")
+    assert _run_main(monkeypatch, tmp_path) == 1
+    assert (tmp_path / f"fundamental_analysis_{TODAY}_claude-2.md").exists()
