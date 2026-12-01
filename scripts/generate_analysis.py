@@ -27,6 +27,7 @@ Usage
 
 Same-day runs: if fundamental_analysis_2026-02-22.md already exists,
 the next run creates fundamental_analysis_2026-02-22-2.md, then -3, etc.
+--skip-if-exists exits early instead (scheduled CI runs pass it).
 
 Requirements
 ------------
@@ -48,7 +49,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from analysis import ANALYSIS_TYPES, DEFAULT_MODEL, DEFAULT_TOKENS, TODAY
 from analysis.config.providers import resolve_chain, resolve_max_tokens
-from analysis.pipeline import run_analysis, save_analysis_report
+from analysis.pipeline import existing_report_today, run_analysis, save_analysis_report
 
 
 def save_report(ticker: str, content: str, output_dir: Path,
@@ -95,6 +96,12 @@ def parse_args() -> argparse.Namespace:
         help=f"Max output tokens (default: {DEFAULT_TOKENS}; "
              "fundamental-analysis and technical-analysis: 112000)",
     )
+    p.add_argument(
+        "--skip-if-exists", action="store_true",
+        help="Exit without generating if a report of this type was already saved "
+             "today (scheduled CI runs pass this, so a cron that GitHub fires hours "
+             "late after a manual backfill does not write a -2 duplicate)",
+    )
     return p.parse_args()
 
 
@@ -110,6 +117,12 @@ def main() -> None:
         output_dir = Path("ai_gen_report/technical") / ticker.lower()
     else:
         output_dir = Path("ai_gen_report/stock") / ticker.lower()
+
+    if args.skip_if_exists:
+        existing = existing_report_today(output_dir, analysis_type)
+        if existing:
+            print(f"⏭️  {ticker} {analysis_type}: today's report already exists ({existing}); skipping.")
+            return
 
     chain = " → ".join(f"{p}:{m}" for p, m in resolve_chain(args.provider, args.model, analysis_type))
     label = ANALYSIS_TYPES[analysis_type]["label"]

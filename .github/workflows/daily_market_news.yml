@@ -281,9 +281,14 @@ jobs:
       # served the report. Forcing the filename from here used to stamp it with
       # the *requested* provider, so a gemini→openai fallback produced a file
       # labelled gemini that disagreed with its own front matter.
+      #
+      # Scheduled runs pass --skip-if-exists, for the same late-cron reason as
+      # daily_analysis.yml: a slot GitHub fires hours late after a manual
+      # backfill would otherwise re-fetch and overwrite today's report.
       - name: Generate market news report
         timeout-minutes: 20
         env:
+          EVENT: ${{ github.event_name }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPEN_KEY_API }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -292,11 +297,15 @@ jobs:
           MODEL: ${{ steps.params.outputs.model }}
           MAX_TOKENS: ${{ steps.params.outputs.max_tokens }}
         run: |
+          set -euo pipefail
+          SKIP=()
+          [ "$EVENT" = "schedule" ] && SKIP=(--skip-if-exists)
           python scripts/generate_market_news.py \
             "$TICKER" \
             --provider   "$PROVIDER" \
             --model      "$MODEL" \
-            --max-tokens "$MAX_TOKENS"
+            --max-tokens "$MAX_TOKENS" \
+            ${SKIP[@]+"${SKIP[@]}"}
 
       - name: Commit and push report
         uses: ./.github/actions/commit-and-push

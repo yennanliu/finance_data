@@ -646,6 +646,12 @@ def generate_report(
     print(f"[4/4] Report saved → {output_file}")
 
 
+def existing_news_today(output_dir: Path, today: str) -> Path | None:
+    """Return a market-news report already saved for ``today``, from any provider."""
+    hits = sorted(Path(output_dir).glob(f"market_news_{today}_*.md"))
+    return hits[0] if hits else None
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Generate a market-news report for a stock ticker (Traditional Chinese Markdown)."
@@ -679,6 +685,12 @@ def main() -> None:
         default=DEFAULT_TOKENS,
         help=f"Max output tokens (default: {DEFAULT_TOKENS})",
     )
+    parser.add_argument(
+        "--skip-if-exists",
+        action="store_true",
+        help="Exit without fetching if today's market-news report already exists "
+             "(scheduled CI runs pass this; see daily_market_news.yml)",
+    )
 
     args = parser.parse_args()
     ticker = args.ticker.upper()
@@ -688,6 +700,12 @@ def main() -> None:
         if args.output_dir
         else Path(f"ai_gen_report/market_news/{ticker.lower()}")
     )
+
+    if args.skip_if_exists:
+        existing = existing_news_today(output_dir, today)
+        if existing:
+            print(f"⏭️  {ticker} market news: today's report already exists ({existing}); skipping.")
+            return
 
     generate_report(ticker, args.provider, args.model, args.max_tokens, output_dir, args.output_file)
 

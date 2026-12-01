@@ -533,3 +533,31 @@ def test_generate_report_uses_the_short_prompt_when_selection_leaves_nothing(mon
     monkeypatch.setattr(mn, "call_openai", lambda p, m, t: sent.setdefault("p", p) and "body")
     mn.generate_report("6206.TW", "openai", "gpt-4o", 100, tmp_path)
     assert "300 字以內" in sent["p"]
+
+
+# ── --skip-if-exists (scheduled CI runs) ─────────────────────────────────────
+
+def _run_news_main(monkeypatch, tmp_path, *extra):
+    calls = []
+    monkeypatch.setattr(mn, "generate_report", lambda *a, **k: calls.append(a))
+    monkeypatch.setattr("sys.argv", ["generate_market_news.py", "AAPL",
+                                     "--output-dir", str(tmp_path), *extra])
+    mn.main()
+    return len(calls)
+
+
+def test_news_skip_if_exists_skips_when_todays_report_is_there(monkeypatch, tmp_path):
+    from datetime import date
+    (tmp_path / f"market_news_{date.today().isoformat()}_gemini.md").write_text("x")
+    assert _run_news_main(monkeypatch, tmp_path, "--skip-if-exists") == 0
+
+
+def test_news_skip_if_exists_still_fetches_when_only_older_reports_exist(monkeypatch, tmp_path):
+    (tmp_path / "market_news_2000-01-01_gemini.md").write_text("old")
+    assert _run_news_main(monkeypatch, tmp_path, "--skip-if-exists") == 1
+
+
+def test_news_without_the_flag_always_fetches(monkeypatch, tmp_path):
+    from datetime import date
+    (tmp_path / f"market_news_{date.today().isoformat()}_gemini.md").write_text("x")
+    assert _run_news_main(monkeypatch, tmp_path) == 1

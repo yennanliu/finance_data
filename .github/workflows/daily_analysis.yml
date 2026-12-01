@@ -387,9 +387,15 @@ jobs:
       # --output-dir is deliberately not passed: generate_analysis.py already
       # routes fundamental / technical / everything-else to the same three
       # directories this workflow used to recompute.
+      #
+      # Scheduled runs pass --skip-if-exists. GitHub sometimes fires crons
+      # 5-15 h late; after a manual backfill (RUNBOOK.md) every late slot would
+      # otherwise write a second, -2 report for the same day. A dispatch never
+      # skips: someone asked for that report explicitly.
       - name: Generate analysis report
         timeout-minutes: 20
         env:
+          EVENT: ${{ github.event_name }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPEN_KEY_API }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -406,6 +412,7 @@ jobs:
           [ -n "$PROVIDER" ]   && ARGS+=(--provider "$PROVIDER")
           [ -n "$MODEL" ]      && ARGS+=(--model "$MODEL")
           [ -n "$MAX_TOKENS" ] && ARGS+=(--max-tokens "$MAX_TOKENS")
+          [ "$EVENT" = "schedule" ] && ARGS+=(--skip-if-exists)
           python scripts/generate_analysis.py "$TICKER" "${ARGS[@]}"
 
       # Charts are derived from data/prices/ at docs-build time, and the store is
