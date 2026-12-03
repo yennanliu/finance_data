@@ -350,9 +350,18 @@ model does not write it, and the prompts forbid citing "資料包" or "題示".
 
 Code: `scripts/generate_market_news.py`.
 
-- **Sources:** Yahoo (`sources.yahoo_news()`), four keyword RSS feeds, and
-  the `SITE_SEARCHES` sites: Perplexity Discover and X. Results are merged and
+- **Sources:** Yahoo (`sources.yahoo_news()`), three keyword RSS feeds,
+  Seeking Alpha's per-symbol feed (`_fetch_seeking_alpha`, US tickers only; a
+  news item's link is rebuilt from its guid as `/news/<id>`), and the
+  `SITE_SEARCHES` sites: Perplexity Discover and X. Results are merged and
   de-duplicated by title. Every source fails soft to `[]`.
+- **Links:** `source_link()` unwraps Bing's `apiclick.aspx` redirect, drops
+  Seeking Alpha's feed tracking, and keeps only http(s) links. Google News
+  links stay as they are (the target is not in the URL; they redirect in a
+  browser). The model does not write the news list: `format_news_list()` builds
+  `## 📰 近期新聞總覽` with each title linked to its source, and
+  `place_news_list()` puts it before `## 🔍` (replacing any list the model
+  wrote anyway, and the old `📌 新聞來源索引`).
 - **Site searches** (`_fetch_site`) read sites with no keyless feed (Perplexity is
   behind Cloudflare, X's API is paid) through Google News `site:<domain> when:7d`,
   keeping only titles that name the ticker (case-sensitive) or the company's
