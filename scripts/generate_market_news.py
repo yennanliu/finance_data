@@ -18,6 +18,7 @@ from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from functools import partial
 from pathlib import Path
+from urllib.parse import parse_qs, quote, urlsplit
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
@@ -49,8 +50,15 @@ RSS_FEEDS = [
     ("Google News",  "https://news.google.com/rss/search?q={query}+stock&hl=en-US&gl=US&ceid=US:en"),
     ("Bing News",    "https://www.bing.com/news/search?q={query}+stock&format=rss"),
     ("Yahoo News",   "https://news.google.com/rss/search?q={query}+stock+site:finance.yahoo.com&hl=en-US&gl=US&ceid=US:en"),
-    ("Seeking Alpha","https://news.google.com/rss/search?q={query}+site:seekingalpha.com&hl=en-US&gl=US&ceid=US:en"),
 ]
+
+# Seeking Alpha's own per-symbol feed (news and analysis). It replaced a Google
+# News "site:seekingalpha.com" keyword search, which returned Google redirect
+# links and, for Taiwan codes, other companies' articles. Being per-symbol, its
+# items are about the stock and are not held to the keyword-feed name rule.
+# Seeking Alpha covers US listings only, so a ".TW" ticker skips it.
+SEEKING_ALPHA_NAME = "Seeking Alpha"
+SEEKING_ALPHA_FEED = "https://seekingalpha.com/api/sa/combined/{query}.xml"
 
 RSS_PER_FEED_LIMIT = 5  # top N headlines per feed
 
@@ -120,6 +128,7 @@ def _fetch_rss(url: str, source_name: str, ticker: str, limit: int = RSS_PER_FEE
         if not link:
             link_el = entry.find("atom:link", ns)
             link = (link_el.get("href", "") if link_el is not None else "").strip()
+        guid = (entry.findtext("guid") or "").strip()
         pub_str = (entry.findtext("pubDate") or entry.findtext("atom:updated", namespaces=ns) or "").strip()
         summary = (entry.findtext("description") or entry.findtext("atom:summary", namespaces=ns) or "").strip()
         summary = re.sub(r"<[^>]+>", "", summary).strip()
@@ -137,11 +146,48 @@ def _fetch_rss(url: str, source_name: str, ticker: str, limit: int = RSS_PER_FEE
             "providerPublishTime": pub_ts,
             "link": link,
             "summary": summary[:300] if summary else "",
+            **({"guid": guid} if guid else {}),
         })
         if len(items) >= limit:
             break
 
     return items
+
+
+# A Seeking Alpha news item ("MarketCurrent") links to the symbol's news list,
+# not to itself; its guid carries the item id, and /news/<id> is its page.
+_SA_NEWS_GUID = re.compile(r"MarketCurrent:(\d+)$")
+
+
+def _fetch_seeking_alpha(ticker: str) -> list[dict]:
+    """Headlines from Seeking Alpha's per-symbol feed, each linked to its own page."""
+    if not re.fullmatch(r"[A-Z][A-Z0-9.\-]*", ticker) or ticker.endswith(".TW"):
+        return []
+    items = _fetch_rss(SEEKING_ALPHA_FEED, SEEKING_ALPHA_NAME, ticker.replace(".", "-"))
+    for item in items:
+        if m := _SA_NEWS_GUID.search(item.pop("guid", "")):
+            item["link"] = f"https://seekingalpha.com/news/{m.group(1)}"
+    return items
+
+
+def source_link(link: str) -> str:
+    """The publisher's URL behind a feed link, or *link* when it has none.
+
+    Bing wraps every article in an ``apiclick.aspx?...&url=<article>`` redirect;
+    Seeking Alpha appends ``?source=feed_symbol_<T>`` tracking. Google News
+    article links are opaque (the target is not in the URL), so they are kept:
+    they still redirect to the article in a browser. Only http(s) links are
+    returned, since the result is published as a clickable link.
+    """
+    link = (link or "").strip()
+    parts = urlsplit(link)
+    if parts.netloc.endswith("bing.com") and parts.path.endswith("/apiclick.aspx"):
+        target = parse_qs(parts.query).get("url", [""])[0]
+        if target:
+            link, parts = target, urlsplit(target)
+    if parts.netloc.endswith("seekingalpha.com") and "source=feed" in parts.query:
+        link = parts._replace(query="").geturl()
+    return link if urlsplit(link).scheme in ("http", "https") else ""
 
 
 def _short_name(company: str) -> str:
@@ -224,6 +270,7 @@ def fetch_news(ticker: str, company: str = "") -> list[dict]:
     source_counts: dict[str, int] = {"yfinance": len(yf_items)}
 
     web_sources = {name: partial(_fetch_rss, url, name, ticker) for name, url in RSS_FEEDS}
+    web_sources[SEEKING_ALPHA_NAME] = partial(_fetch_seeking_alpha, ticker)
     web_sources |= {name: partial(_fetch_site, name, site, ticker, company, prefix)
                     for name, (site, prefix) in SITE_SEARCHES.items()}
 
@@ -254,6 +301,8 @@ def fetch_news(ticker: str, company: str = "") -> list[dict]:
         seen_titles.add(key)
         unique.append(item)
 
+    for item in unique:
+        item["link"] = source_link(item.get("link", ""))
     unique.sort(key=lambda x: x.get("providerPublishTime", 0), reverse=True)
     return unique
 
@@ -344,18 +393,26 @@ def analyst_upside(info: dict) -> str | None:
     return f"{(target / price - 1) * 100:+.1f}%"
 
 
+# How many selected items reach the prompt and the report's news list.
+NEWS_LIST_LIMIT = 25
+
+
+def _zone(tzname: str):
+    try:
+        return ZoneInfo(tzname) if tzname else timezone.utc
+    except Exception:
+        return timezone.utc
+
+
 def format_news_block(news_items: list[dict], tzname: str = "") -> str:
     """Convert news list to a readable text block for the prompt.
 
     Times are in the exchange's zone when known: a story filed on the US
     evening of 11-25 is 11-26 in UTC, and the model wrote it up as 11-26 news.
     """
-    try:
-        tz = ZoneInfo(tzname) if tzname else timezone.utc
-    except Exception:
-        tz = timezone.utc
+    tz = _zone(tzname)
     lines = []
-    for i, item in enumerate(news_items[:25], 1):
+    for i, item in enumerate(news_items[:NEWS_LIST_LIMIT], 1):
         title = (item.get("title") or "").strip() or f"《未命名新聞 #{i}》"
         publisher = (item.get("publisher") or "").strip() or "未知來源"
         pub_ts = item.get("providerPublishTime", 0)
@@ -375,6 +432,57 @@ def format_news_block(news_items: list[dict], tzname: str = "") -> str:
             lines.append(f"- 摘要：{summary}")
 
     return "\n".join(lines) if lines else "（暫時無可用新聞資料）"
+
+
+# ── News list (written by Python, not the model) ──────────────────────────────
+# The model wrote the "近期新聞總覽" list as plain text, so no headline linked
+# to its article. The list is built here from the same items the prompt saw,
+# each title linked to its source, and placed in the model's report.
+NEWS_LIST_HEADING = "## 📰 近期新聞總覽"
+_MD_SPECIAL = re.compile(r"([\\`*_\[\]<>])")
+
+
+def _md_text(text: str) -> str:
+    """Escape a scraped headline for use as Markdown link text."""
+    return _MD_SPECIAL.sub(r"\\\1", " ".join(text.split()))
+
+
+def _md_url(url: str) -> str:
+    """Percent-encode what would end a Markdown link target early."""
+    return quote(url, safe=":/?#@!$&'*+,;=%~-._[]")
+
+
+def format_news_list(news_items: list[dict], tzname: str = "") -> str:
+    """The report's news list: ``- date | [title](link) — publisher``."""
+    tz = _zone(tzname)
+    lines = [NEWS_LIST_HEADING]
+    for item in news_items[:NEWS_LIST_LIMIT]:
+        title = (item.get("title") or "").strip()
+        if not title:
+            continue
+        ts = item.get("providerPublishTime") or 0
+        day = datetime.fromtimestamp(ts, tz=tz).strftime("%Y-%m-%d") if ts else "未知日期"
+        link = source_link(item.get("link", ""))
+        text = f"[{_md_text(title)}]({_md_url(link)})" if link else _md_text(title)
+        publisher = (item.get("publisher") or "").strip() or "未知來源"
+        lines.append(f"- {day} | {text} — {_md_text(publisher)}")
+    return "\n".join(lines) + "\n" if len(lines) > 1 else ""
+
+
+_MODEL_NEWS_LIST = re.compile(r"^## (?:📰|📌)[^\n]*\n.*?(?=^## |^---\s*$|\Z)", re.M | re.S)
+
+
+def place_news_list(body: str, news_list: str) -> str:
+    """Put *news_list* in the report: before the deep-dive section, else before
+    the closing disclaimer, else at the end. A list the model wrote anyway
+    (either the old 近期新聞總覽 or 新聞來源索引 section) is dropped first."""
+    if not news_list:
+        return body
+    body = _MODEL_NEWS_LIST.sub("", body)
+    for anchor in (re.compile(r"^## 🔍", re.M), re.compile(r"^---\s*\n\*本報告", re.M)):
+        if m := anchor.search(body):
+            return f"{body[:m.start()]}{news_list}\n{body[m.start():]}"
+    return f"{body.rstrip()}\n\n{news_list}"
 
 
 def build_no_news_prompt(ticker: str, info: dict, today: str) -> str:
@@ -471,6 +579,7 @@ def build_prompt(ticker: str, info: dict, news_block: str, has_news: bool = True
 - 區分事實與推論：新聞報導的事件寫成事實；你的推論要寫成「可能」「或將」，不得把推測寫成已確定的因果或結果
 - 「創歷史紀錄」「自某年以來最大」等歷史比較，只有新聞明確這樣寫時才可引用，並註明出處
 - 新聞的發布時間是其報導時間；描述事件日期時以新聞內容為準，不要把發布日期當成事件發生日
+- 不要另外列出新聞清單或來源索引：附有原文連結的新聞清單由程式自動加入報告
 - 來源為「X」的條目是社群貼文，不是新聞報導：只可作為市場情緒的參考，不得當作已證實的事實引用。
   引用 X 貼文中的任何數字或說法時，必須在同一句註明「據 X 貼文」；不得把未經新聞證實的 X 數字寫成一般事實
   （例如「散戶單日買入逾 1 億美元」應寫成「據 X 貼文，散戶單日買入逾 1 億美元（未經證實）」）。
@@ -495,10 +604,6 @@ def build_prompt(ticker: str, info: dict, news_block: str, has_news: bool = True
 - **洞察標題**：[具體說明該洞察的意義、背後驅動因素、以及對投資決策的啟示]
 [洞察應涵蓋：競爭優勢變化、財務健康度信號、產業拐點、管理層行動、技術/監管趨勢等]
 
-## 📰 近期新聞總覽
-[條列式列出新聞標題及發布時間，格式：- YYYY-MM-DD | 標題 — 來源]
-[只列出實際提供的新聞，不添加推測或憑空捏造的標題]
-
 ## 🔍 重點新聞深度分析
 [從上方實際提供的新聞中選出 3–5 則最重要的，逐一深入分析]
 [對每則新聞進行具體分析，包括對公司營運、財務、股價的潛在影響]
@@ -512,9 +617,6 @@ def build_prompt(ticker: str, info: dict, news_block: str, has_news: bool = True
 
 ## 🔮 短期關注重點
 [根據新聞，未來 1–4 週投資人應關注的事項或催化劑]
-
-## 📌 新聞來源索引
-[依序列出所有新聞：序號. 標題 — 來源 (日期)]
 
 ---
 *本報告由 AI 自動生成，僅供參考，不構成任何投資建議。*
@@ -592,7 +694,7 @@ def generate_report(
     print(f"[1/4] Fetching ticker info for {symbol}…")
     info = fetch_ticker_info(symbol)
 
-    print(f"[2/4] Fetching recent news for {symbol} (yfinance + RSS feeds + Perplexity + X)…")
+    print(f"[2/4] Fetching recent news for {symbol} (yfinance + RSS feeds + Seeking Alpha + Perplexity + X)…")
     fetched = fetch_news(symbol, info.get("name", ""))
     news_items = select_news(fetched, symbol, info.get("name", ""))
     print(f"      Found {len(fetched)} unique news items; {len(news_items)} recent and about "
@@ -623,6 +725,7 @@ def generate_report(
     print(f"[3/4] Generating report (chain: {' → '.join(p for p, _ in attempts)}, "
           f"max_tokens={max_tokens})…")
     report_body, provider, model = run_with_fallback(attempts, dispatch)
+    report_body = place_news_list(report_body, format_news_list(news_items, info.get("timezone", "")))
 
     today = date.today().isoformat()
     front_matter = frontmatter({

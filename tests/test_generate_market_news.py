@@ -365,7 +365,7 @@ def test_select_news_drops_quote_and_profile_pages(title):
 
 def test_keyword_feed_items_must_name_the_company():
     items = [
-        _item("Domino's Pizza: Consumer Weakness Is The Opportunity", "Seeking Alpha"),
+        _item("Domino's Pizza: Consumer Weakness Is The Opportunity", "Yahoo News"),
         _item("盤中速報 - 南寶(4766)大漲7.1%", "Bing News"),
         _item("Nan Pao 2026-11-20 Earnings Call", "Google News"),
         _item("Resin maker beats", "Google News", summary="Nan Pao Resins reported…"),
@@ -533,3 +533,123 @@ def test_generate_report_uses_the_short_prompt_when_selection_leaves_nothing(mon
     monkeypatch.setattr(mn, "call_openai", lambda p, m, t: sent.setdefault("p", p) and "body")
     mn.generate_report("6206.TW", "openai", "gpt-4o", 100, tmp_path)
     assert "300 字以內" in sent["p"]
+
+
+# ── Seeking Alpha feed and source links ──────────────────────────────────────
+
+SA_XML = b"""<?xml version="1.0"?>
+<rss><channel>
+  <item>
+    <title>Waymo partners with AMD to power ambitious expansion plans</title>
+    <link>https://seekingalpha.com/symbol/AMD/news?source=feed_symbol_AMD</link>
+    <guid isPermaLink="false">https://seekingalpha.com/MarketCurrent:4678111</guid>
+    <pubDate>Tue, 01 Dec 2026 09:00:00 -0500</pubDate>
+  </item>
+  <item>
+    <title>AMD: New Era Starts Now</title>
+    <link>https://seekingalpha.com/article/4973342-amd-new-era-starts-now?source=feed_symbol_AMD</link>
+    <guid isPermaLink="false">https://seekingalpha.com/Article:4973342</guid>
+    <pubDate>Tue, 01 Dec 2026 08:00:00 -0500</pubDate>
+  </item>
+</channel></rss>"""
+
+
+def test_seeking_alpha_items_link_to_their_own_page(monkeypatch):
+    urls = []
+    monkeypatch.setattr(mn, "urlopen", lambda req, **k: urls.append(req.full_url) or _FakeResp(SA_XML))
+    items = mn._fetch_seeking_alpha("AMD")
+    assert urls == ["https://seekingalpha.com/api/sa/combined/AMD.xml"]
+    assert [i["publisher"] for i in items] == ["Seeking Alpha"] * 2
+    assert items[0]["link"] == "https://seekingalpha.com/news/4678111"
+    assert "guid" not in items[0]
+    assert mn.source_link(items[1]["link"]) == \
+        "https://seekingalpha.com/article/4973342-amd-new-era-starts-now"
+
+
+@pytest.mark.parametrize("ticker", ["6206.TW", "0050.TW", "^GSPC"])
+def test_seeking_alpha_skips_non_us_symbols(monkeypatch, ticker):
+    monkeypatch.setattr(mn, "urlopen", lambda *a, **k: pytest.fail("fetched"))
+    assert mn._fetch_seeking_alpha(ticker) == []
+
+
+def test_seeking_alpha_items_are_not_held_to_the_keyword_rule():
+    now = _dt(2026, 12, 3, tzinfo=_tz.utc)
+    item = {"title": "Waymo partners to power ambitious expansion plans",
+            "publisher": "Seeking Alpha", "providerPublishTime": int(now.timestamp()) - 3600}
+    assert mn.select_news([item], "AMD", "Advanced Micro Devices, Inc.", now=now) == [item]
+
+
+def test_fetch_news_includes_seeking_alpha(monkeypatch):
+    monkeypatch.setattr(mn, "yahoo_news", lambda t: [])
+    monkeypatch.setattr(mn, "_fetch_rss", lambda *a, **k: [])
+    monkeypatch.setattr(mn, "_fetch_site", lambda *a, **k: [])
+    monkeypatch.setattr(mn, "_fetch_seeking_alpha", lambda t: [
+        {"title": "SA story", "publisher": "Seeking Alpha", "providerPublishTime": 5,
+         "link": "https://seekingalpha.com/article/1-x?source=feed_symbol_AMD"}])
+    out = mn.fetch_news("AMD")
+    assert out == [{"title": "SA story", "publisher": "Seeking Alpha",
+                    "providerPublishTime": 5, "link": "https://seekingalpha.com/article/1-x"}]
+
+
+@pytest.mark.parametrize("link, real", [
+    ("http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=1"
+     "&url=https%3a%2f%2fwww.example.com%2fa%2fb&c=2&mkt=en-us", "https://www.example.com/a/b"),
+    ("https://finance.yahoo.com/news/x.html", "https://finance.yahoo.com/news/x.html"),
+    ("https://news.google.com/rss/articles/CBMi?oc=5", "https://news.google.com/rss/articles/CBMi?oc=5"),
+    ("javascript:alert(1)", ""),
+    ("", ""),
+])
+def test_source_link_unwraps_redirects_and_keeps_only_web_links(link, real):
+    assert mn.source_link(link) == real
+
+
+def test_news_list_links_every_title():
+    out = mn.format_news_list([
+        {"title": "AMD [beats] *estimates*", "publisher": "Reuters",
+         "providerPublishTime": 1764633600, "link": "https://e.com/a (b)"},
+        {"title": "No link here", "publisher": "", "providerPublishTime": 0},
+        {"title": "", "link": "https://e.com/skip"},
+    ], "America/New_York")
+    lines = out.splitlines()
+    assert lines[0] == mn.NEWS_LIST_HEADING
+    assert lines[1] == ("- 2025-12-01 | [AMD \\[beats\\] \\*estimates\\*](https://e.com/a%20%28b%29)"
+                        " — Reuters")
+    assert lines[2] == "- 未知日期 | No link here — 未知來源"
+    assert len(lines) == 3
+    assert mn.format_news_list([]) == ""
+
+
+def test_news_list_replaces_the_models_own_list():
+    body = ("# R\n\n## 💡 關鍵洞察\n- a\n\n## 📰 近期新聞總覽\n- 2026-12-01 | plain — X\n\n"
+            "## 🔍 重點新聞深度分析\nx\n\n## 📌 新聞來源索引\n1. plain — X\n\n"
+            "---\n*本報告由 AI 自動生成，僅供參考，不構成任何投資建議。*\n")
+    out = mn.place_news_list(body, "## 📰 近期新聞總覽\n- linked\n")
+    assert "plain" not in out
+    assert out.count("📰") == 1 and "📌" not in out
+    assert out.index("- linked") < out.index("## 🔍") < out.index("*本報告")
+
+
+def test_news_list_without_a_deep_dive_goes_before_the_disclaimer():
+    body = "# R\n\n## 💡 關鍵洞察\n- a\n\n---\n*本報告由 AI 自動生成。*\n"
+    out = mn.place_news_list(body, "## 📰 近期新聞總覽\n- linked\n")
+    assert out.index("- a") < out.index("- linked") < out.index("*本報告")
+    assert mn.place_news_list("body", "") == "body"
+
+
+def test_prompt_leaves_the_news_list_to_python():
+    prompt = mn.build_prompt("AMD", {"name": "AMD"}, "NEWS")
+    assert "## 📰" not in prompt and "## 📌" not in prompt
+    assert "由程式自動加入" in prompt
+
+
+def test_generate_report_adds_the_linked_news_list(monkeypatch, tmp_path):
+    monkeypatch.setattr(mn, "fetch_ticker_info", lambda t, obj=None: {"name": "Apple"})
+    monkeypatch.setattr(mn, "fetch_news", lambda t, company="": [{"title": "x"}])
+    monkeypatch.setattr(mn, "select_news", lambda items, *a, **k: [
+        {"title": "Apple story", "publisher": "Seeking Alpha", "providerPublishTime": 1764633600,
+         "link": "https://seekingalpha.com/news/1"}])
+    monkeypatch.setattr(mn, "call_openai", lambda p, m, t: "# R\n\n## 🔍 重點新聞深度分析\nx\n")
+    mn.generate_report("AAPL", "openai", "gpt-4o", 12000, tmp_path)
+    text = next(tmp_path.glob("*.md")).read_text(encoding="utf-8")
+    assert "[Apple story](https://seekingalpha.com/news/1) — Seeking Alpha" in text
+    assert text.index("Apple story") < text.index("## 🔍")
