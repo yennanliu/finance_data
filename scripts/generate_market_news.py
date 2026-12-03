@@ -163,7 +163,8 @@ def _fetch_seeking_alpha(ticker: str) -> list[dict]:
     """Headlines from Seeking Alpha's per-symbol feed, each linked to its own page."""
     if not re.fullmatch(r"[A-Z][A-Z0-9.\-]*", ticker) or ticker.endswith(".TW"):
         return []
-    items = _fetch_rss(SEEKING_ALPHA_FEED, SEEKING_ALPHA_NAME, ticker.replace(".", "-"))
+    # Yahoo writes class shares as BRK-B; Seeking Alpha's feed is BRK.B (BRK-B is a 404).
+    items = _fetch_rss(SEEKING_ALPHA_FEED, SEEKING_ALPHA_NAME, ticker.replace("-", "."))
     for item in items:
         if m := _SA_NEWS_GUID.search(item.pop("guid", "")):
             item["link"] = f"https://seekingalpha.com/news/{m.group(1)}"
@@ -183,17 +184,22 @@ def source_link(link: str) -> str:
     Seeking Alpha appends ``?source=feed_symbol_<T>`` tracking. Google News
     article links are opaque (the target is not in the URL), so they are kept:
     they still redirect to the article in a browser. Only http(s) links are
-    returned, since the result is published as a clickable link.
+    returned, since the result is published as a clickable link. A malformed
+    URL ("https://[broken") gives "" instead of raising: this runs outside the
+    fetchers' error handling, so an exception would abort the report.
     """
     link = (link or "").strip()
-    parts = urlsplit(link)
-    if _on_host(parts, "bing.com") and parts.path.endswith("/apiclick.aspx"):
-        target = parse_qs(parts.query).get("url", [""])[0]
-        if target:
-            link, parts = target, urlsplit(target)
-    if _on_host(parts, "seekingalpha.com") and "source=feed" in parts.query:
-        link = parts._replace(query="").geturl()
-    return link if urlsplit(link).scheme in ("http", "https") else ""
+    try:
+        parts = urlsplit(link)
+        if _on_host(parts, "bing.com") and parts.path.endswith("/apiclick.aspx"):
+            target = parse_qs(parts.query).get("url", [""])[0]
+            if target:
+                link, parts = target, urlsplit(target)
+        if _on_host(parts, "seekingalpha.com") and "source=feed" in parts.query:
+            link = parts._replace(query="").geturl()
+        return link if urlsplit(link).scheme in ("http", "https") else ""
+    except ValueError:
+        return ""
 
 
 def _short_name(company: str) -> str:
@@ -482,9 +488,9 @@ def place_news_list(body: str, news_list: str) -> str:
     """Put *news_list* in the report: before the deep-dive section, else before
     the closing disclaimer, else at the end. A list the model wrote anyway
     (either the old 近期新聞總覽 or 新聞來源索引 section) is dropped first."""
+    body = _MODEL_NEWS_LIST.sub("", body)
     if not news_list:
         return body
-    body = _MODEL_NEWS_LIST.sub("", body)
     for anchor in (re.compile(r"^## 🔍", re.M), re.compile(r"^---\s*\n\*本報告", re.M)):
         if m := anchor.search(body):
             return f"{body[:m.start()]}{news_list}\n{body[m.start():]}"

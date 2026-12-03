@@ -566,6 +566,13 @@ def test_seeking_alpha_items_link_to_their_own_page(monkeypatch):
         "https://seekingalpha.com/article/4973342-amd-new-era-starts-now"
 
 
+def test_seeking_alpha_uses_the_dot_form_for_class_shares(monkeypatch):
+    urls = []
+    monkeypatch.setattr(mn, "urlopen", lambda req, **k: urls.append(req.full_url) or _FakeResp(SA_XML))
+    mn._fetch_seeking_alpha("BRK-B")
+    assert urls == ["https://seekingalpha.com/api/sa/combined/BRK.B.xml"]
+
+
 @pytest.mark.parametrize("ticker", ["6206.TW", "0050.TW", "^GSPC"])
 def test_seeking_alpha_skips_non_us_symbols(monkeypatch, ticker):
     monkeypatch.setattr(mn, "urlopen", lambda *a, **k: pytest.fail("fetched"))
@@ -603,6 +610,8 @@ def test_fetch_news_includes_seeking_alpha(monkeypatch):
     ("https://seekingalpha.com.evil.example/a?source=feed_x",
      "https://seekingalpha.com.evil.example/a?source=feed_x"),
     ("javascript:alert(1)", ""),
+    ("https://[broken", ""),
+    ("http://www.bing.com/news/apiclick.aspx?url=https%3a%2f%2f%5bbroken", ""),
     ("", ""),
 ])
 def test_source_link_unwraps_redirects_and_keeps_only_web_links(link, real):
@@ -640,6 +649,9 @@ def test_news_list_without_a_deep_dive_goes_before_the_disclaimer():
     out = mn.place_news_list(body, "## 📰 近期新聞總覽\n- linked\n")
     assert out.index("- a") < out.index("- linked") < out.index("*本報告")
     assert mn.place_news_list("body", "") == "body"
+    # No selected news: a list the model wrote anyway is still removed.
+    assert "plain" not in mn.place_news_list(
+        "# R\n\n## 📰 近期新聞總覽\n- plain\n\n## 🔮 短期關注重點\nx\n", "")
 
 
 def test_prompt_leaves_the_news_list_to_python():
