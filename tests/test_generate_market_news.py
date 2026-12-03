@@ -596,6 +596,12 @@ def test_fetch_news_includes_seeking_alpha(monkeypatch):
      "&url=https%3a%2f%2fwww.example.com%2fa%2fb&c=2&mkt=en-us", "https://www.example.com/a/b"),
     ("https://finance.yahoo.com/news/x.html", "https://finance.yahoo.com/news/x.html"),
     ("https://news.google.com/rss/articles/CBMi?oc=5", "https://news.google.com/rss/articles/CBMi?oc=5"),
+    ("https://notbing.com/apiclick.aspx?url=https%3a%2f%2fevil.example", 
+     "https://notbing.com/apiclick.aspx?url=https%3a%2f%2fevil.example"),
+    ("https://fakeseekingalpha.com/a?source=feed_symbol_AMD",
+     "https://fakeseekingalpha.com/a?source=feed_symbol_AMD"),
+    ("https://seekingalpha.com.evil.example/a?source=feed_x",
+     "https://seekingalpha.com.evil.example/a?source=feed_x"),
     ("javascript:alert(1)", ""),
     ("", ""),
 ])

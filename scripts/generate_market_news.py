@@ -170,6 +170,12 @@ def _fetch_seeking_alpha(ticker: str) -> list[dict]:
     return items
 
 
+def _on_host(parts, domain: str) -> bool:
+    """Whether *parts* is on *domain* or a subdomain of it (not "notbing.com")."""
+    host = (parts.hostname or "").lower()
+    return host == domain or host.endswith(f".{domain}")
+
+
 def source_link(link: str) -> str:
     """The publisher's URL behind a feed link, or *link* when it has none.
 
@@ -181,11 +187,11 @@ def source_link(link: str) -> str:
     """
     link = (link or "").strip()
     parts = urlsplit(link)
-    if parts.netloc.endswith("bing.com") and parts.path.endswith("/apiclick.aspx"):
+    if _on_host(parts, "bing.com") and parts.path.endswith("/apiclick.aspx"):
         target = parse_qs(parts.query).get("url", [""])[0]
         if target:
             link, parts = target, urlsplit(target)
-    if parts.netloc.endswith("seekingalpha.com") and "source=feed" in parts.query:
+    if _on_host(parts, "seekingalpha.com") and "source=feed" in parts.query:
         link = parts._replace(query="").geturl()
     return link if urlsplit(link).scheme in ("http", "https") else ""
 
