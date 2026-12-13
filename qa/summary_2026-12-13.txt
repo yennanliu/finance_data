@@ -1,0 +1,42 @@
+
+============================================================
+
+Recent — last 2 UTC days (2026-12-12, 2026-12-13)
+Total scanned : 124
+Bad reports   : 19  (15.3%)
+
+Issue breakdown:
+  DCF_GAP                 16  the computed DCF value is more than 50% away from the price: a reading to review, not an arithmetic error
+  RR_MISMATCH              2  a stated R/R matches neither target from its own entry/stop
+  ARITHMETIC               1  a derived valuation (§8.8 total, MOS, DCF premium) does not recompute from the report's own figures
+
+------------------------------------------------------------
+
+All scanned reports
+Total scanned : 3165
+Bad reports   : 283  (8.9%)
+
+Issue breakdown:
+  DCF_GAP                165  the computed DCF value is more than 50% away from the price: a reading to review, not an arithmetic error
+  DUPLICATE               98  same ticker+type+date with a -2 / -3 suffix
+  STALE_PRICE             19  a newer completed session existed before the report date
+  RR_MISMATCH              9  a stated R/R matches neither target from its own entry/stop
+  ARITHMETIC               6  a derived valuation (§8.8 total, MOS, DCF premium) does not recompute from the report's own figures
+  VALUATION_OVERRIDE       5  the §8.8 table is not the methods and weights the pipeline computed (front matter `valuation`)
+  RR_TOO_LOW               5  a recommended strategy's reward/risk to T1 is below 1 : 1.5, or its T1 is the current price
+  STORE_MISMATCH           4  the close the report was given is not the committed price store's close for that date
+  DERIVATION               2  a step of a $$ … $$ or $ … $ equation chain does not recompute (a = b that is false)
+
+Top 10 tickers by bad-report count:
+  ktos           20 / 88   bad
+  amd            19 / 80   bad
+  pltr           19 / 88   bad
+  vst            19 / 94   bad
+  amzn           18 / 89   bad
+  mrvl           18 / 45   bad
+  sndk           18 / 30   bad
+  tsla           18 / 80   bad
+  skhy           13 / 48   bad
+  grab           12 / 92   bad
+
+CSV written → qa/bad_reports_2026-12-13.csv
