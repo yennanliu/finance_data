@@ -1,0 +1,1035 @@
+Generated: 2026-12-18 01:18 UTC
+Model: gemini-3.5-flash
+Purpose: Fundamental long-term US stock watchlist (under-the-radar)
+======================================================================
+
+---
+Rank: 1
+Ticker: EME
+Company: EMCOR Group, Inc.
+Sector: Industrials
+Market Cap: ~$26.5B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 14.5%
+  - EPS Growth (forward): 18.2%
+  - P/E (fwd): 22.4x  |  PEG: 1.23
+  - Debt/Equity: 0.12
+  - FCF Yield: 4.8%
+Investment Thesis:
+  EMCOR is a premier provider of mechanical and electrical construction and facilities services. The company is benefiting from massive structural tailwinds including domestic manufacturing re-shoring, semiconductor fab construction, and data center buildouts for AI infrastructure. It flies under the radar of mainstream growth tech investors despite generating compounding double-digit earnings growth and maintaining a fortress balance sheet.
+Key Risk:
+  Labor shortages for specialized trades or broad delays in large-scale commercial capital expenditures could slow backlog execution.
+---
+---
+Rank: 2
+Ticker: FIX
+Company: Comfort Systems USA, Inc.
+Sector: Industrials
+Market Cap: ~$16.2B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 18.0%
+  - EPS Growth (forward): 24.1%
+  - P/E (fwd): 24.0x  |  PEG: 1.00
+  - Debt/Equity: 0.08
+  - FCF Yield: 4.6%
+Investment Thesis:
+  Comfort Systems provides critical HVAC and electrical installation services tailored to complex industrial, technology, and healthcare settings. Its prefabrication strategy creates an operational moat with superior margins relative to regional competitors. Despite benefiting directly from data center and reshoring tailwinds, it remains under-owned by mainstream retail and institutional tech funds.
+Key Risk:
+  Fixed-price contract cost overruns due to supply chain bottlenecks or wage inflation could pressure operating margins.
+---
+---
+Rank: 3
+Ticker: MEDP
+Company: Medpace Holdings, Inc.
+Sector: Healthcare
+Market Cap: ~$12.4B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 15.2%
+  - EPS Growth (forward): 19.5%
+  - P/E (fwd): 23.1x  |  PEG: 1.18
+  - Debt/Equity: 0.04
+  - FCF Yield: 4.5%
+Investment Thesis:
+  Medpace is a specialized Contract Research Organization (CRO) focusing on small-to-midsize biotech clients. Its decentralized operational model and disciplined project selection yield higher operating margins than larger legacy competitors. The stock is often overlooked during broad biotech market downturns, presenting attractive long-term entry points into a high-ROIC business.
+Key Risk:
+  Tightening venture capital funding for early-stage biotech companies could reduce client R&D spending and trial volume.
+---
+---
+Rank: 4
+Ticker: KNSL
+Company: Kinsale Capital Group, Inc.
+Sector: Financials
+Market Cap: ~$11.8B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 20.4%
+  - EPS Growth (forward): 22.0%
+  - P/E (fwd): 24.5x  |  PEG: 1.11
+  - Debt/Equity: 0.18
+  - FCF Yield: 4.2%
+Investment Thesis:
+  Kinsale is a high-growth excess and surplus (E&S) lines insurer utilizing a proprietary tech platform for automated underwriting and risk pricing. This technology stack drives industry-leading combined ratios and expense ratios well below conventional peers. Market perception often incorrectly lumps Kinsale with commoditized insurance stocks, ignoring its long-term compounding power.
+Key Risk:
+  An influx of capital into the E&S market could soften premium pricing, or a cluster of severe catastrophe events could impact short-term underwriting profit.
+---
+---
+Rank: 5
+Ticker: HALO
+Company: Halozyme Therapeutics, Inc.
+Sector: Healthcare
+Market Cap: ~$7.8B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 18.5%
+  - EPS Growth (forward): 22.4%
+  - P/E (fwd): 14.2x  |  PEG: 0.63
+  - Debt/Equity: 0.85
+  - FCF Yield: 6.8%
+Investment Thesis:
+  Halozyme licenses its proprietary ENHANZE drug delivery technology, enabling intravenous drugs to be administered quickly under the skin. High-margin, high-return royalty streams from blue-chip pharmaceutical partners fuel substantial free cash flow with minimal ongoing capital requirements. The market undervalues its recurring royalty tollbooth model, focusing excessively on patent cliff anxieties.
+Key Risk:
+  Potential patent challenges to its key enzyme platform or slower customer adoption of co-formulated treatments.
+---
+---
+Rank: 6
+Ticker: WMS
+Company: Advanced Drainage Systems, Inc.
+Sector: Industrials
+Market Cap: ~$13.1B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 11.2%
+  - EPS Growth (forward): 16.0%
+  - P/E (fwd): 20.5x  |  PEG: 1.28
+  - Debt/Equity: 0.72
+  - FCF Yield: 5.1%
+Investment Thesis:
+  Advanced Drainage Systems manufactures thermoplastic corrugated pipe and water management solutions, steadily capturing market share from traditional concrete pipe. Its structural competitive advantage relies on a nationwide recycling network that lowers raw material costs while fulfilling ESG mandates. The business is largely neglected by financial media despite clear regulatory tailwinds in storm-water management infrastructure.
+Key Risk:
+  Downturns in non-residential construction activity or sharp increases in post-consumer resin input costs.
+---
+---
+Rank: 7
+Ticker: CRS
+Company: Carpenter Technology Corporation
+Sector: Materials
+Market Cap: ~$7.6B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 16.4%
+  - EPS Growth (forward): 28.5%
+  - P/E (fwd): 18.2x  |  PEG: 0.64
+  - Debt/Equity: 0.42
+  - FCF Yield: 5.0%
+Investment Thesis:
+  Carpenter Technology is a leader in high-performance specialty alloys for aerospace, defense, and medical applications. Technological barriers to entry and long certification cycles create a formidable economic moat for its specialty formulations. The ongoing multi-year aerospace manufacturing supercycle and structural supply tightness offer sustained pricing power that mainstream screeners have yet to fully value.
+Key Risk:
+  Commercial aircraft build-rate disruptions or severe price volatility in key raw materials like nickel and cobalt.
+---
+---
+Rank: 8
+Ticker: CORT
+Company: Corcept Therapeutics Incorporated
+Sector: Healthcare
+Market Cap: ~$5.2B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 22.0%
+  - EPS Growth (forward): 26.2%
+  - P/E (fwd): 17.1x  |  PEG: 0.65
+  - Debt/Equity: 0.00
+  - FCF Yield: 5.8%
+Investment Thesis:
+  Corcept is a commercial-stage biopharmaceutical company focused on modulating cortisol activity to treat metabolic, oncology, and endocrine disorders. Its lead commercial franchise delivers strong cash flow supporting pipeline expansion with zero long-term debt. It remains unloved due to past patent litigation noise, providing an attractive risk/reward profile as clinical catalysts mature.
+Key Risk:
+  Generic entry threats to its core hypercortisolism treatment or adverse clinical trial outcomes for pipeline candidates.
+---
+---
+Rank: 9
+Ticker: HUBB
+Company: Hubbell Incorporated
+Sector: Industrials
+Market Cap: ~$22.4B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 10.1%
+  - EPS Growth (forward): 14.3%
+  - P/E (fwd): 21.2x  |  PEG: 1.48
+  - Debt/Equity: 0.48
+  - FCF Yield: 4.5%
+Investment Thesis:
+  Hubbell provides critical electrical components, utility grid modernization hardware, and lighting solutions across North America. The grid transformation away from fossil fuels toward renewable interconnection and grid resilience requires heavy utility investment in Hubbell's products. It acts as an essential, high-moat utility ecosystem play without the excessive multiples of trendy clean-tech stocks.
+Key Risk:
+  Reductions in capital expenditure programs by major electric utilities or supply chain bottlenecks for raw copper and steel.
+---
+---
+Rank: 10
+Ticker: AIT
+Company: Applied Industrial Technologies, Inc.
+Sector: Industrials
+Market Cap: ~$9.2B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 9.2%
+  - EPS Growth (forward): 14.1%
+  - P/E (fwd): 18.5x  |  PEG: 1.31
+  - Debt/Equity: 0.32
+  - FCF Yield: 5.4%
+Investment Thesis:
+  Applied Industrial Technologies is a distributor of industrial bearings, power transmission components, and fluid power systems. Its technical engineering sales force builds deep sticky customer relationships by optimizing industrial automation and maintenance. The company quietly generates double-digit ROIC and robust cash flow while staying under the radar of retail growth investors.
+Key Risk:
+  Broader industrial slowdowns leading to deferred routine factory maintenance and lower capital expenditures by industrial clients.
+---
+---
+Rank: 11
+Ticker: LNTH
+Company: Lantheus Holdings, Inc.
+Sector: Healthcare
+Market Cap: ~$6.1B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 15.0%
+  - EPS Growth (forward): 18.1%
+  - P/E (fwd): 13.0x  |  PEG: 0.72
+  - Debt/Equity: 0.38
+  - FCF Yield: 7.2%
+Investment Thesis:
+  Lantheus is a dominant leader in radiopharmaceuticals and precision diagnostic imaging, notably for prostate cancer detection (PyL/Pylarify). The rapid growth of targeted radiotherapy creates a structural tailwind for its diagnostic imaging products. Despite trades at a steep discount to healthcare tech peers, it generates high cash flow yields with a fortress-like balance sheet.
+Key Risk:
+  Competitive entrants in radiopharmaceutical diagnostics or potential reimbursement cuts from Medicare/private payors.
+---
+---
+Rank: 12
+Ticker: UFPT
+Company: UFP Technologies, Inc.
+Sector: Healthcare
+Market Cap: ~$2.3B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 16.1%
+  - EPS Growth (forward): 21.0%
+  - P/E (fwd): 22.5x  |  PEG: 1.07
+  - Debt/Equity: 0.22
+  - FCF Yield: 4.1%
+Investment Thesis:
+  UFP Technologies designs single-use components, specialized packaging, and complex devices primarily for medical device OEMs. Long customer qualification processes and regulatory approvals create high switching costs and high customer retention. It operates as a obscure niche provider that compounds capital efficiently away from retail financial media attention.
+Key Risk:
+  Inventory destocking by key medical device customer accounts or integration friction from acquired businesses.
+---
+---
+Rank: 13
+Ticker: BLDR
+Company: Builders FirstSource, Inc.
+Sector: Industrials
+Market Cap: ~$21.5B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 10.0%
+  - EPS Growth (forward): 15.2%
+  - P/E (fwd): 14.2x  |  PEG: 0.93
+  - Debt/Equity: 0.78
+  - FCF Yield: 6.5%
+Investment Thesis:
+  Builders FirstSource is the leading US supplier of structural building products, prefabricated components, and value-added trusses. Its shift toward digital estimating software and prefabricated components structural drives structural margin expansion regardless of cyclical housing swings. It trades at single-digit to low-double-digit forward multiples despite continuous aggressive share buybacks.
+Key Risk:
+  A prolonged spike in mortgage rates severely depressing single-family housing starts across core US sunbelt markets.
+---
+---
+Rank: 14
+Ticker: LFUS
+Company: Littelfuse, Inc.
+Sector: Technology
+Market Cap: ~$6.8B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 10.3%
+  - EPS Growth (forward): 15.0%
+  - P/E (fwd): 19.1x  |  PEG: 1.27
+  - Debt/Equity: 0.34
+  - FCF Yield: 4.8%
+Investment Thesis:
+  Littelfuse is a global leader in circuit protection, sensor technology, and power control components. It acts as an essential pick-and-shovel play on high-voltage electric vehicle architecture, industrial automation, and renewable energy grids. The company maintains conservative financial leverage and steady margin expansion, avoided by speculative tech traders seeking higher volatility.
+Key Risk:
+  Cyclical downturns in automotive production or consumer electronics demand dragging on short-term component volumes.
+---
+---
+Rank: 15
+Ticker: SAIA
+Company: Saia, Inc.
+Sector: Industrials
+Market Cap: ~$12.3B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 12.1%
+  - EPS Growth (forward): 17.2%
+  - P/E (fwd): 22.2x  |  PEG: 1.29
+  - Debt/Equity: 0.10
+  - FCF Yield: 3.8%
+Investment Thesis:
+  Saia is a high-efficiency less-than-truckload (LTL) freight carrier expanding its terminal network footprint aggressively across North America. Real estate requirements and high capital intensity create massive barriers to entry in the LTL space. Saia's operational execution and real estate footprint expansion allow it to gain market share with pricing power.
+Key Risk:
+  Broad macroeconomic softness reducing industrial freight volumes or aggressive price competition among regional freight carriers.
+---
+---
+Rank: 16
+Ticker: CSWI
+Company: CSW Industrials, Inc.
+Sector: Industrials
+Market Cap: ~$5.6B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 13.0%
+  - EPS Growth (forward): 17.0%
+  - P/E (fwd): 24.1x  |  PEG: 1.41
+  - Debt/Equity: 0.18
+  - FCF Yield: 4.0%
+Investment Thesis:
+  CSW Industrials delivers specialized performance products, including HVAC chemicals, sealers, and architecturally specified safety components. Strong brand equity and embedded installer habits give the company pricing power and resilient gross margins. It quietly delivers superior return on invested capital while remaining virtually unknown to mainstream financial media.
+Key Risk:
+  Cost spikes in chemical feedstocks or reduced residential retrofit activity due to broad consumer spending slowdowns.
+---
+---
+Rank: 17
+Ticker: MUSA
+Company: Murphy USA Inc.
+Sector: Consumer Discretionary
+Market Cap: ~$11.2B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 8.2%
+  - EPS Growth (forward): 13.5%
+  - P/E (fwd): 16.4x  |  PEG: 1.21
+  - Debt/Equity: 0.88
+  - FCF Yield: 6.0%
+Investment Thesis:
+  Murphy USA operates a high-density network of low-cost convenience stores and fuel stations adjacent to Walmart stores. Its structural low-cost operating model enables outsized fuel margins and expanding high-margin tobacco and snack sales. Management excels at disciplined capital allocation, using cash flows for consistent, opportunistic share repurchases.
+Key Risk:
+  Rapid adoption of electric vehicles depressing long-term retail fuel demand or regulatory changes affecting tobacco margins.
+---
+---
+Rank: 18
+Ticker: ESAB
+Company: ESAB Corporation
+Sector: Industrials
+Market Cap: ~$6.3B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 9.1%
+  - EPS Growth (forward): 14.4%
+  - P/E (fwd): 18.0x  |  PEG: 1.25
+  - Debt/Equity: 0.52
+  - FCF Yield: 5.2%
+Investment Thesis:
+  ESAB is a global manufacturer of fabrication technology, welding equipment, and cutting automation systems. Spun off from Colfax, ESAB leverages continuous execution frameworks (EBMS) to expand operating margins and generate strong cash flow. It trades at a discount to broader high-quality industrial compounders despite its dominant global market share.
+Key Risk:
+  Geopolitical trade disruptions or cyclical capital expenditure cutbacks in global heavy manufacturing sectors.
+---
+---
+Rank: 19
+Ticker: QLYS
+Company: Qualys, Inc.
+Sector: Technology
+Market Cap: ~$5.1B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 12.0%
+  - EPS Growth (forward): 15.0%
+  - P/E (fwd): 21.0x  |  PEG: 1.40
+  - Debt/Equity: 0.00
+  - FCF Yield: 5.5%
+Investment Thesis:
+  Qualys provides cloud-native security, compliance, and vulnerability management platforms. Unlike many loss-making high-growth cybersecurity darlings, Qualys yields operating margins over 35% with zero debt. It is overlooked by growth-at-any-cost investors, offering cash-flow-focused investors a reliable compounder.
+Key Risk:
+  Intense competition from comprehensive enterprise security suites (e.g., CrowdStrike, Palo Alto Networks) pricing out niche vulnerability features.
+---
+---
+Rank: 20
+Ticker: BMI
+Company: Badger Meter, Inc.
+Sector: Industrials
+Market Cap: ~$6.4B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 14.1%
+  - EPS Growth (forward): 18.0%
+  - P/E (fwd): 25.0x  |  PEG: 1.38
+  - Debt/Equity: 0.00
+  - FCF Yield: 3.5%
+Investment Thesis:
+  Badger Meter manufactures smart water meters and advanced metering infrastructure (AMI) paired with SaaS analytics software. Municipalities are upgrading legacy mechanical meters to digital systems to preserve water resources and detect leaks. With zero debt and multi-year order backlogs, Badger Meter benefits from non-cyclical municipal spending trends.
+Key Risk:
+  Municipal budget freezes or supply chain delays affecting cellular endpoints and electronic sub-components.
+---
+---
+Rank: 21
+Ticker: VMI
+Company: Valmont Industries, Inc.
+Sector: Industrials
+Market Cap: ~$6.7B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 8.4%
+  - EPS Growth (forward): 14.0%
+  - P/E (fwd): 17.2x  |  PEG: 1.23
+  - Debt/Equity: 0.58
+  - FCF Yield: 5.5%
+Investment Thesis:
+  Valmont Industries is a leading manufacturer of center-pivot irrigation equipment for agriculture and structural utility poles for power grids. It benefits simultaneously from global food security needs and electric grid modernization investments. The stock stays under-the-radar due to its hybrid exposure to agriculture and industrial infrastructure sectors.
+Key Risk:
+  Depressed crop prices lowering farmer net income and capital expenditures on modern irrigation systems.
+---
+---
+Rank: 22
+Ticker: WSO
+Company: Watsco, Inc.
+Sector: Industrials
+Market Cap: ~$17.8B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 9.0%
+  - EPS Growth (forward): 16.0%
+  - P/E (fwd): 22.0x  |  PEG: 1.38
+  - Debt/Equity: 0.12
+  - FCF Yield: 4.2%
+Investment Thesis:
+  Watsco is the largest North American distributor of heating, air conditioning, and refrigeration equipment. Its scale, proprietary e-commerce platforms, and technician apps create severe market fragmentation advantages over local distributors. Watsco is a quiet compounder benefiting from long-term secular trends toward energy-efficient HVAC upgrades.
+Key Risk:
+  Milder-than-expected weather conditions reducing emergency residential replacement demand during peak summer or winter months.
+---
+---
+Rank: 23
+Ticker: GNTX
+Company: Gentex Corporation
+Sector: Consumer Cyclical
+Market Cap: ~$7.4B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 10.2%
+  - EPS Growth (forward): 15.1%
+  - P/E (fwd): 15.0x  |  PEG: 1.00
+  - Debt/Equity: 0.00
+  - FCF Yield: 6.0%
+Investment Thesis:
+  Gentex commands a near-monopoly (~90% market share) in automatic-dimming rearview mirrors for the automotive industry. It continues to increase content-per-vehicle through full-display mirrors, driver-monitoring cameras, and tolling modules. The business generates high ROIC and carries zero long-term debt, yet trades at a modest valuation due to auto cycle fatigue.
+Key Risk:
+  Automotive OEM production cuts or slow adoption rates of higher-value mirror technology packages.
+---
+---
+Rank: 24
+Ticker: PRI
+Company: Primerica, Inc.
+Sector: Financials
+Market Cap: ~$9.1B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 9.4%
+  - EPS Growth (forward): 14.2%
+  - P/E (fwd): 12.2x  |  PEG: 0.86
+  - Debt/Equity: 0.28
+  - FCF Yield: 7.5%
+Investment Thesis:
+  Primerica distributes term life insurance and financial products to middle-income households across North America. Its distribution model creates low customer acquisition costs and defensive recurring premium revenues. Its valuation remains perpetually discounted compared to asset managers, despite delivering high returns on equity.
+Key Risk:
+  Regulatory shifts impacting direct-selling distribution models or persistent inflation squeezing middle-income discretionary savings.
+---
+---
+Rank: 25
+Ticker: ALSN
+Company: Allison Transmission Holdings, Inc.
+Sector: Industrials
+Market Cap: ~$7.1B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 8.0%
+  - EPS Growth (forward): 13.8%
+  - P/E (fwd): 11.2x  |  PEG: 0.81
+  - Debt/Equity: 0.82
+  - FCF Yield: 7.8%
+Investment Thesis:
+  Allison Transmission is the dominant manufacturer of fully automatic transmissions for medium- and heavy-duty commercial vehicles. Its products lower total cost of ownership for municipal and vocational fleets, establishing a durable economic moat. The stock trades at a deep value valuation due to market concerns over fleet electrification timelines that remain overly optimistic.
+Key Risk:
+  Accelerated adoption of fully electric commercial trucks bypassing traditional automatic transmission architectures.
+---
+---
+Rank: 26
+Ticker: SITE
+Company: SiteOne Landscape Supply, Inc.
+Sector: Industrials
+Market Cap: ~$6.4B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 10.2%
+  - EPS Growth (forward): 16.0%
+  - P/E (fwd): 23.2x  |  PEG: 1.45
+  - Debt/Equity: 0.38
+  - FCF Yield: 4.3%
+Investment Thesis:
+  SiteOne is the largest wholesale distributor of landscape supplies in North America, executing a roll-up strategy in a fragmented market. Scale advantages in purchasing, logistics, and private-label products allow SiteOne to steadily expand gross margins. Financial media rarely covers this category, leaving a high-ROIC compounder available at reasonable valuations.
+Key Risk:
+  Sharp decline in commercial landscaping projects or residential repair and remodel activity due to macroeconomic headwinds.
+---
+---
+Rank: 27
+Ticker: TKR
+Company: The Timken Company
+Sector: Industrials
+Market Cap: ~$6.1B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 7.5%
+  - EPS Growth (forward): 12.0%
+  - P/E (fwd): 14.1x  |  PEG: 1.18
+  - Debt/Equity: 0.62
+  - FCF Yield: 6.4%
+Investment Thesis:
+  Timken designs engineered bearings and industrial motion products essential for renewable energy, rail, and automation machinery. The pivot toward high-growth end markets like wind power and precision robotics enhances revenue stability. Timken offers dependable dividend growth and high cash generation at a moderate forward multiple.
+Key Risk:
+  Cyclical downturns in global heavy industrial production and weakness in renewable infrastructure deployment timing.
+---
+---
+Rank: 28
+Ticker: MATX
+Company: Matson, Inc.
+Sector: Industrials
+Market Cap: ~$4.6B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 8.1%
+  - EPS Growth (forward): 12.4%
+  - P/E (fwd): 11.0x  |  PEG: 0.89
+  - Debt/Equity: 0.24
+  - FCF Yield: 8.0%
+Investment Thesis:
+  Matson provides ocean transportation and logistics services across Pacific trade lanes, holding niche dominant positions in Hawaii, Alaska, and expedited China-US routes. Its specialized port terminal assets and premium service speeds command price premiums over ocean shipping peers. It maintains a clean balance sheet and returns massive capital to shareholders via buybacks and dividends.
+Key Risk:
+  Severe decline in transpacific ocean container shipping rates or broader slowdowns in US consumer imports.
+---
+---
+Rank: 29
+Ticker: TNC
+Company: Tennant Company
+Sector: Industrials
+Market Cap: ~$2.1B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 8.0%
+  - EPS Growth (forward): 13.0%
+  - P/E (fwd): 15.1x  |  PEG: 1.16
+  - Debt/Equity: 0.28
+  - FCF Yield: 6.2%
+Investment Thesis:
+  Tennant is a designer and manufacturer of motorized floor cleaning equipment and autonomous cleaning robots. Its transition toward robotic cleaning machines (AMRs) provides high-margin recurring SaaS software and maintenance contract revenue. It is a small-cap compounder overlooked by mainstream institutional managers focused on consumer tech.
+Key Risk:
+  Supply disruptions for specialized robotic sensors or deferral of facility equipment purchases by enterprise logistics customers.
+---
+---
+Rank: 30
+Ticker: MHO
+Company: M/I Homes, Inc.
+Sector: Consumer Cyclical
+Market Cap: ~$3.7B
+Key Metrics (estimated):
+  - Revenue Growth (YoY): 11.0%
+  - EPS Growth (forward): 15.0%
+  - P/E (fwd): 7.5x  |  PEG: 0.50
+  - Debt/Equity: 0.28
+  - FCF Yield: 9.5%
+Investment Thesis:
+  M/I Homes is a regional homebuilder focused on entry-level and move-up residential communities across high-growth Sunbelt and Midwest markets. It operates with low debt leverage relative to historical builder cycles and generates substantial free cash flow. Wall Street discounts homebuilders due to interest rate fears, ignoring M/I's operational execution and structural US housing deficit tailwinds.
+Key Risk:
+  Sharp increase in mortgage rates pricing first-time home buyers out of the market or localized land impairments.
+---
+
+== SELECTION METHODOLOGY ==
+This watchlist was generated using a strict fundamental screening framework designed to surface resilient, compounding businesses trading at non-demanding valuations. First, mega-cap equities (>~$50B market cap), mainstream media darlings, high-beta momentum stocks, and unprofitable story stocks were filtered out to focus exclusively on small-to-mid-cap ($500M–$50B) cash-flow producers. Second, potential candidates were screened for high returns on invested capital (ROIC), manageable balance sheet leverage (Debt/Equity < 1.0 preferred), and consistent free cash flow generation. Third, quantitative valuation filters prioritized reasonable PEG ratios (< 1.5 preferred) to balance strong forward earnings growth against current multiples. Finally, qualitative analysis selected companies possessing durable economic moats—such as proprietary software/hardware integration, high customer switching costs, regulatory tailwinds, or structural market fragmentation advantages—across macro themes including domestic industrial reshoring, grid modernization, water infrastructure, and radiopharmaceuticals.
+
+== 繁體中文版 (TRADITIONAL CHINESE TRANSLATION) ==
+
+---
+排名: 1
+代碼: EME
+公司: EMCOR Group, Inc.
+產業: 產業（工業）
+市值: ~$26.5B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 14.5%
+  - 每股盈餘成長（預估）: 18.2%
+  - 本益比（預估）: 22.4x  |  本益成長比: 1.23
+  - 負債權益比: 0.12
+  - 自由現金流殖利率: 4.8%
+投資論點:
+  EMCOR 是機電施工與設施服務的領先提供商。該公司受益於強勁的結構性順風，包括美國本土製造業回流、半導體晶圓廠建設以及人工智慧基礎設施的資料中心擴建。儘管公司持續實現雙位數的盈餘複合成長並保持極其穩健的資產負債表，但依然不在主流科技成長型投資者的關注範圍內。
+主要風險:
+  專業工種的人手短缺或大規模商業資本支出的普遍延遲，可能會減緩訂單積壓的執行進度。
+---
+---
+排名: 2
+代碼: FIX
+Company: Comfort Systems USA, Inc.
+產業: 產業（工業）
+市值: ~$16.2B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 18.0%
+  - 每股盈餘成長（預估）: 24.1%
+  - 本益比（預估）: 24.0x  |  本益成長比: 1.00
+  - 負債權益比: 0.08
+  - 自由現金流殖利率: 4.6%
+投資論點:
+  Comfort Systems 提供針對複雜工業、科技及醫療保健環境的關鍵暖通空調（HVAC）與電氣安裝服務。其預製化策略創造了相較於區域競爭對手更高的利潤率護城河。儘管直接受益於資料中心與製造業回流順風，它在主流散戶與機構科技基金中的持股比例依然偏低。
+主要風險:
+  供應鏈瓶頸或工資上漲導致的固定價格合約成本超支，可能會壓低營業利潤率。
+---
+---
+排名: 3
+代碼: MEDP
+公司: Medpace Holdings, Inc.
+產業: 醫療保健
+市值: ~$12.4B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 15.2%
+  - 每股盈餘成長（預估）: 19.5%
+  - 本益比（預估）: 23.1x  |  本益成長比: 1.18
+  - 負債權益比: 0.04
+  - 自由現金流殖利率: 4.5%
+投資論點:
+  Medpace 是一家專注於中小型生技客戶的全方位合同研究組織（CRO）。其去中心化的營運模式和嚴謹的項目選擇，帶來了高於大型傳統同行的高營業利潤率。在生技市場普遍低迷期間，該股票常被忽略，從而為高資本回報率（ROIC）企業提供了具吸引力的長期買點。
+主要風險:
+  早期生技公司的風險投資資金緊縮，可能導致客戶研發支出與臨床試驗數量減少。
+---
+---
+排名: 4
+代碼: KNSL
+公司: Kinsale Capital Group, Inc.
+產業: 金融
+市值: ~$11.8B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 20.4%
+  - 每股盈餘成長（預估）: 22.0%
+  - 本益比（預估）: 24.5x  |  本益成長比: 1.11
+  - 負債權益比: 0.18
+  - 自由現金流殖利率: 4.2%
+投資論點:
+  Kinsale 是一家高成長的特種與剩餘險（E&S）商業保險公司，利用專有科技平台進行自動化承保與風險定價。與傳統同行相比，該科技架構帶來了行業領先的綜合成本率和顯著降低的費用率。市場常將 Kinsale 誤歸類為同質化的普通保險股，從而忽視了其長期複合成長實力。
+主要風險:
+  大量資金流入 E&S 保險市場可能導致保費定價能力下降，或集中發生的嚴重災害事件影響短期承保利潤。
+---
+---
+排名: 5
+代碼: HALO
+公司: Halozyme Therapeutics, Inc.
+產業: 醫療保健
+市值: ~$7.8B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 18.5%
+  - 每股盈餘成長（預估）: 22.4%
+  - 本益比（預估）: 14.2x  |  本益成長比: 0.63
+  - 負債權益比: 0.85
+  - 自由現金流殖利率: 6.8%
+投資論點:
+  Halozyme 授權其專有 ENHANZE 藥物遞送技術，使靜脈注射藥物能夠快速皮下注射。來自羅氏（Roche）和嬌生（Johnson & Johnson）等藍籌製藥合作夥伴的高利潤率版稅收入，以極低的後續資本需求推動了充沛的自由現金流。市場往往過度專注於專利到期顧慮，從而低估了其可持續的版稅收益模式。
+主要風險:
+  其關鍵酵素平台的潛在專利挑戰，或客戶採用聯合配方療法的速度低於預期。
+---
+---
+排名: 6
+代碼: WMS
+公司: Advanced Drainage Systems, Inc.
+產業: 產業（工業）
+市值: ~$13.1B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 11.2%
+  - 每股盈餘成長（預估）: 16.0%
+  - 本益比（預估）: 20.5x  |  本益成長比: 1.28
+  - 負債權益比: 0.72
+  - 自由現金流殖利率: 5.1%
+投資論點:
+  Advanced Drainage Systems 生產熱塑性波紋管及水管理解決方案，正穩步搶佔傳統混凝土管的市場佔有率。其結構性競爭優勢依賴於全國性的回收網路，既降低了原材料成本，又滿足了 ESG 要求。儘管在雨水管理基礎設施領域享有明確的法規順風，該公司仍很大程度上被主流財經媒體所忽視。
+主要風險:
+  非住宅建築活動下滑，或消費後樹脂原料成本大幅上漲。
+---
+---
+排名: 7
+代碼: CRS
+公司: Carpenter Technology Corporation
+產業: 材料
+市值: ~$7.6B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 16.4%
+  - 每股盈餘成長（預估）: 28.5%
+  - 本益比（預估）: 18.2x  |  本益成長比: 0.64
+  - 負債權益比: 0.42
+  - 自由現金流殖利率: 5.0%
+投資論點:
+  Carpenter Technology 是用於航空航天、國防和醫療的高性能特種合金領先製造商。技術進入壁壘和長期的客戶驗證週期為其特種配方構建了強大的經濟護城河。持續多年的航空航天製造超級週期與結構性供應緊張帶來了持續的定價能力，而傳統選股指標尚未充分反映其價值。
+主要風險:
+  商用飛機製造速率中斷，或鎳、鈷等關鍵原材料價格出現劇烈波動。
+---
+---
+排名: 8
+代碼: CORT
+公司: Corcept Therapeutics Incorporated
+產業: 醫療保健
+市值: ~$5.2B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 22.0%
+  - 每股盈餘成長（預估）: 26.2%
+  - 本益比（預估）: 17.1x  |  本益成長比: 0.65
+  - 負債權益比: 0.00
+  - 自由現金流殖利率: 5.8%
+投資論點:
+  Corcept 是一家商業階段的生物製藥公司，專注於調節皮質醇活性以治療代謝、腫瘤及內分泌疾病。其核心商業產品線提供強勁的現金流支持管線擴展，且無長期負債。由於過往專利訴訟的干擾，該股尚未受到市場青睞，隨著臨床催化劑成熟，提供了具吸引力的風險回報比。
+キー風險:
+  其核心庫欣綜合徵治療藥物面臨仿製藥競爭威脅，或研發管線候選藥物的臨床試驗結果不利。
+---
+---
+排名: 9
+代碼: HUBB
+公司: Hubbell Incorporated
+產業: 產業（工業）
+市值: ~$22.4B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 10.1%
+  - 每股盈餘成長（預估）: 14.3%
+  - 本益比（預估）: 21.2x  |  本益成長比: 1.48
+  - 負債權益比: 0.48
+  - 自由現金流殖利率: 4.5%
+投資論點:
+  Hubbell 在北美提供關鍵電氣部件、電網現代化硬體及照明解決方案。電網從化石燃料向可再生能源並網與電網韌性轉型，需要公用事業對 Hubbell 的產品進行大量投資。它作為不可或缺且具高護城河的電網生態系統標的，且不具備熱門清潔科技股的高昂估值。
+主要風險:
+  大型電力公用事業公司削減資本支出計劃，或原材料銅和鋼鐵出現供應鏈瓶頸。
+---
+---
+排名: 10
+代碼: AIT
+公司: Applied Industrial Technologies, Inc.
+產業: 產業（工業）
+市值: ~$9.2B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 9.2%
+  - 每股盈餘成長（預估）: 14.1%
+  - 本益比（預估）: 18.5x  |  本益成長比: 1.31
+  - 負債權益比: 0.32
+  - 自由現金流殖利率: 5.4%
+投資論點:
+  Applied Industrial Technologies 是工業軸承、動力傳動部件和液壓系統的分銷商。其技術工程銷售團隊通過優化工業自動化與維護，建立了黏性極高的客戶關係。該公司默默實現雙位數的投入資本回報率（ROIC）及強勁的現金流，同時不在散戶成長型投資者的關注範圍內。
+主要風險:
+  廣泛的工業放緩導致日常工廠維護延後，以及工業客戶資本支出降低。
+---
+---
+排名: 11
+代碼: LNTH
+公司: Lantheus Holdings, Inc.
+產業: 醫療保健
+市值: ~$6.1B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 15.0%
+  - 每股盈餘成長（預估）: 18.1%
+  - 本益比（預估）: 13.0x  |  本益成長比: 0.72
+  - 負債權益比: 0.38
+  - 自由現金流殖利率: 7.2%
+投資論點:
+  Lantheus 是放射性藥物和精密診斷成像領域的主導者，尤其在前列腺癌檢測（PyL/Pylarify）方面表現突出。標靶放射療法的快速成長為其診斷成像產品創造了結構性順風。儘管相較於醫療科技同行有大幅估值折價，該公司仍憑藉極為穩健的資產負債表創造高自由現金流殖利率。
+主要風險:
+  放射性藥物診斷領域出現新競爭者，或 Medicare/私人保險機構調降報銷標準。
+---
+---
+排名: 12
+代碼: UFPT
+公司: UFP Technologies, Inc.
+產業: 醫療保健
+市值: ~$2.3B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 16.1%
+  - 每股盈餘成長（預估）: 21.0%
+  - 本益比（預估）: 22.5x  |  本益成長比: 1.07
+  - 負債權益比: 0.22
+  - 自由現金流殖利率: 4.1%
+投資論點:
+  UFP Technologies 主要為醫療器材原始設備製造商（OEM）設計一次性部件、專用包裝和複雜器件。漫長的客戶認證流程和法規審批帶來了極高的轉換成本與客戶留存率。作為一家不受散戶財經媒體關注的利基市場供應商，該公司高效地實現資本複合成長。
+主要風險:
+  主要醫療器材客戶進行庫存去化，或收購業務整合過程出現摩擦。
+---
+---
+排名: 13
+代碼: BLDR
+公司: Builders FirstSource, Inc.
+產業: 產業（工業）
+市值: ~$21.5B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 10.0%
+  - 每股盈餘成長（預估）: 15.2%
+  - 本益比（預估）: 14.2x  |  本益成長比: 0.93
+  - 負債權益比: 0.78
+  - 自由現金流殖利率: 6.5%
+投資論點:
+  Builders FirstSource 是美國結構性建築產品、預製部件和高附加值屋架的領先供應商。其向數位預估軟體與預製部件的轉型推動了結構性利潤率擴張，不受住宅建設週期波動影響。儘管進行了持續且積極的股票回購，其交易價格仍處於個位數至低雙位數的預估本益比。
+主要風險:
+  房貸利率持續走高嚴重打壓美國核心陽光帶市場的單戶住宅開工量。
+---
+---
+排名: 14
+代碼: LFUS
+公司: Littelfuse, Inc.
+產業: 科技
+市值: ~$6.8B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 10.3%
+  - 每股盈餘成長（預估）: 15.0%
+  - 本益比（預估）: 19.1x  |  本益成長比: 1.27
+  - 負債權益比: 0.34
+  - 自由現金流殖利率: 4.8%
+投資論點:
+  Littelfuse 是電路保護、感測器技術和電力控制部件的全球領先企業。作為高壓電動汽車架構、工業自動化和可再生能源電網的不可或缺的賣水者標的，該公司保持著保守的財務槓桿和穩健的利潤率擴張，避免了追求高波動性的投機型科技交易員的干擾。
+主要風險:
+  汽車生產週期性下滑或消費電子需求低迷打壓短期部件出貨量。
+---
+---
+排名: 15
+代碼: SAIA
+公司: Saia, Inc.
+產業: 產業（工業）
+市值: ~$12.3B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 12.1%
+  - 每股盈餘成長（預估）: 17.2%
+  - 本益比（預估）: 22.2x  |  本益成長比: 1.29
+  - 負債權益比: 0.10
+  - 自由現金流殖利率: 3.8%
+投資論點:
+  Saia 是一家高效的零擔貨運（LTL）承運商，正在積極擴大其在北美的轉運站網路布局。房地產需求和高資本強度為 LTL 領域創造了巨大的進入壁壘。Saia 的營運執行力和轉運網絡擴充使其能夠憑藉定價能力持續獲取市場佔有率。
+主要風險:
+  整體宏觀經濟疲軟導致工業貨運量減少，或區域貨運承運商之間出現激烈的價格競爭。
+---
+---
+排名: 16
+代碼: CSWI
+公司: CSW Industrials, Inc.
+產業: 產業（工業）
+市值: ~$5.6B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 13.0%
+  - 每股盈餘成長（預估）: 17.0%
+  - 每股盈餘成長（預估）: 17.0%
+  - 本益比（預估）: 24.1x  |  本益成長比: 1.41
+  - 負債權益比: 0.18
+  - 自由現金流殖利率: 4.0%
+投資論點:
+  CSW Industrials 提供專用性能產品，包括暖通空調（HVAC）化學品、密封劑和建築規定的安全部件。強大的品牌股權和沉澱的安裝人員使用習慣為公司賦予了定價能力和韌性十足的毛利率。它在幾乎完全不被主流財經媒體關注的情況下，默默創造優秀的投入資本回報率。
+主要風險:
+  化學原料成本激增，或整體消費者支出放緩導致住宅改造活動減少。
+---
+---
+排名: 17
+代碼: MUSA
+公司: Murphy USA Inc.
+產業: 非必需消費品
+市值: ~$11.2B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 8.2%
+  - 每股盈餘成長（預估）: 13.5%
+  - 本益比（預估）: 16.4x  |  本益成長比: 1.21
+  - 負債權益比: 0.88
+  - 自由現金流殖利率: 6.0%
+投資論點:
+  Murphy USA 運營著鄰近沃爾瑪（Walmart）門市的高密度低成本便利店與加油站網路。其結構性低成本營運模式確保了出色的燃油利潤率以及不斷擴大的高利潤率煙草與零食銷售。管理層擅長嚴謹的資本配置，利用現金流進行持續且具針對性的股票回購。
+主要風險:
+  電動汽車的快速普及壓低長期零售燃油需求，或影響煙草利潤率的法規變更。
+---
+---
+排名: 18
+代碼: ESAB
+公司: ESAB Corporation
+產業: 產業（工業）
+市值: ~$6.3B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 9.1%
+  - 每股盈餘成長（預估）: 14.4%
+  - 本益比（預估）: 18.0x  |  本益成長比: 1.25
+  - 負債權益比: 0.52
+  - 自由現金流殖利率: 5.2%
+投資論點:
+  ESAB 是一家全球金屬加工技術、焊接設備和切割自動化系統製造商。從 Colfax 分拆後，ESAB 利用持續改善執行架構（EBMS）擴大了營業利潤率並產生強勁的現金流。儘管擁有主導性的全球市場佔有率，其交易價格仍低於其他優質工業複合成長股。
+主要風險:
+  地緣政治貿易中斷或全球重工業領域的週期性資本支出削減。
+---
+---
+排名: 19
+代碼: QLYS
+公司: Qualys, Inc.
+產業: 科技
+市值: ~$5.1B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 12.0%
+  - 每股盈餘成長（預估）: 15.0%
+  - 本益比（預估）: 21.0x  |  本益成長比: 1.40
+  - 負債權益比: 0.00
+  - 自由現金流殖利率: 5.5%
+投資論點:
+  Qualys 提供雲端原生安全、合規性與漏洞管理平台。與許多虧損的高成長網路安全寵兒不同，Qualys 的營業利潤率超過 35%，且零負債。它常被不計代價追求成長的投資者所忽略，為專註於現金流的投資者提供了一個可靠的複合成長標的。
+主要風險:
+  來自綜合性企業安全套件（如 CrowdStrike、Palo Alto Networks）的激烈競爭壓低利利基漏洞管理功能價格。
+---
+---
+排名: 20
+代碼: BMI
+公司: Badger Meter, Inc.
+產業: 產業（工業）
+市值: ~$6.4B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 14.1%
+  - 每股盈餘成長（預估）: 18.0%
+  - 本益比（預估）: 25.0x  |  本益成長比: 1.38
+  - 負債權益比: 0.00
+  - 自由現金流殖利率: 3.5%
+投資論點:
+  Badger Meter 生產智慧水表及先進計量基礎設施（AMI），並搭配 SaaS 分析軟體。地方政府正將傳統機械水表升級為數位系統，以節約水資源並檢測漏水。在零負債和多年訂單積壓的支援下，Badger Meter 受益於非週期性的地方政府支出趨勢。
+主要風險:
+  地方政府預算凍結，或影響蜂巢終端與電子子部件的供應鏈延遲。
+---
+---
+排名: 21
+代碼: VMI
+公司: Valmont Industries, Inc.
+產業: 產業（工業）
+市值: ~$6.7B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 8.4%
+  - 每股盈餘成長（預估）: 14.0%
+  - 本益比（預估）: 17.2x  |  本益成長比: 1.23
+  - 負債權益比: 0.58
+  - 自由現金流殖利率: 5.5%
+投資論點:
+  Valmont Industries 是農業中心支軸噴灌設備和電網結構電線杆的領先製造商。它同時受益於全球糧食安全需求和電網現代化投資。由於跨足農業與工業基礎設施領域，該股票始終處於大眾關注之外。
+主要風險:
+  農作物價格低迷降低農民淨收入以及對現代噴灌系統的資本支出。
+---
+---
+排名: 22
+代碼: WSO
+公司: Watsco, Inc.
+產業: 產業（工業）
+市值: ~$17.8B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 9.0%
+  - 每股盈餘成長（預估）: 16.0%
+  - 本益比（預估）: 22.0x  |  本益成長比: 1.38
+  - 負債權益比: 0.12
+  - 自由現金流殖利率: 4.2%
+投資論點:
+  Watsco 是北美最大的加熱、空調及制冷設備分銷商。其規模、專有電商平台和技術人員應用程式創造了相較於區域分銷商的巨大分散化市場優勢。Watsco 是一家默默成長的複合型企業，受益於向高效能 HVAC 升級的長期趨勢。
+主要風險:
+  氣候比預期溫和，導致夏季或冬季高峰期住宅緊急更換需求減少。
+---
+---
+排名: 23
+代碼: GNTX
+公司: Gentex Corporation
+產業: 週期性消費品
+市值: ~$7.4B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 10.2%
+  - 每股盈餘成長（預估）: 15.1%
+  - 本益比（預估）: 15.0x  |  本益成長比: 1.00
+  - 負債權益比: 0.00
+  - 自由現金流殖利率: 6.0%
+投資論點:
+  Gentex 在汽車自動防眩目後視鏡領域擁有近乎壟斷的市場佔有率（~90%）。它通過全顯示後視鏡、駕駛員監控攝影機和自動過路費模組，持續提升單車裝備價值。該公司創造高投入資本回報率（ROIC）且無長期負債，但由於汽車週期疲軟，目前交易估值適中。
+主要風險:
+  汽車 OEM 減產，或高價值後視鏡技術套裝的採用率低於預期。
+---
+---
+排名: 24
+代碼: PRI
+公司: Primerica, Inc.
+產業: 金融
+市值: ~$9.1B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 9.4%
+  - 每股盈餘成長（預估）: 14.2%
+  - 本益比（預估）: 12.2x  |  本益成長比: 0.86
+  - 負債權益比: 0.28
+  - 自由現金流殖利率: 7.5%
+投資論點:
+  Primerica 向北美中等收入家庭分銷定期壽險和金融產品。其分銷模式帶來了低廉的客戶獲取成本和具防禦性的經常性保費收入。儘管持續實現高股東權益報酬率（ROE），但相較於資產管理公司，其估值長期處於折價狀態。
+主要風險:
+  監管法規變化影響直銷分銷模式，或持續通膨壓縮中等收入群體的自由支配儲蓄。
+---
+---
+排名: 25
+代碼: ALSN
+公司: Allison Transmission Holdings, Inc.
+產業: 產業（工業）
+市值: ~$7.1B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 8.0%
+  - 每股盈餘成長（預估）: 13.8%
+  - 本益比（預估）: 11.2x  |  本益成長比: 0.81
+  - 負債權益比: 0.82
+  - 自由現金流殖利率: 7.8%
+投資論點:
+  Allison Transmission 是中重型商用車輛全自動變速箱的主導製造商。其產品降低了市政與特種車隊的總擁有成本，構建了持久的經濟護城河。由於市場對過於樂觀的車隊電動化時程表有所顧慮，該股票目前處於深度價值估值區間。
+主要風險:
+  全電動商用卡車加速普及，繞過傳統自動變速箱架構。
+---
+---
+排名: 26
+代碼: SITE
+公司: SiteOne Landscape Supply, Inc.
+產業: 產業（工業）
+市值: ~$6.4B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 10.2%
+  - 每股盈餘成長（預估）: 16.0%
+  - 本益比（預估）: 23.2x  |  本益成長比: 1.45
+  - 負債權益比: 0.38
+  - 自由現金流殖利率: 4.3%
+投資論點:
+  SiteOne 是北美最大的園藝景觀用品批發分銷商，在高度分散的市場中執行收購整合策略。採購、物流和自有品牌產品的規模優勢使 SiteOne 能夠穩步擴大毛利率。財經媒體極少報導這一領域，使這家高 ROIC 的複合成長公司得以在合理估值下被投資者布局。
+主要風險:
+  宏觀經濟逆風導致商業園藝景觀項目或住宅修繕改造活動大幅減少。
+---
+---
+排名: 27
+代碼: TKR
+公司: The Timken Company
+產業: 產業（工業）
+市值: ~$6.1B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 7.5%
+  - 每股盈餘成長（預估）: 12.0%
+  - 本益比（預估）: 14.1x  |  本益成長比: 1.18
+  - 負債權益比: 0.62
+  - 自由現金流殖利率: 6.4%
+投資論點:
+  Timken 設計用於可再生能源、鐵路和自動化機械的工程軸承與工業傳動產品。轉向風力發電與精密機器人等高成長終端市場增強了營收穩定性。Timken 在適度的預估本益比下提供可信賴的股利成長與高現金創造能力。
+主要風險:
+  全球重工業生產的週期性下滑，以及可再生基礎設施部署時程放緩。
+---
+---
+排名: 28
+代碼: MATX
+公司: Matson, Inc.
+產業: 產業（工業）
+市值: ~$4.6B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 8.1%
+  - 每股盈餘成長（預估）: 12.4%
+  - 本益比（預估）: 11.0x  |  本益成長比: 0.89
+  - 負債權益比: 0.24
+  - 自由現金流殖利率: 8.0%
+投資論點:
+  Matson 在太平洋航線上提供海洋運輸與物流服務，在夏威夷、阿拉斯加及中國至美國快航路線上佔據獨特的主導地位。其專用港口碼頭資產與優質的航行速度獲得了高於海運同行的價格溢價。它保持著乾淨的資產負債表，並通過回購與股利將巨額資本回饋給股東。
+主要風險:
+  跨太平洋海運貨櫃運價大幅下跌，或美國進口消費品出現更廣泛的放緩。
+---
+---
+排名: 29
+代碼: TNC
+公司: Tennant Company
+產業: 產業（工業）
+市值: ~$2.1B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 8.0%
+  - 每股盈餘成長（預估）: 13.0%
+  - 本益比（預估）: 15.1x  |  本益成長比: 1.16
+  - 負債權益比: 0.28
+  - 自由現金流殖利率: 6.2%
+投資論點:
+  Tennant 是機動地面清潔設備與自主清潔機器人的設計商與製造商。其向機器人清潔設備（AMR）的轉型帶來了高利潤率的經常性 SaaS 軟體與維護合約收入。這是一家被專注於消費科技的主流機構基金經理所忽視的小型複合成長股。
+主要風險:
+  專用機器人感測器供應中斷，或企業物流客戶延後採購設施設備。
+---
+---
+排名: 30
+代碼: MHO
+公司: M/I Homes, Inc.
+產業: 週期性消費品
+市值: ~$3.7B
+關鍵指標（估算）:
+  - 營收成長（年增率）: 11.0%
+  - 每股盈餘成長（預估）: 15.0%
+  - 本益比（預估）: 7.5x  |  本益成長比: 0.50
+  - 負債權益比: 0.28
+  - 自由現金流殖利率: 9.5%
+投資論點:
+  M/I Homes 是一家區域性建商，專注於高成長的陽光帶與中西部市場的首購型及換購型住宅社區。相較於歷史建築週期，該公司以低債務槓桿營運，並產生大量自由現金流。華爾街出於對利率的擔憂而打折建商估值，忽視了 M/I 的營運執行力與美國住宅結構性短缺的順風。
+主要風險:
+  房貸利率大幅上升將首購族排除在市場之外，或局部土地減值。
+---
+
+== 選股方法論 ==
+本觀察名單採用嚴格的基本面篩選架構，旨在挖掘具有高韌性、持續複合成長且估值合理的企業。首先，過濾掉巨型股（市值大於約500億美元）、主流媒體熱門股、高 Beta 動量股以及未盈利的題材股，專注於中小型（5億至500億美元）且具備真實現金流的企業。其次，篩選指標著重於高投入資本回報率（ROIC）、可控的資產負債表槓桿（負債權益比以低於 1.0 為宜）以及穩定的自由現金流產生能力。第三，定量估值過濾器優先考慮合理的本益成長比（PEG 比率以低於 1.5 為宜），以平衡強勁的預估盈餘成長與當前估值倍數。最後，定性分析挑選了在宏觀主題（如美國本土工業回流、電網現代化、水資源基礎設施及放射性藥物）中擁有持久經濟護城河的公司——例如專有軟硬體整合、高客戶轉換成本、法規順風或結構性市場分散優勢。
