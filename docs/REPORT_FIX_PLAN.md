@@ -255,8 +255,9 @@ lists as opposed.
 | 1 | Hold the rating at low confidence? | **Yes.** A low-confidence valuation is rated 減碼–買入 | The ratings most likely to be wrong are the most extreme ones |
 | 2 | DCF weight cap above a 50% gap | **20%** (`DCF_GAP_MAX_WEIGHT = 0.20`) | The DCF stays visible in §8.8 but cannot decide the rating. A cap of 0 would hide it |
 | 3 | Existing reports | **Leave them.** The next daily run replaces them | Avoids one LLM run per ticker. Each change is checked on the reports of the first daily run after it merges (§2.4) |
+| 4 | Fix E (N3) after dropping failed acceptance (3 of 7 drops not clearly justified, #128) | **Flag only.** The method keeps its value and weight, and §8.8 says its peers may not be comparable | A multiple gap cannot tell bad peers or data from a richly priced stock. Flagging changes no rating on the frozen set |
 
-These are settled for PR 5. Changing them again means a reviewed edit to this
+These are settled for PR 4 and PR 5. Changing them again means a reviewed edit to this
 table.
 
 ---
