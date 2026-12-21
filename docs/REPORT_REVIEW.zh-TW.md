@@ -112,7 +112,7 @@ ONDS、PL、RKLB 是 P/S 90%，評級等於只看一個數字。**做法：** �
 | **P0** | 無估值時寫 `n/a`；可解析不帶符號的 §8.8 表格（2330.TW） | N5 | `validate/arithmetic.py`、`pipeline.py` |
 | **P1** | 景氣循環股採完整週期利潤率 | N2 | `context/valuation.py`、`config/valuation.py` |
 | **P1** | 自身倍數與同業相差超過 3 倍時跳過該相對估值方法 | N3 | `context/valuation.py` |
-| **P1** | 觸發 `DCF_GAP` 時限制 DCF 權重與評級（政策，需要決定） | N1 | `context/valuation.py`、`config/valuation.py` |
+| **P1** | 觸發 `DCF_GAP` 時限制 DCF 權重與評級（政策，已於 2026-12-21 同意） | N1 | `context/valuation.py`、`config/valuation.py` |
 | **P1** | 單一方法的信心規則，與 N1 一起 | N7 | `context/valuation.py` |
 | **P2** | 呈現基本面與技術面的分歧 | N6 | `build_docs.py` 或兩份 prompt |
 

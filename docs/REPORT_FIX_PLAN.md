@@ -195,7 +195,7 @@ the rating.
 
 ### F. N1 and N7: a rating resting on a number the pipeline distrusts (P1, policy)
 
-**This is a policy change and needs the owner's decision (§4).**
+**This is a policy change. The owner approved it on 2026-12-21 (§4).**
 
 **Cause.** A DCF more than 50% from the price is already flagged `DCF_GAP` as
 "a reading to review", yet it keeps its full weight and can produce Strong
@@ -220,8 +220,8 @@ not applied: 14 of 29 ratings change. 11 Sell become Reduce, and 3 Strong Buy
 | After | Strong Buy 1 · Buy 10 · Hold 5 · Reduce 11 · Sell 2 (AVGO, INTC: no DCF gap, more than one method) |
 
 That is what the rule is for: when the inputs disagree with the market by
-this much, the report should not be at either end of the scale. Whether that
-is acceptable is the decision in §4.
+this much, the report should not be at either end of the scale. The owner
+accepted this on 2026-12-21 (§4).
 
 **Tests.** A synthetic valuation with a DCF at +100% caps the DCF at 20% and
 holds the rating at Buy. One method left holds the rating at Reduce or above.
@@ -248,15 +248,16 @@ lists as opposed.
 
 ---
 
-## 4. Decisions needed before F
+## 4. Decisions (made 2026-12-21)
 
-1. **Hold the rating at low confidence?** Recommended: yes. Today the ratings
-   most likely to be wrong are the most extreme ones.
-2. **Cap value:** a 20% DCF weight above a 50% gap. Lower gives the DCF less
-   say. Zero means dropping it, which hides the DCF from §8.8.
-3. **Existing reports:** leave them (recommended; the next daily run replaces
-   them), or regenerate the latest report of every ticker after F (one LLM run
-   per ticker).
+| # | Question | Decision | Why |
+|---|---|---|---|
+| 1 | Hold the rating at low confidence? | **Yes.** A low-confidence valuation is rated 減碼–買入 | The ratings most likely to be wrong are the most extreme ones |
+| 2 | DCF weight cap above a 50% gap | **20%** (`DCF_GAP_MAX_WEIGHT = 0.20`) | The DCF stays visible in §8.8 but cannot decide the rating. A cap of 0 would hide it |
+| 3 | Existing reports | **Leave them.** The next daily run replaces them | Avoids one LLM run per ticker. Each change is checked on the reports of the first daily run after it merges (§2.4) |
+
+These are settled for PR 5. Changing them again means a reviewed edit to this
+table.
 
 ---
 
@@ -268,7 +269,7 @@ lists as opposed.
 | 2 | C harness | — | Small. New script, no behaviour change |
 | 3 | D (N2) | 2 | Medium |
 | 4 | E (N3) | 2 | Small |
-| 5 | F (N1, N7) | 2, the §4 decisions | Medium |
+| 5 | F (N1, N7) | 2 | Medium |
 | 6 | G (N6) | — | Small. Site only |
 
 PRs 1, 2 and 6 can go in parallel.

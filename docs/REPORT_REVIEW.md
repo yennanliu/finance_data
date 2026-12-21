@@ -129,7 +129,7 @@ The fixes, their tests and how each is validated are in
 | **P0** | `n/a` for an empty valuation; read bare-number §8.8 tables (2330.TW) | N5 | `validate/arithmetic.py`, `pipeline.py` |
 | **P1** | Full-cycle margin for cyclicals | N2 | `context/valuation.py`, `config/valuation.py` |
 | **P1** | Skip a relative method whose own multiple is >3× from the peers' | N3 | `context/valuation.py` |
-| **P1** | Cap DCF weight and rating when `DCF_GAP` trips (policy, needs a decision) | N1 | `context/valuation.py`, `config/valuation.py` |
+| **P1** | Cap DCF weight and rating when `DCF_GAP` trips (policy, approved 2026-12-21) | N1 | `context/valuation.py`, `config/valuation.py` |
 | **P1** | Single-method confidence rule, with N1 | N7 | `context/valuation.py` |
 | **P2** | Show fundamental vs technical disagreement | N6 | `build_docs.py` or both prompts |
 
