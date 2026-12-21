@@ -19,10 +19,12 @@ quotes it and explains it. Pure: no network, no pandas.
 
 from __future__ import annotations
 
+from functools import lru_cache
 from statistics import median
 
 from ..config.valuation import (
-    BETA_BOUNDS, BETA_RAW_WEIGHT, CONSENSUS_WEIGHT, CYCLICAL, DEFAULT_BETA,
+    BETA_BOUNDS, BETA_RAW_WEIGHT, CONSENSUS_WEIGHT, CYCLICAL, CYCLICAL_MARGIN_MIN_YEARS,
+    CYCLICAL_MARGIN_YEARS, DEFAULT_BETA,
     FCFF_GROWTH_BOUNDS, FCFF_MARGIN_MIN_YEARS, FCFF_MARGIN_YEARS, FCFF_SCENARIOS,
     FCFF_TERMINAL_CAPEX_TO_DA, FCFF_TERMINAL_GROWTH, FCFF_YEARS, FINANCIAL_SECTORS, MIN_PEERS, PEER_MULTIPLE_BOUNDS, VALUATION_WEIGHTS,
     WACC_BOUNDS,
@@ -85,9 +87,57 @@ def archetype(key: str, info: dict, stmt: "dict | None") -> str:
 
 
 # ── DCF ──────────────────────────────────────────────────────────────────────
+@lru_cache(maxsize=None)
+def cyclical_reference(exclude: str = "") -> "tuple[float | None, tuple[str, ...]]":
+    """The median of the full-cycle operating margins of the ``CYCLICAL``
+    names (other than ``exclude``) that have ``CYCLICAL_MARGIN_MIN_YEARS``
+    complete fiscal years in the committed fundamentals store, and their
+    tickers. ``(None, ())`` when none has. Reads committed files only."""
+    from ..data import fundamental_analytics as fa
+    from ..data import fundamentals
+
+    medians, used = [], []
+    for k in sorted(CYCLICAL - {exclude.lower()}):
+        history = [m["operating"] / 100 for m in map(fa.margins, fa.annual_series(fundamentals.load_store(k)))
+                   if m["operating"] is not None][-CYCLICAL_MARGIN_YEARS:]
+        if len(history) >= CYCLICAL_MARGIN_MIN_YEARS:
+            medians.append(median(history))
+            used.append(k.upper())
+    return (median(medians) if medians else None), tuple(used)
+
+
+def end_margin(kind: str, key: str, margin: float, history: "list[float]") -> "tuple[float, int, str]":
+    """Where the DCF's operating margin fades to, how many years it came
+    from (0 when not from the company's own history) and a line saying how.
+
+    Not a cyclical: the median of the last ``FCFF_MARGIN_YEARS`` fiscal years
+    (TTM included), so neither a peak nor a trough is capitalised for ever.
+    A cyclical: its own median over up to ``CYCLICAL_MARGIN_YEARS`` when it
+    has ``CYCLICAL_MARGIN_MIN_YEARS``, else :func:`cyclical_reference`. TTM
+    holds when there is no positive figure to fade to.
+    """
+    history = [m for m in history if m is not None]
+    if kind == "cyclical":
+        own = history[-(CYCLICAL_MARGIN_YEARS - 1):] + [margin]
+        if len(own) >= CYCLICAL_MARGIN_MIN_YEARS and median(own) > 0:
+            return median(own), len(own), (f"TTM, fading to the median of the last {len(own)} fiscal "
+                                           "years (TTM included): a full cycle")
+        ref, used = cyclical_reference(key)
+        if ref is not None and ref > 0:
+            return ref, 0, (f"TTM, fading to {ref * 100:.1f}%, the median of the full-cycle margins of "
+                            f"{', '.join(used)}: {len(own)} year(s) of its own history is less than "
+                            f"the {CYCLICAL_MARGIN_MIN_YEARS} a cycle needs")
+    recent = history[-(FCFF_MARGIN_YEARS - 1):] + [margin]
+    if len(recent) >= FCFF_MARGIN_MIN_YEARS and median(recent) > 0:
+        return median(recent), len(recent), (f"TTM, fading to the median of the last {len(recent)} "
+                                             "fiscal years (TTM included)")
+    return margin, 0, ("TTM, held constant (too little history for a median, or a median that "
+                       "is not positive)")
+
+
 def build_dcf(stmt: "dict | None", wacc: "float | None", tax_rate: float,
               price: "float | None", market_cap: "float | None",
-              rate: "float | None", kind: str) -> dict:
+              rate: "float | None", kind: str, key: str = "") -> dict:
     """The FCFF model for §8, or ``{"available": False, "reason": …}``.
 
     ``rate`` converts statement currency to quote currency (1.0 when they are
@@ -128,15 +178,13 @@ def build_dcf(stmt: "dict | None", wacc: "float | None", tax_rate: float,
     capex_path = iv.fade(capex0, capex_end, FCFF_YEARS)
     net_cash = s.get("net_cash") or 0.0
     per_share = rate * price / market_cap
-    # Margin: TTM in year 1, fading to the multi-year median, so neither a
-    # cycle peak (SNDK) nor a trough (INTC) is capitalised for ever.
-    history = [m for m in (s.get("op_margin_history") or []) if m is not None][-(FCFF_MARGIN_YEARS - 1):]
-    normal = median(history + [margin]) if len(history) + 1 >= FCFF_MARGIN_MIN_YEARS else None
-    end_margin = normal if normal is not None and normal > 0 else margin
+    # Margin: TTM in year 1, fading to a normal margin (see end_margin()), so
+    # neither a cycle peak (SNDK) nor a trough (INTC) is capitalised for ever.
+    end, margin_years, margin_source = end_margin(kind, key, margin, s.get("op_margin_history") or [])
 
     def run(w=None, g=None, start_growth=start, margin_mult=1.0, flat_margin=None):
         path = ([flat_margin] * FCFF_YEARS if flat_margin is not None else
-                [min(m * margin_mult, 0.95) for m in iv.fade(margin, end_margin, FCFF_YEARS)])
+                [min(m * margin_mult, 0.95) for m in iv.fade(margin, end, FCFF_YEARS)])
         return iv.fcff_dcf(revenue, iv.fade(start_growth, FCFF_TERMINAL_GROWTH, FCFF_YEARS),
                            path, tax_rate, da_pct, capex_path,
                            wacc if w is None else w,
@@ -161,7 +209,7 @@ def build_dcf(stmt: "dict | None", wacc: "float | None", tax_rate: float,
         sg = _clamp(start * g_mult, (FCFF_GROWTH_BOUNDS[0], FCFF_GROWTH_BOUNDS[1] * 1.5))
         r = run(w=wacc + w_add, start_growth=sg, margin_mult=m_mult)
         scenarios.append({"name": name, "start_growth": sg,
-                          "op_margin": min(end_margin * m_mult, 0.95),
+                          "op_margin": min(end * m_mult, 0.95),
                           "wacc": wacc + w_add, "probability": prob,
                           "value": (r["equity_value"] * per_share
                                     if r and r["equity_value"] > 0 else None)})
@@ -179,8 +227,8 @@ def build_dcf(stmt: "dict | None", wacc: "float | None", tax_rate: float,
         "assumptions": {
             "years": FCFF_YEARS, "start_growth": start, "raw_growth": raw_growth,
             "growth_source": growth_source, "terminal_growth": FCFF_TERMINAL_GROWTH,
-            "op_margin": margin, "op_margin_end": end_margin,
-            "margin_years": len(history) + 1 if normal is not None else 0,
+            "op_margin": margin, "op_margin_end": end,
+            "margin_years": margin_years, "margin_source": margin_source,
             "tax_rate": tax_rate, "da_pct": da_pct,
             "capex_start": capex0, "capex_end": capex_end, "wacc": wacc,
             "revenue": revenue, "net_cash": net_cash,
@@ -318,7 +366,7 @@ def build(key: str, info: dict, stmt: "dict | None", wacc: "dict | None",
     market_cap = _f(info.get("marketCap"))
     kind = archetype(key, info, stmt)
     w = wacc or {}
-    dcf = build_dcf(stmt, w.get("wacc"), w.get("tax_rate") or 0.0, price, market_cap, rate, kind)
+    dcf = build_dcf(stmt, w.get("wacc"), w.get("tax_rate") or 0.0, price, market_cap, rate, kind, key)
     values = method_values(info, stmt, peers, dcf, price, market_cap, rate)
     rows = weigh(kind, values)
     fair = round(sum(r["value"] * r["weight_pct"] / 100 for r in rows), 2) if rows else None
@@ -341,6 +389,7 @@ def summary(valuation: "dict | None") -> str:
     return "; ".join(f"{r['key']} {r['value']:.2f} {r['weight_pct']}%" for r in rows)
 
 
-__all__ = ["adjusted_beta", "banded_wacc", "archetype", "build_dcf", "peer_median",
+__all__ = ["adjusted_beta", "banded_wacc", "archetype", "cyclical_reference", "end_margin",
+           "build_dcf", "peer_median",
            "method_values", "weigh", "rating", "build", "summary",
            "METHOD_LABELS", "RATINGS"]

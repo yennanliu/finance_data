@@ -91,7 +91,10 @@ that returned the price they were testing, and DCF tables filled in by hand.
 - **DCF** (`data/intrinsic_value.fcff_dcf`). A 10-year FCFF model with a Gordon
   terminal value: revenue growth starts at TTM growth (held in 0%–30%) and fades
   to 3%; operating margin fades from TTM to the median of the last five fiscal
-  years; capex fades to 1.1 × D&A; FCFF = NOPAT + D&A − capex. The block prints
+  years (a cyclical in `CYCLICAL`: its own median over up to ten years when it
+  has seven, else the median of the full-cycle margins of the other cyclicals
+  in the fundamentals store, `valuation.end_margin`; SNDK's three years had
+  ended on the peak at 61.2%); capex fades to 1.1 × D&A; FCFF = NOPAT + D&A − capex. The block prints
   the yearly table, the bridge, a 5×5 WACC × g grid, three scenarios and a
   reverse DCF (the year-1 growth and the constant margin the price implies).
   Per-share value is `equity × price ÷ market cap`, so an ADR needs no share
