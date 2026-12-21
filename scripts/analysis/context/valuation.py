@@ -262,9 +262,9 @@ def peer_median(peers: "list[dict]", method: str) -> "tuple[float | None, list[s
 
 
 def incomparable(info: dict, method: str, peer_multiple: float) -> "str | None":
-    """Why a relative method is left out, or None when it is kept.
+    """Why a relative method's peers look incomparable, or None when they do not.
 
-    It is left out when the company's own multiple is more than
+    It is flagged when the company's own multiple is more than
     ``PEER_MULTIPLE_RATIO_MAX`` times the peers' median either way. A company
     whose quote and statement currencies differ is not tested on the
     multiples that divide one by the other (Yahoo's own figure is wrong
@@ -280,7 +280,7 @@ def incomparable(info: dict, method: str, peer_multiple: float) -> "str | None":
         return None
     return (f"{METHOD_LABELS[method]}: own {own:.1f}x against the peers' median {peer_multiple:.1f}x "
             f"({ratio:.1f}× apart, more than {PEER_MULTIPLE_RATIO_MAX:.0f}×), so the peers or the "
-            "company's figure are not comparable")
+            "company's figure may not be comparable")
 
 
 def method_values(info: dict, stmt: "dict | None", peers: "list[dict]", dcf: dict,
@@ -291,8 +291,9 @@ def method_values(info: dict, stmt: "dict | None", peers: "list[dict]", dcf: dic
     Each relative method is the **peers' median** multiple applied to the
     company's own figure. None of them reads the company's own current
     multiple, so none can return the price it is being compared with. The
-    company's own multiple is only used to leave out a method whose peers are
-    not comparable (:func:`incomparable`); the reason goes into ``notes``.
+    company's own multiple is only used to flag a method whose peers may not
+    be comparable (:func:`incomparable`): the method keeps its value and
+    weight, and the reason goes into ``notes`` for the report to disclose.
     """
     s = stmt or {}
     out: "dict[str, dict]" = {}
@@ -300,11 +301,11 @@ def method_values(info: dict, stmt: "dict | None", peers: "list[dict]", dcf: dic
     if notes is None:
         notes = []
 
-    def comparable(method: str, multiple: float) -> bool:
+    def flag(method: str, multiple: float) -> bool:
         why = incomparable(info, method, multiple)
         if why:
             notes.append(why)
-        return why is None
+        return True  # flag only, never drop (REPORT_FIX_PLAN.md N3, option c)
 
     if dcf.get("available"):
         a = dcf["assumptions"]
@@ -314,13 +315,13 @@ def method_values(info: dict, stmt: "dict | None", peers: "list[dict]", dcf: dic
 
     multiple, used = peer_median(peers, "fwd_pe")
     eps = _f(info.get("forwardEps"))
-    if multiple and eps and eps > 0 and comparable("fwd_pe", multiple):
+    if multiple and eps and eps > 0 and flag("fwd_pe", multiple):
         out["fwd_pe"] = {"value": multiple * eps,
                          "basis": f"peer median {multiple:.1f}x ({', '.join(used)}) × forward EPS {eps:.2f}"}
 
     multiple, used = peer_median(peers, "ev_ebitda")
     ebitda = s.get("ebitda_ttm")
-    if multiple and ebitda and ebitda > 0 and per_share and comparable("ev_ebitda", multiple):
+    if multiple and ebitda and ebitda > 0 and per_share and flag("ev_ebitda", multiple):
         equity = multiple * ebitda + (s.get("net_cash") or 0.0)
         if equity > 0:
             out["ev_ebitda"] = {"value": equity * per_share,
@@ -329,7 +330,7 @@ def method_values(info: dict, stmt: "dict | None", peers: "list[dict]", dcf: dic
 
     multiple, used = peer_median(peers, "ps")
     revenue = s.get("revenue_ttm")
-    if multiple and revenue and revenue > 0 and per_share and comparable("ps", multiple):
+    if multiple and revenue and revenue > 0 and per_share and flag("ps", multiple):
         out["ps"] = {"value": multiple * revenue * per_share,
                      "basis": f"peer median {multiple:.1f}x ({', '.join(used)}) × TTM revenue"}
 
@@ -337,7 +338,7 @@ def method_values(info: dict, stmt: "dict | None", peers: "list[dict]", dcf: dic
     book = _f(info.get("bookValue"))
     same_ccy = not (info.get("currency") and info.get("financialCurrency")
                     and info["currency"] != info["financialCurrency"])
-    if multiple and book and book > 0 and same_ccy and comparable("pb", multiple):
+    if multiple and book and book > 0 and same_ccy and flag("pb", multiple):
         out["pb"] = {"value": multiple * book,
                      "basis": f"peer median {multiple:.1f}x ({', '.join(used)}) × book value per share {book:.2f}"}
 
@@ -413,8 +414,8 @@ def build(key: str, info: dict, stmt: "dict | None", wacc: "dict | None",
         "mos_pct": mos, "upside_pct": upside,
         "rating": rating(mos, (stmt or {}).get("roic_ttm"), w.get("wacc")),
         "unavailable": [METHOD_LABELS[k] for k in VALUATION_WEIGHTS[kind] if k not in values],
-        # Only a method this company type weighs is worth a note: P/B left out
-        # of a non-lender changes nothing.
+        # Only a method this company type weighs is worth a note: P/B on a
+        # non-lender carries no weight.
         "notes": [n for n in notes if any(n.startswith(METHOD_LABELS[k] + ":")
                                           for k in VALUATION_WEIGHTS[kind])],
     }
