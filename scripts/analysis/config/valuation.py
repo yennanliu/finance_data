@@ -79,6 +79,16 @@ FINANCIAL_SECTORS = frozenset({"Financial Services"})
 PEER_MULTIPLE_BOUNDS = {"forwardPE": (3.0, 60.0), "enterpriseToEbitda": (3.0, 40.0),
                         "priceToSalesTrailing12Months": (0.1, 30.0), "priceToBook": (0.2, 20.0)}
 MIN_PEERS = 2
+# A relative method is flagged (kept, with its weight) when the company's own
+# multiple is more than this many times the peers' median, either way: the peer
+# set or the company's figure may not be comparable, and the report says so.
+# Leaving it out was tried and failed the plan's acceptance bar (3 of 7 drops
+# not clearly justified, #128), so it only discloses. NVDA 2026-12-20 had a forward P/E of 8.5x against
+# the peers' 29.1x, and peer median × forward EPS gave $484.19 against a
+# $141.22 price, which alone made the rating Strong Buy (docs/REPORT_REVIEW.md
+# §0, N3). Since the method's value is the price × peer ÷ own multiple, this is
+# also a method more than 3× or less than ⅓ of the price.
+PEER_MULTIPLE_RATIO_MAX = 3.0
 
 # Stage-1 QA flags a DCF value this far from the price (as a fraction of price),
 # so a model that values a company at half its price is looked at, not published
@@ -143,5 +153,5 @@ __all__ = [
     "FCFF_TERMINAL_CAPEX_TO_DA", "FCFF_MARGIN_YEARS", "FCFF_MARGIN_MIN_YEARS",
     "DEFAULT_CREDIT_SPREAD", "FCFF_SCENARIOS", "CONSENSUS_WEIGHT",
     "VALUATION_WEIGHTS", "CYCLICAL", "FINANCIAL_SECTORS", "PEER_MULTIPLE_BOUNDS",
-    "MIN_PEERS", "DCF_GAP_WARN", "CYCLICAL_MARGIN_YEARS", "CYCLICAL_MARGIN_MIN_YEARS",
+    "MIN_PEERS", "PEER_MULTIPLE_RATIO_MAX", "DCF_GAP_WARN", "CYCLICAL_MARGIN_YEARS", "CYCLICAL_MARGIN_MIN_YEARS",
 ]
