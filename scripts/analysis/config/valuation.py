@@ -85,6 +85,16 @@ MIN_PEERS = 2
 # unremarked.
 DCF_GAP_WARN = 0.50
 
+# A valuation the pipeline itself distrusts is "low confidence": the DCF is
+# more than DCF_GAP_WARN from the price, or only one method other than analyst
+# consensus is left. Then the DCF's share of the non-consensus weight is capped
+# at DCF_GAP_MAX_WEIGHT (when another method can take the rest), and the rating
+# is held inside LOW_CONFIDENCE_RATINGS. On 2026-12-21, 14 of 29 ratings were
+# Strong Buy or Sell on such a valuation (docs/REPORT_FIX_PLAN.md, fix F; the
+# owner approved the rule and the 20% cap that day).
+DCF_GAP_MAX_WEIGHT = 0.20
+LOW_CONFIDENCE_RATINGS = ("減碼", "買入")          # weakest, strongest allowed
+
 # Used when the effective rate cannot be derived (pre-tax loss, missing tag) or
 # falls outside a plausible band.
 DEFAULT_TAX_RATE = 0.21
@@ -143,5 +153,6 @@ __all__ = [
     "FCFF_TERMINAL_CAPEX_TO_DA", "FCFF_MARGIN_YEARS", "FCFF_MARGIN_MIN_YEARS",
     "DEFAULT_CREDIT_SPREAD", "FCFF_SCENARIOS", "CONSENSUS_WEIGHT",
     "VALUATION_WEIGHTS", "CYCLICAL", "FINANCIAL_SECTORS", "PEER_MULTIPLE_BOUNDS",
-    "MIN_PEERS", "DCF_GAP_WARN", "CYCLICAL_MARGIN_YEARS", "CYCLICAL_MARGIN_MIN_YEARS",
+    "MIN_PEERS", "DCF_GAP_WARN", "DCF_GAP_MAX_WEIGHT", "LOW_CONFIDENCE_RATINGS",
+    "CYCLICAL_MARGIN_YEARS", "CYCLICAL_MARGIN_MIN_YEARS",
 ]

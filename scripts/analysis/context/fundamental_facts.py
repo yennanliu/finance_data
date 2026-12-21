@@ -458,6 +458,12 @@ def render_valuation(f: dict) -> "list[str]":
     else:
         lines.append(f"  MOS = {v['mos_pct']:+.1f}%   上行空間 = {v['upside_pct']:+.1f}%   "
                      f"評級（規則 20）= {v['rating']}")
+        if v.get("confidence") == "low":
+            held = (f"by MOS alone it would be {v['rating_by_mos']}, held at {v['rating']}"
+                    if v.get("rating_by_mos") != v["rating"] else f"{v['rating']} is already inside that range")
+            lines.append(f"  估值信心：低 — {'; '.join(v['confidence_reasons'])}. The rating is held inside "
+                         f"減碼–買入 ({held}). Copy {v['rating']}, do not adjust it outside 減碼–買入, "
+                         "and say in §8.8 and the executive summary why confidence is low.")
     if v["unavailable"]:
         lines.append("  Not computable, so left out and its weight shared among the rest: "
                      + "、".join(v["unavailable"]))

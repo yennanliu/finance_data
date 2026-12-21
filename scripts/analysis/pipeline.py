@@ -215,6 +215,8 @@ def provenance(data: dict, analysis_type: str, provider: str, max_tokens: int,
         fields["valuation"] = f'"{valuation.summary(v)}"'
         fields["fair_value_computed"] = v["fair_value"]
         fields["rating_computed"] = v["rating"]
+        if v.get("confidence"):
+            fields["valuation_confidence"] = v["confidence"]
     if v and v["dcf"].get("available"):
         fields["dcf_value"] = round(v["dcf"]["value"], 2)
     status = data.get("source_status") or {}
