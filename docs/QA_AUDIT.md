@@ -37,6 +37,7 @@ there, not inline in `parse_file`.
 | Fundamental | `VALUATION_OVERRIDE` | The §8.8 table is not the methods, values and weights the pipeline computed and recorded in front-matter `valuation` (a value matches within a cent or 0.1%). Silent for reports without that field |
 | Fundamental | `DCF_GAP` | Front-matter `dcf_value` is more than 50% from `price`. A reading to review, not an arithmetic error |
 | Fundamental | `RATING_GAP` | The rating the executive summary states is more than one notch from front-matter `rating_computed`. Prompt rule 20 allows one notch, with its reason (`scorecard.rating_gap`) |
+| Fundamental | `LOW_CONFIDENCE_RATING` | Front matter says `valuation_confidence: low` (DCF more than 50% from the price, or one method left), yet the stated rating is outside 減碼–買入 (`config.valuation.LOW_CONFIDENCE_RATINGS`) |
 | Fundamental | `PRICE_MISMATCH` | The quoted 現價 differs from the front-matter `price` |
 | Any | `DERIVATION` | A step of a `$$ … $$` or inline `$ … $` equation chain does not hold: `= $59.323 ≈ $58.90` where the terms sum to $58.903, or `($58.90 − $58.60) = $0.72` (`derivation.check`). The tolerance is each printed figure's rounding, propagated, plus 0.1%. Labels (`52\text{週}`), variables (`\text{EV}`), arrows and mixed units are skipped, as is the first link of a span that continues an expression begun before it on the line. A deduction printed negative (`= −$147.4M`) passes. |
 | Technical | `NAN_VALUE` | A `$nan` / `nan%` leaked from an empty data bar |

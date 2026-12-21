@@ -115,6 +115,14 @@ that returned the price they were testing, and DCF tables filled in by hand.
   cyclical, unprofitable, financial). A method with no value drops out and the
   rest are rescaled; analyst consensus is 10% and never more.
 - **Fair value, MOS and rating** follow from those rows by rule 20.
+- **Low confidence.** When the DCF is more than 50% from the price, or only one
+  method besides analyst consensus is left, the valuation is low confidence
+  (`valuation.confidence`): the DCF keeps at most 20% of the non-consensus
+  weight when another method can take the rest (`DCF_GAP_MAX_WEIGHT`), the
+  rating is held inside 減碼–買入 (`LOW_CONFIDENCE_RATINGS`), and front matter
+  records `valuation_confidence`. On 2026-12-21, 14 of 29 ratings were Strong
+  Buy or Sell on such a valuation. Stage-1 QA flags a report that states a
+  rating outside the band (`LOW_CONFIDENCE_RATING`).
 
 The model copies these and explains them. Front matter records them
 (`valuation`, `fair_value_computed`, `rating_computed`, `dcf_value`) and stage-1

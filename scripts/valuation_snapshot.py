@@ -147,7 +147,7 @@ def row(ticker: str, v: dict, price) -> dict:
         "rating": v.get("rating"),
         "confidence": v.get("confidence"),
         "unavailable": "; ".join(v.get("unavailable") or []),
-        "notes": "; ".join(v.get("notes") or []),
+        "notes": "; ".join((v.get("confidence_reasons") or []) + (v.get("notes") or [])),
     }
 
 

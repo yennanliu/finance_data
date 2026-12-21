@@ -24,7 +24,7 @@ from statistics import median
 
 from ..config.valuation import (
     BETA_BOUNDS, BETA_RAW_WEIGHT, CONSENSUS_WEIGHT, CYCLICAL, CYCLICAL_MARGIN_MIN_YEARS,
-    CYCLICAL_MARGIN_YEARS, DEFAULT_BETA,
+    CYCLICAL_MARGIN_YEARS, DCF_GAP_MAX_WEIGHT, DCF_GAP_WARN, DEFAULT_BETA, LOW_CONFIDENCE_RATINGS,
     FCFF_GROWTH_BOUNDS, FCFF_MARGIN_MIN_YEARS, FCFF_MARGIN_YEARS, FCFF_SCENARIOS,
     FCFF_TERMINAL_CAPEX_TO_DA, FCFF_TERMINAL_GROWTH, FCFF_YEARS, FINANCIAL_SECTORS, MIN_PEERS, PEER_MULTIPLE_BOUNDS,
     PEER_MULTIPLE_RATIO_MAX, VALUATION_WEIGHTS,
@@ -360,20 +360,35 @@ def _whole_percents(weights: "dict[str, float]") -> "dict[str, int]":
     return out
 
 
-def weigh(kind: str, values: "dict[str, dict]") -> "list[dict]":
+def dcf_gap(values: "dict[str, dict]", price: "float | None") -> "float | None":
+    """The DCF value's distance from the price, as a fraction (+0.4 = 40% above)."""
+    dcf = (values.get("dcf") or {}).get("value")
+    return dcf / price - 1 if dcf and price else None
+
+
+def weigh(kind: str, values: "dict[str, dict]", price: "float | None" = None) -> "list[dict]":
     """The §8.8 rows: each available method with its weight in whole percent.
 
     The type's base weights are rescaled over the methods that have a value;
     analyst consensus takes ``CONSENSUS_WEIGHT`` of the total and never more.
     Consensus alone is not a valuation, so with no other method there are no
-    rows at all.
+    rows at all. A DCF more than ``DCF_GAP_WARN`` from ``price`` keeps at most
+    ``DCF_GAP_MAX_WEIGHT`` of the non-consensus weight; the other methods
+    share the rest in their usual proportion. With no other method the cap
+    cannot apply, and the rating is held instead (:func:`confidence`).
     """
     base = {k: w for k, w in VALUATION_WEIGHTS[kind].items() if k in values}
     if not base:
         return []
     consensus = CONSENSUS_WEIGHT if "consensus" in values else 0.0
     total = sum(base.values())
-    weights = {k: w / total * (1 - consensus) for k, w in base.items()}
+    share = {k: w / total for k, w in base.items()}
+    gap = dcf_gap(values, price)
+    others = sum(w for k, w in share.items() if k != "dcf")
+    if gap is not None and abs(gap) > DCF_GAP_WARN and others > 0 and share["dcf"] > DCF_GAP_MAX_WEIGHT:
+        share = {k: (DCF_GAP_MAX_WEIGHT if k == "dcf" else w / others * (1 - DCF_GAP_MAX_WEIGHT))
+                 for k, w in share.items()}
+    weights = {k: w * (1 - consensus) for k, w in share.items()}
     if consensus:
         weights["consensus"] = consensus
     pct = _whole_percents(weights)
@@ -382,14 +397,35 @@ def weigh(kind: str, values: "dict[str, dict]") -> "list[dict]":
             for k in METHOD_LABELS if k in pct]
 
 
-def rating(mos_pct: "float | None", roic: "float | None", wacc: "float | None") -> "str | None":
-    """Prompt rule 20, applied to the Python margin of safety."""
+def confidence(values: "dict[str, dict]", price: "float | None") -> "list[str]":
+    """Why the valuation is low confidence; empty when it is not. ``values``
+    are the methods that carry weight in §8.8."""
+    reasons = []
+    gap = dcf_gap(values, price)
+    if gap is not None and abs(gap) > DCF_GAP_WARN:
+        reasons.append(f"the DCF is {gap * 100:+.0f}% from the price, beyond ±{DCF_GAP_WARN * 100:.0f}%")
+    left = [k for k in values if k != "consensus"]
+    if len(left) == 1:
+        reasons.append(f"only one method other than analyst consensus is left ({METHOD_LABELS[left[0]]})")
+    return reasons
+
+
+def rating(mos_pct: "float | None", roic: "float | None", wacc: "float | None",
+           low_confidence: bool = False) -> "str | None":
+    """Prompt rule 20, applied to the Python margin of safety. On a
+    low-confidence valuation the rating is held inside
+    ``LOW_CONFIDENCE_RATINGS``: the ratings most likely to be wrong are the
+    most extreme ones."""
     if mos_pct is None:
         return None
-    for upper, label in RATINGS:
-        if mos_pct < upper:
-            return label
-    return "強烈買入" if roic is not None and wacc is not None and roic > wacc else "買入"
+    by_mos = next((label for upper, label in RATINGS if mos_pct < upper), None)
+    if by_mos is None:
+        by_mos = "強烈買入" if roic is not None and wacc is not None and roic > wacc else "買入"
+    if not low_confidence:
+        return by_mos
+    order = [label for _, label in RATINGS] + ["強烈買入"]
+    lo, hi = (order.index(r) for r in LOW_CONFIDENCE_RATINGS)
+    return order[min(max(order.index(by_mos), lo), hi)]
 
 
 # ── assembly ─────────────────────────────────────────────────────────────────
@@ -403,7 +439,10 @@ def build(key: str, info: dict, stmt: "dict | None", wacc: "dict | None",
     dcf = build_dcf(stmt, w.get("wacc"), w.get("tax_rate") or 0.0, price, market_cap, rate, kind, key)
     notes: "list[str]" = []
     values = method_values(info, stmt, peers, dcf, price, market_cap, rate, notes)
-    rows = weigh(kind, values)
+    rows = weigh(kind, values, price)
+    # Judged on the §8.8 rows, not on every method computed: a P/B worked out
+    # for a non-lender carries no weight and is not a second method.
+    low = confidence({r["key"]: values[r["key"]] for r in rows}, price) if rows else []
     fair = round(sum(r["value"] * r["weight_pct"] / 100 for r in rows), 2) if rows else None
     # MOS divides by the fair value: only a positive one has a margin of safety.
     measurable = fair is not None and fair > 0 and price is not None and price > 0
@@ -412,7 +451,10 @@ def build(key: str, info: dict, stmt: "dict | None", wacc: "dict | None",
     return {
         "archetype": kind, "dcf": dcf, "methods": rows, "fair_value": fair,
         "mos_pct": mos, "upside_pct": upside,
-        "rating": rating(mos, (stmt or {}).get("roic_ttm"), w.get("wacc")),
+        "rating": rating(mos, (stmt or {}).get("roic_ttm"), w.get("wacc"), bool(low)),
+        "rating_by_mos": rating(mos, (stmt or {}).get("roic_ttm"), w.get("wacc")),
+        "confidence": "low" if low else ("normal" if rows else None),
+        "confidence_reasons": low,
         "unavailable": [METHOD_LABELS[k] for k in VALUATION_WEIGHTS[kind] if k not in values],
         # Only a method this company type weighs is worth a note: P/B on a
         # non-lender carries no weight.
@@ -430,5 +472,5 @@ def summary(valuation: "dict | None") -> str:
 
 __all__ = ["adjusted_beta", "banded_wacc", "archetype", "cyclical_reference", "end_margin",
            "build_dcf", "peer_median",
-           "incomparable", "method_values", "weigh", "rating", "build", "summary",
+           "incomparable", "method_values", "dcf_gap", "weigh", "confidence", "rating", "build", "summary",
            "METHOD_LABELS", "RATINGS"]

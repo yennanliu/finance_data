@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import List, Optional
 
-from ..config.valuation import DCF_GAP_WARN
+from ..config.valuation import DCF_GAP_WARN, LOW_CONFIDENCE_RATINGS
 from ..utils.mermaid import mermaid_syntax_issues
 from . import arithmetic, derivation, market_data, scorecard, technical
 
@@ -56,6 +56,9 @@ ISSUE_TYPES = {
                "a reading to review, not an arithmetic error",
     "RATING_GAP": "the report's rating is more than one notch from the rating "
                   "computed from its margin of safety (prompt rule 20 allows one)",
+    "LOW_CONFIDENCE_RATING": "the valuation is low confidence (front matter "
+                             "`valuation_confidence: low`) but the report's rating is "
+                             "outside 減碼–買入",
     "SIGNAL_CHANGED": "the technical composite was corrected across a signal threshold, "
                       "so the strategy was written for a different band (front matter "
                       "`signal_stated` ≠ `signal`)",
@@ -317,6 +320,11 @@ def content_findings(atype: str, text: str, content: str, ticker: str,
         gap = scorecard.rating_gap(stated, fm.get("rating_computed"))
         if gap is not None and abs(gap) > MAX_RATING_NOTCHES:
             out.append(("RATING_GAP", f"rating={stated} computed={fm['rating_computed']} notches={gap:+d}"))
+        # A held rating may still move one notch under rule 20, but not out of the band.
+        lo, hi = (scorecard.RATING_ORDER.index(r) for r in LOW_CONFIDENCE_RATINGS)
+        if (fm.get("valuation_confidence") == "low" and stated in scorecard.RATING_ORDER
+                and not lo <= scorecard.RATING_ORDER.index(stated) <= hi):
+            out.append(("LOW_CONFIDENCE_RATING", f"rating={stated} with valuation_confidence=low"))
 
     if atype == "technical_analysis":
         if fm.get("signal_stated") and fm["signal_stated"] != fm.get("signal"):
