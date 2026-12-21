@@ -413,7 +413,10 @@ def build(key: str, info: dict, stmt: "dict | None", wacc: "dict | None",
         "mos_pct": mos, "upside_pct": upside,
         "rating": rating(mos, (stmt or {}).get("roic_ttm"), w.get("wacc")),
         "unavailable": [METHOD_LABELS[k] for k in VALUATION_WEIGHTS[kind] if k not in values],
-        "notes": notes,
+        # Only a method this company type weighs is worth a note: P/B left out
+        # of a non-lender changes nothing.
+        "notes": [n for n in notes if any(n.startswith(METHOD_LABELS[k] + ":")
+                                          for k in VALUATION_WEIGHTS[kind])],
     }
 
 
