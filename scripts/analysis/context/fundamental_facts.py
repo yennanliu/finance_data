@@ -467,6 +467,8 @@ def render_valuation(f: dict) -> "list[str]":
     if v["unavailable"]:
         lines.append("  Not computable, so left out and its weight shared among the rest: "
                      + "、".join(v["unavailable"]))
+    for note in v.get("notes") or []:
+        lines.append(f"  Kept, but flag it in §8.8 as possibly not comparable: {note}")
     lines.append("  Relative methods use the peers' median multiple, never this company's own current multiple.")
     return lines
 

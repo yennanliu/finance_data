@@ -26,7 +26,8 @@ from ..config.valuation import (
     BETA_BOUNDS, BETA_RAW_WEIGHT, CONSENSUS_WEIGHT, CYCLICAL, CYCLICAL_MARGIN_MIN_YEARS,
     CYCLICAL_MARGIN_YEARS, DCF_GAP_MAX_WEIGHT, DCF_GAP_WARN, DEFAULT_BETA, LOW_CONFIDENCE_RATINGS,
     FCFF_GROWTH_BOUNDS, FCFF_MARGIN_MIN_YEARS, FCFF_MARGIN_YEARS, FCFF_SCENARIOS,
-    FCFF_TERMINAL_CAPEX_TO_DA, FCFF_TERMINAL_GROWTH, FCFF_YEARS, FINANCIAL_SECTORS, MIN_PEERS, PEER_MULTIPLE_BOUNDS, VALUATION_WEIGHTS,
+    FCFF_TERMINAL_CAPEX_TO_DA, FCFF_TERMINAL_GROWTH, FCFF_YEARS, FINANCIAL_SECTORS, MIN_PEERS, PEER_MULTIPLE_BOUNDS,
+    PEER_MULTIPLE_RATIO_MAX, VALUATION_WEIGHTS,
     WACC_BOUNDS,
 )
 from ..data import intrinsic_value as iv
@@ -260,18 +261,51 @@ def peer_median(peers: "list[dict]", method: str) -> "tuple[float | None, list[s
     return median(v for _, v in used), [t for t, _ in used]
 
 
+def incomparable(info: dict, method: str, peer_multiple: float) -> "str | None":
+    """Why a relative method's peers look incomparable, or None when they do not.
+
+    It is flagged when the company's own multiple is more than
+    ``PEER_MULTIPLE_RATIO_MAX`` times the peers' median either way. A company
+    whose quote and statement currencies differ is not tested on the
+    multiples that divide one by the other (Yahoo's own figure is wrong
+    there), and a non-positive own multiple (a loss) is not tested at all.
+    """
+    own = _f(info.get(PEER_FIELD[method]))
+    mixed = (info.get("currency") and info.get("financialCurrency")
+             and info["currency"] != info["financialCurrency"])
+    if own is None or own <= 0 or not peer_multiple or (mixed and method != "fwd_pe"):
+        return None
+    ratio = max(own, peer_multiple) / min(own, peer_multiple)
+    if ratio <= PEER_MULTIPLE_RATIO_MAX:
+        return None
+    return (f"{METHOD_LABELS[method]}: own {own:.1f}x against the peers' median {peer_multiple:.1f}x "
+            f"({ratio:.1f}× apart, more than {PEER_MULTIPLE_RATIO_MAX:.0f}×), so the peers or the "
+            "company's figure may not be comparable")
+
+
 def method_values(info: dict, stmt: "dict | None", peers: "list[dict]", dcf: dict,
                   price: "float | None", market_cap: "float | None",
-                  rate: "float | None") -> "dict[str, dict]":
+                  rate: "float | None", notes: "list[str] | None" = None) -> "dict[str, dict]":
     """Per-share value of every method that can be computed, with its basis.
 
     Each relative method is the **peers' median** multiple applied to the
     company's own figure. None of them reads the company's own current
-    multiple, so none can return the price it is being compared with.
+    multiple, so none can return the price it is being compared with. The
+    company's own multiple is only used to flag a method whose peers may not
+    be comparable (:func:`incomparable`): the method keeps its value and
+    weight, and the reason goes into ``notes`` for the report to disclose.
     """
     s = stmt or {}
     out: "dict[str, dict]" = {}
     per_share = rate * price / market_cap if rate and price and market_cap else None
+    if notes is None:
+        notes = []
+
+    def flag(method: str, multiple: float) -> bool:
+        why = incomparable(info, method, multiple)
+        if why:
+            notes.append(why)
+        return True  # flag only, never drop (REPORT_FIX_PLAN.md N3, option c)
 
     if dcf.get("available"):
         a = dcf["assumptions"]
@@ -281,13 +315,13 @@ def method_values(info: dict, stmt: "dict | None", peers: "list[dict]", dcf: dic
 
     multiple, used = peer_median(peers, "fwd_pe")
     eps = _f(info.get("forwardEps"))
-    if multiple and eps and eps > 0:
+    if multiple and eps and eps > 0 and flag("fwd_pe", multiple):
         out["fwd_pe"] = {"value": multiple * eps,
                          "basis": f"peer median {multiple:.1f}x ({', '.join(used)}) × forward EPS {eps:.2f}"}
 
     multiple, used = peer_median(peers, "ev_ebitda")
     ebitda = s.get("ebitda_ttm")
-    if multiple and ebitda and ebitda > 0 and per_share:
+    if multiple and ebitda and ebitda > 0 and per_share and flag("ev_ebitda", multiple):
         equity = multiple * ebitda + (s.get("net_cash") or 0.0)
         if equity > 0:
             out["ev_ebitda"] = {"value": equity * per_share,
@@ -296,7 +330,7 @@ def method_values(info: dict, stmt: "dict | None", peers: "list[dict]", dcf: dic
 
     multiple, used = peer_median(peers, "ps")
     revenue = s.get("revenue_ttm")
-    if multiple and revenue and revenue > 0 and per_share:
+    if multiple and revenue and revenue > 0 and per_share and flag("ps", multiple):
         out["ps"] = {"value": multiple * revenue * per_share,
                      "basis": f"peer median {multiple:.1f}x ({', '.join(used)}) × TTM revenue"}
 
@@ -304,7 +338,7 @@ def method_values(info: dict, stmt: "dict | None", peers: "list[dict]", dcf: dic
     book = _f(info.get("bookValue"))
     same_ccy = not (info.get("currency") and info.get("financialCurrency")
                     and info["currency"] != info["financialCurrency"])
-    if multiple and book and book > 0 and same_ccy:
+    if multiple and book and book > 0 and same_ccy and flag("pb", multiple):
         out["pb"] = {"value": multiple * book,
                      "basis": f"peer median {multiple:.1f}x ({', '.join(used)}) × book value per share {book:.2f}"}
 
@@ -403,7 +437,8 @@ def build(key: str, info: dict, stmt: "dict | None", wacc: "dict | None",
     kind = archetype(key, info, stmt)
     w = wacc or {}
     dcf = build_dcf(stmt, w.get("wacc"), w.get("tax_rate") or 0.0, price, market_cap, rate, kind, key)
-    values = method_values(info, stmt, peers, dcf, price, market_cap, rate)
+    notes: "list[str]" = []
+    values = method_values(info, stmt, peers, dcf, price, market_cap, rate, notes)
     rows = weigh(kind, values, price)
     # Judged on the §8.8 rows, not on every method computed: a P/B worked out
     # for a non-lender carries no weight and is not a second method.
@@ -421,6 +456,10 @@ def build(key: str, info: dict, stmt: "dict | None", wacc: "dict | None",
         "confidence": "low" if low else ("normal" if rows else None),
         "confidence_reasons": low,
         "unavailable": [METHOD_LABELS[k] for k in VALUATION_WEIGHTS[kind] if k not in values],
+        # Only a method this company type weighs is worth a note: P/B on a
+        # non-lender carries no weight.
+        "notes": [n for n in notes if any(n.startswith(METHOD_LABELS[k] + ":")
+                                          for k in VALUATION_WEIGHTS[kind])],
     }
 
 
@@ -433,5 +472,5 @@ def summary(valuation: "dict | None") -> str:
 
 __all__ = ["adjusted_beta", "banded_wacc", "archetype", "cyclical_reference", "end_margin",
            "build_dcf", "peer_median",
-           "method_values", "dcf_gap", "weigh", "confidence", "rating", "build", "summary",
+           "incomparable", "method_values", "dcf_gap", "weigh", "confidence", "rating", "build", "summary",
            "METHOD_LABELS", "RATINGS"]
