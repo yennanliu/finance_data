@@ -78,21 +78,23 @@ with the rating. **Fix:** when the DCF trips `DCF_GAP`, cap its weight (for
 example at 20%) and cap the rating one notch from Hold, and say so in §8.8.
 
 **N2. Cyclicals are normalised to a peak.** SNDK's operating margin fades from
-TTM 72.5% to a three-year median of 61.2%, against 6.9% in FY2025. Capex is
-0.6% of revenue (TTM capex $181M on $28.97B) for a NAND maker. The base DCF is
+TTM 72.5% to a three-year median of 61.2%, against 6.9% in FY2025. The base DCF is
 $600.58 against $92.32. `FCFF_MARGIN_YEARS = 5` needs five years that a 2025
 spin-off does not have, and the three it does have are the up-cycle.
 **Fix:** for `CYCLICAL`, take the margin over a full cycle (at least 7 years,
-using predecessor history or peers when the company is younger), and floor
-capex at D&A or the long-run capex/revenue.
+using peers' full-cycle margins when the company is younger). Capex at 0.6% of
+revenue looks low, but it matches the quarterly filings and is probably the
+Kioxia fab joint venture, so it is not treated as an error.
 
 **N3. One peer method can decide the rating.** NVDA's forward P/E method is
 $484.19, +243% over $141.22: the peer median 29.1x (AMD, AVGO, INTC) times a
 forward EPS of $16.62. The report itself says its forward P/E of 8.50x does not
 agree with the other blocks. That one method takes the weighted fair value to
-$282.77 and the rating to Strong Buy. **Fix:** drop or flag a method more than
-2× from the median of the other methods, and check forward EPS against TTM EPS
-before using it.
+$282.77 and the rating to Strong Buy. **Fix:** skip a relative method when the
+company's own multiple is more than 3× from the peer median (here 8.5x against
+29.1x). Dropping any method more than 2× from the other methods was tried in
+simulation and rejected: it fires on 8 of 29 tickers, including TSLA's two peer
+methods that agree with its DCF.
 
 **N4. A refusal to rate is read as a rating.** ANT's front matter says
 `rating: 買入`. Its chapter 1 says the opposite: "不能僅依最新季度高速成長或分析師共識給出買入評級".
@@ -118,14 +120,17 @@ low-confidence or hold it at Hold.
 
 ### 0.3 Suggested order
 
+The fixes, their tests and how each is validated are in
+[`REPORT_FIX_PLAN.md`](REPORT_FIX_PLAN.md). In short:
+
 | Priority | Change | Fixes | Where |
 |---|---|---|---|
 | **P0** | Ignore negated or N/A rating lines; no stated rating without a computed one | N4 | `validate/scorecard.py` |
-| **P0** | Cap DCF weight and rating when `DCF_GAP` trips | N1 | `context/valuation.py`, `config/valuation.py` |
-| **P1** | Full-cycle margin and capex floor for cyclicals | N2 | `data/intrinsic_value.py`, `config/valuation.py` |
-| **P1** | Outlier guard on method values and forward EPS | N3 | `context/valuation.py` |
-| **P2** | `n/a` for an empty valuation; look at 2330.TW | N5 | `validate/arithmetic.py` |
-| **P2** | Single-method confidence rule | N7 | `context/valuation.py` |
+| **P0** | `n/a` for an empty valuation; read bare-number §8.8 tables (2330.TW) | N5 | `validate/arithmetic.py`, `pipeline.py` |
+| **P1** | Full-cycle margin for cyclicals | N2 | `context/valuation.py`, `config/valuation.py` |
+| **P1** | Skip a relative method whose own multiple is >3× from the peers' | N3 | `context/valuation.py` |
+| **P1** | Cap DCF weight and rating when `DCF_GAP` trips (policy, needs a decision) | N1 | `context/valuation.py`, `config/valuation.py` |
+| **P1** | Single-method confidence rule, with N1 | N7 | `context/valuation.py` |
 | **P2** | Show fundamental vs technical disagreement | N6 | `build_docs.py` or both prompts |
 
 Not done this time: no `result-validator` re-score of NVDA, so the 61 and 60 in

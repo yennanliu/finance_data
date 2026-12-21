@@ -72,17 +72,18 @@ PR #82（基本面）與 PR #86（技術面）。
 限制 DCF 權重（例如 20%），評級最多偏離持有一級，並在 §8.8 說明。
 
 **N2. 景氣循環股被正規化到高峰。** SNDK 的營業利益率從 TTM 72.5% 收斂到三年中位數
-61.2%，而 FY2025 只有 6.9%。資本支出只占營收 0.6%（TTM capex $181M、營收 $28.97B），
-對 NAND 製造商而言不合理。基準 DCF 為 $600.58，市價 $92.32。`FCFF_MARGIN_YEARS = 5`
+61.2%，而 FY2025 只有 6.9%。基準 DCF 為 $600.58，市價 $92.32。`FCFF_MARGIN_YEARS = 5`
 需要五年資料，2025 年才分拆的公司沒有，而它僅有的三年正好是上行週期。**做法：**
-`CYCLICAL` 的利潤率取完整週期（至少 7 年；公司歷史不足時用分拆前資料或同業），
-資本支出設下限為 D&A 或長期 capex／營收。
+`CYCLICAL` 的利潤率取完整週期（至少 7 年；公司歷史不足時用同業的完整週期利潤率）。
+資本支出只占營收 0.6% 看似偏低，但與季報一致，很可能是與 Kioxia 合資晶圓廠的結構，
+因此不視為錯誤。
 
 **N3. 單一同業方法就能決定評級。** NVDA 的 Forward P/E 方法為 $484.19，比 $141.22
 高 243%：同業中位數 29.1x（AMD、AVGO、INTC）× 預估 EPS $16.62。報告自己也寫到其
 Forward P/E 8.50x 與其他區塊不一致。光這一個方法就把加權合理價值推到 $282.77，評級
-變成強烈買入。**做法：** 與其他方法中位數相差 2 倍以上的方法剔除或標記，使用預估 EPS
-前先與 TTM EPS 比對。
+變成強烈買入。**做法：** 公司自身倍數與同業中位數相差超過 3 倍時（此例為 8.5x 對
+29.1x），跳過該相對估值方法。模擬過「與其他方法相差 2 倍以上就剔除」，結果不採用：
+29 檔中有 8 檔觸發，連 TSLA 兩個與 DCF 一致的同業方法也被剔除。
 
 **N4. 「不給評級」被讀成評級。** ANT 的 front matter 是 `rating: 買入`，但第 1 章寫的是
 相反的意思：「不能僅依最新季度高速成長或分析師共識給出買入評級」。
@@ -103,14 +104,16 @@ ONDS、PL、RKLB 是 P/S 90%，評級等於只看一個數字。**做法：** �
 
 ### 0.3 建議順序
 
+各項修正、測試與驗證方式詳見 [`REPORT_FIX_PLAN.zh-TW.md`](REPORT_FIX_PLAN.zh-TW.md)。摘要如下：
+
 | 優先度 | 修改 | 對應 | 位置 |
 |---|---|---|---|
 | **P0** | 忽略否定或 N/A 的評級句；沒有計算評級時不採用內文評級 | N4 | `validate/scorecard.py` |
-| **P0** | 觸發 `DCF_GAP` 時限制 DCF 權重與評級 | N1 | `context/valuation.py`、`config/valuation.py` |
-| **P1** | 景氣循環股採完整週期利潤率與資本支出下限 | N2 | `data/intrinsic_value.py`、`config/valuation.py` |
-| **P1** | 方法價值與預估 EPS 的離群值檢查 | N3 | `context/valuation.py` |
-| **P2** | 無估值時寫 `n/a`；檢查 2330.TW | N5 | `validate/arithmetic.py` |
-| **P2** | 單一方法的信心規則 | N7 | `context/valuation.py` |
+| **P0** | 無估值時寫 `n/a`；可解析不帶符號的 §8.8 表格（2330.TW） | N5 | `validate/arithmetic.py`、`pipeline.py` |
+| **P1** | 景氣循環股採完整週期利潤率 | N2 | `context/valuation.py`、`config/valuation.py` |
+| **P1** | 自身倍數與同業相差超過 3 倍時跳過該相對估值方法 | N3 | `context/valuation.py` |
+| **P1** | 觸發 `DCF_GAP` 時限制 DCF 權重與評級（政策，需要決定） | N1 | `context/valuation.py`、`config/valuation.py` |
+| **P1** | 單一方法的信心規則，與 N1 一起 | N7 | `context/valuation.py` |
 | **P2** | 呈現基本面與技術面的分歧 | N6 | `build_docs.py` 或兩份 prompt |
 
 本次沒有做：沒有以 `result-validator` 重新為 NVDA 評分，第 1 節的 61 與 60 仍是最近
