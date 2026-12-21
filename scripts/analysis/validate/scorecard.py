@@ -32,6 +32,21 @@ BULLISH_AT, BEARISH_AT = 60, 40
 RATING_ORDER = ("賣出", "減碼", "持有", "買入", "強烈買入")
 _RATING_WORD = re.compile("|".join(sorted(RATING_ORDER, key=len, reverse=True)))
 
+# A clause that declines to rate: "不能…給出買入評級" (ANT 2026-12-19) names a
+# rating only to refuse it. A clause ends at a comma, a full stop, a colon or a
+# table cell, so "雖然無法量化 TAM，評級：買入" still rates. A negation only
+# refuses the rating when it is aimed at it: the word is used as a noun
+# ("給出買入評級", "買入／賣出評級") or follows the negation directly
+# ("並非買入", "不給買入", "不是以「持有」取代" in CRWV 2026-12-04).
+# "因無法量化 TAM 而保守給予持有" rates 持有.
+_NEGATION = re.compile(r"不能|不給|無法|暫不|不宜|不予|不作|未能|並非|不是|而非")
+_CLAUSE_END = re.compile(r"[，,。；;：:|｜]")
+_AS_NOUN = re.compile(r"^(?:[／/、]\s*(?:強烈買入|買入|持有|減碼|賣出))*\s*\**\s*評級")
+_RIGHT_AFTER = re.compile(r"(?:" + _NEGATION.pattern + r")\s*(?:以|用)?\s*(?:給出|給予|給|評為|列為|為|是)?\s*[「『\"“]?\s*\**\s*$")
+# "評級：N/A", "正式評級均為 N/A", "評級為 N/A（無法計算）", with no rating word
+# in between: "評級：買入（信心 N/A）" rates 買入.
+_RATING_NA = re.compile(r"評級(?:(?!強烈買入|買入|持有|減碼|賣出)[^，,。；;|｜]){0,8}?N/?A", re.I)
+
 _NUM = r"(\d{1,3}(?:\.\d+)?)"
 
 
@@ -151,17 +166,38 @@ def signal(score: "float | None") -> "str | None":
     return "bullish" if score >= BULLISH_AT else "bearish" if score <= BEARISH_AT else "neutral"
 
 
+def _negated(line: str, start: int, end: int) -> bool:
+    """Whether the rating word at ``line[start:end]`` is refused: its clause
+    holds a negation, and the word is either named as a rating ("買入評級") or
+    comes straight after the negation ("並非買入")."""
+    clause = _CLAUSE_END.split(line[:start])[-1]
+    if not _NEGATION.search(clause):
+        return False
+    return bool(_AS_NOUN.match(line[end:]) or _RIGHT_AFTER.search(clause))
+
+
 def stated_rating(text: str) -> "str | None":
     """The rating the executive summary gives: the rating word on the first
     chapter-1 line that says 評級. On a line that adjusts it ("依 MOS 應為 X，
-    調整為 Y") the adjusted one is taken."""
+    調整為 Y") the adjusted one is taken.
+
+    A line that negates any rating word ("不能…給出買入評級") or says the
+    rating is N/A is discussing why there is no rating, so it gives none. The
+    whole line is skipped, not just the negated word: SPCX 2026-12-01 negated
+    買入／賣出 on a line where 持有 was the verb "holds" ("公司持有 $50.64B").
+    This can only remove a rating the old rule read, never add one."""
     for line in chapter(text, 1).splitlines():
         if "評級" not in line or "評級門檻" in line:
             continue
         adjusted = re.search(r"調整為\s*\**\s*(" + _RATING_WORD.pattern + ")", line)
         if adjusted:
             return adjusted.group(1)
-        words = _RATING_WORD.findall(line)
+        if _RATING_NA.search(line):
+            continue
+        found = list(_RATING_WORD.finditer(line))
+        if any(_negated(line, m.start(), m.end()) for m in found):
+            continue
+        words = [m.group(0) for m in found]
         # "強烈買入/買入/持有/減碼/賣出" is the template's own list, not a rating.
         if words and len(set(words)) == 1:
             return words[0]

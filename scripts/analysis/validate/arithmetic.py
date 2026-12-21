@@ -82,6 +82,12 @@ def weighted_terms(s88: str) -> "list[tuple[float, float]]":
 _TOTAL_ROW = re.compile(r"^[★\s]*(?:綜合)?加權|^合計|^總計")
 _WEIGHT_CELL = re.compile(r"(\d+(?:\.\d+)?)\s*\\?%")
 _VALUE_CELL = re.compile(r"(?:\$\s?" + _NUM + r"|" + _NUM + r"\s*(?:TWD|元))")
+# A value cell with no currency mark at all: 2330.TW 2026-12-20 printed
+# "2,886.09". Read only from the column the header names as the value, so a
+# bare figure elsewhere in the row (a multiple, a share count) is never taken.
+_BARE_VALUE_CELL = re.compile(r"(?:NT)?\$?\s?" + _NUM + r"(?:\s*(?:TWD|元))?")
+# 企業價值 is enterprise value, not a per-share value.
+_VALUE_HEADER = re.compile(r"(?<!企業)價值|合理價|每股價")
 
 
 def _row_cells(line: str) -> "list[str]":
@@ -97,6 +103,8 @@ def table_rows(s88: str) -> "tuple[list[tuple[str, float, float]], float | None]
         wcol = next((i for i, c in enumerate(header) if "權重" in c), None)
         if wcol is None:
             continue
+        vcol = next((i for i, c in enumerate(header[1:wcol], start=1)
+                     if _VALUE_HEADER.search(c)), None)
         rows, stated = [], None
         for line in lines[1:]:
             cells = _row_cells(line)
@@ -104,6 +112,9 @@ def table_rows(s88: str) -> "tuple[list[tuple[str, float, float]], float | None]
                 continue
             value = next((m for c in cells[1:wcol] for m in [_VALUE_CELL.search(c)] if m), None)
             price = _num(value.group(1) or value.group(2)) if value else None
+            if price is None and vcol is not None:
+                bare = _BARE_VALUE_CELL.fullmatch(cells[vcol])
+                price = _num(bare.group(1)) if bare else None
             if _TOTAL_ROW.search(cells[0]):
                 stated = price if stated is None else stated
                 continue
@@ -243,7 +254,9 @@ def check(text: str, price: "float | None" = None) -> dict:
     if p and total:
         out["mos"] = round((total - p) / total * 100, 1)
         out["upside"] = round((total - p) / p * 100, 1)
-        out["stated_mos"] = round((stated - p) / stated * 100, 1)
+        # A stated total of 0 has no MOS; the diff above already flags it.
+        if stated:
+            out["stated_mos"] = round((stated - p) / stated * 100, 1)
         out["stated_upside"] = round((stated - p) / p * 100, 1)
     bad = (diff is None or abs(diff) > TOLERANCE_PCT or abs(weights - 100) > 0.5)
     out["status"] = "mismatch" if bad else "ok"

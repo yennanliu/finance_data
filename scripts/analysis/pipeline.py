@@ -258,14 +258,21 @@ def verdict(report: str, card: dict, facts: dict, checks: dict) -> dict:
 
     ``rating`` is the one the report states — rule 20 lets it move one notch
     from the computed rating, with its reason — and falls back to the computed
-    one. ``fair_value`` is the report's weighted fair value once it rechecks
-    (ok or corrected), else what Python computed.
+    one. With no computed rating (no method could be valued) there is nothing
+    to move, so the rating is ``N/A`` whatever the text says: ANT 2026-12-19
+    wrote "不能…給出買入評級" and was published as 買入. ``fair_value`` is the
+    report's weighted fair value once it rechecks (ok or corrected), else what
+    Python computed.
     """
-    v = facts.get("valuation") or {}
+    v = facts.get("valuation")
     fields = score_fields(card)
-    rating = scorecard.stated_rating(report) or v.get("rating")
-    if rating:
-        fields["rating"] = rating
+    if v is not None and not v.get("rating"):
+        fields["rating"] = "N/A"
+    else:
+        rating = scorecard.stated_rating(report) or (v or {}).get("rating")
+        if rating:
+            fields["rating"] = rating
+    v = v or {}
     fair = (checks.get("weighted_fair_value_recomputed")
             if checks.get("arithmetic_check") in ("ok", "corrected") else None) or v.get("fair_value")
     if fair:
@@ -351,6 +358,13 @@ def recheck_valuation(report: str, facts: dict) -> "tuple[str, dict]":
     report and the front-matter fields recording the check.
     """
     result = arithmetic.check(report, price=facts.get("price"))
+    valuation = facts.get("valuation")
+    if (result["status"] == "unparsed" and valuation is not None
+            and not valuation.get("methods")):
+        # No method could be valued, so §8.8 has no table to recheck. That is
+        # not a parse failure (ANT, CRWV and SPCX read `unparsed`). A table
+        # the model wrote anyway is still checked: only `unparsed` turns n/a.
+        return report, {"arithmetic_check": "n/a"}
     fields = {"arithmetic_check": result["status"]}
     if result["status"] != "unparsed":
         fields["weighted_fair_value_stated"] = result["stated"]
