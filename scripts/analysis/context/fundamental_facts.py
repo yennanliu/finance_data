@@ -373,8 +373,9 @@ def render_dcf(d: dict, ccy: str, sccy: str, price) -> "list[str]":
         f"held inside {_p(FCFF_GROWTH_BOUNDS[0], 0)}–{_p(FCFF_GROWTH_BOUNDS[1], 0)}",
         f"    Revenue growth, year {a['years']}:          {_p(a['terminal_growth'])}   ← fades linearly from year 1",
         f"    Operating margin (GAAP EBIT):     {_p(a['op_margin'])} in year 1 → {_p(a['op_margin_end'])} in year {a['years']}   ← "
-        + (f"TTM, fading to the median of the last {a['margin_years']} fiscal years (TTM included)"
-           if a["margin_years"] else "TTM, held constant (too little history for a median, or a median that is not positive)"),
+        + (a.get("margin_source") or
+           (f"TTM, fading to the median of the last {a['margin_years']} fiscal years (TTM included)"
+            if a["margin_years"] else "TTM, held constant (too little history for a median, or a median that is not positive)")),
         f"    Tax rate:                         {_p(a['tax_rate'])}",
         f"    D&A ÷ revenue:                    {_p(a['da_pct'])}   ← TTM, held constant",
         f"    Capex ÷ revenue:                  {_p(a['capex_start'])} in year 1 → {_p(a['capex_end'])} in year {a['years']}"

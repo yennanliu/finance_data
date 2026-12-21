@@ -39,6 +39,15 @@ FCFF_TERMINAL_CAPEX_TO_DA = 1.1       # capex fades to this multiple of D&A by t
 # fewer than MIN years of history, or a median that is not positive, TTM holds.
 FCFF_MARGIN_YEARS = 5
 FCFF_MARGIN_MIN_YEARS = 3
+# A cyclical's margin needs a whole cycle, not five years. SNDK (a 2025
+# spin-off) had FY2025, FY2026 and TTM: one trough and two peak readings, so
+# its "normal" margin was 61.2% against 6.9% in FY2025 and its DCF 6.5× the
+# price (docs/REPORT_REVIEW.md §0, N2). MU's yearly margins since FY2018 run
+# from −37% to 75%. With at least MIN years the company's own median over up to
+# YEARS is used; with fewer, the median of the full-cycle medians of the other
+# CYCLICAL names that have MIN years in the fundamentals store.
+CYCLICAL_MARGIN_YEARS = 10
+CYCLICAL_MARGIN_MIN_YEARS = 7
 # Scenario shocks around the base case: (growth ×, margin ×, WACC +), probability.
 FCFF_SCENARIOS = {
     "bear": ((0.5, 0.85, 0.01), 0.25),
@@ -134,5 +143,5 @@ __all__ = [
     "FCFF_TERMINAL_CAPEX_TO_DA", "FCFF_MARGIN_YEARS", "FCFF_MARGIN_MIN_YEARS",
     "DEFAULT_CREDIT_SPREAD", "FCFF_SCENARIOS", "CONSENSUS_WEIGHT",
     "VALUATION_WEIGHTS", "CYCLICAL", "FINANCIAL_SECTORS", "PEER_MULTIPLE_BOUNDS",
-    "MIN_PEERS", "DCF_GAP_WARN",
+    "MIN_PEERS", "DCF_GAP_WARN", "CYCLICAL_MARGIN_YEARS", "CYCLICAL_MARGIN_MIN_YEARS",
 ]
