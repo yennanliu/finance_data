@@ -109,3 +109,32 @@ def test_without_a_value_header_a_bare_number_is_still_not_read():
     """Only the column the header names as the value is read bare."""
     blind = TSMC.replace("隱含每股價值", "數字")
     assert A.check(blind, price=2125.0)["status"] == "unparsed"
+
+
+# CodeRabbit on #124.
+
+def test_na_on_another_field_does_not_cancel_the_rating():
+    assert sc.stated_rating(ch1("評級：買入（信心 N/A）")) == "買入"
+    assert sc.stated_rating(ch1("評級：N/A")) is None
+
+
+def test_a_negation_of_something_else_does_not_cancel_the_rating():
+    assert sc.stated_rating(ch1("評級：因無法量化 TAM 而保守給予持有")) == "持有"
+    assert sc.stated_rating(ch1("結論並非買入。")) is None
+    crwv = "故本報告不提供正式評級。這不是以「持有」取代缺失的模型，而是明確保留估值結論。"
+    assert sc.stated_rating(ch1(crwv)) is None
+
+
+def test_an_enterprise_value_column_is_not_the_value_column():
+    s88 = ("| 方法 | 企業價值 | 每股價值 | 權重 |\n|---|---|---|---|\n"
+           "| DCF | 5000 | 100 | 50% |\n| P/E | 7000 | 200 | 50% |\n"
+           "| 加權合理價值 | 6000 | 150 | 100% |\n")
+    rows, stated = A.table_rows(s88)
+    assert [v for _, v, _ in rows] == [100, 200] and stated == 150
+
+
+def test_a_zero_stated_total_is_a_mismatch_not_a_crash():
+    s88 = ("| 方法 | 每股價值 | 權重 |\n|---|---|---|\n| DCF | 100 | 50% |\n"
+           "| P/E | 200 | 50% |\n| 加權合理價值 | 0 | 100% |\n")
+    out = A.check("### 8.8 加權\n" + s88, price=100)
+    assert out["status"] == "mismatch" and out["stated_mos"] is None

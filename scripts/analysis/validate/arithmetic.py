@@ -86,7 +86,8 @@ _VALUE_CELL = re.compile(r"(?:\$\s?" + _NUM + r"|" + _NUM + r"\s*(?:TWD|元))")
 # "2,886.09". Read only from the column the header names as the value, so a
 # bare figure elsewhere in the row (a multiple, a share count) is never taken.
 _BARE_VALUE_CELL = re.compile(r"(?:NT)?\$?\s?" + _NUM + r"(?:\s*(?:TWD|元))?")
-_VALUE_HEADER = re.compile(r"價值|合理價|每股價")
+# 企業價值 is enterprise value, not a per-share value.
+_VALUE_HEADER = re.compile(r"(?<!企業)價值|合理價|每股價")
 
 
 def _row_cells(line: str) -> "list[str]":
@@ -253,7 +254,9 @@ def check(text: str, price: "float | None" = None) -> dict:
     if p and total:
         out["mos"] = round((total - p) / total * 100, 1)
         out["upside"] = round((total - p) / p * 100, 1)
-        out["stated_mos"] = round((stated - p) / stated * 100, 1)
+        # A stated total of 0 has no MOS; the diff above already flags it.
+        if stated:
+            out["stated_mos"] = round((stated - p) / stated * 100, 1)
         out["stated_upside"] = round((stated - p) / p * 100, 1)
     bad = (diff is None or abs(diff) > TOLERANCE_PCT or abs(weights - 100) > 0.5)
     out["status"] = "mismatch" if bad else "ok"
