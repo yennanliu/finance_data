@@ -94,3 +94,15 @@ def test_qa_flags_a_low_confidence_report_rated_outside_the_band():
     assert "LOW_CONFIDENCE_RATING" in codes("強烈買入", "low")
     assert "LOW_CONFIDENCE_RATING" not in codes("買入", "low")
     assert "LOW_CONFIDENCE_RATING" not in codes("強烈買入", "normal")
+
+
+def test_a_method_the_type_does_not_weigh_is_not_a_second_method():
+    """NBIS 2026-12-21 came out `normal` with P/S 90% + consensus 10%, because a
+    computed but unweighted EV/EBITDA was counted as a second method."""
+    info = {"marketCap": 26e9, "targetMeanPrice": 220.86, "currency": "USD", "financialCurrency": "USD"}
+    stmt = {"revenue_ttm": 1e9, "op_margin_ttm": -0.5, "ebitda_ttm": 0.4e9, "net_cash": 1e9}
+    peers = [{"ticker": "A", "priceToSalesTrailing12Months": 9.0, "enterpriseToEbitda": 20.0},
+             {"ticker": "B", "priceToSalesTrailing12Months": 11.0, "enterpriseToEbitda": 30.0}]
+    v = V.build("nbis", info, stmt, {"wacc": 0.1, "tax_rate": 0.2}, peers, 106.17, 1.0)
+    assert [r["key"] for r in v["methods"]] == ["ps", "consensus"]
+    assert v["confidence"] == "low" and "only one method" in v["confidence_reasons"][0]

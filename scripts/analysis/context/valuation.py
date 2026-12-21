@@ -364,7 +364,8 @@ def weigh(kind: str, values: "dict[str, dict]", price: "float | None" = None) ->
 
 
 def confidence(values: "dict[str, dict]", price: "float | None") -> "list[str]":
-    """Why the valuation is low confidence; empty when it is not."""
+    """Why the valuation is low confidence; empty when it is not. ``values``
+    are the methods that carry weight in §8.8."""
     reasons = []
     gap = dcf_gap(values, price)
     if gap is not None and abs(gap) > DCF_GAP_WARN:
@@ -404,7 +405,9 @@ def build(key: str, info: dict, stmt: "dict | None", wacc: "dict | None",
     dcf = build_dcf(stmt, w.get("wacc"), w.get("tax_rate") or 0.0, price, market_cap, rate, kind, key)
     values = method_values(info, stmt, peers, dcf, price, market_cap, rate)
     rows = weigh(kind, values, price)
-    low = confidence(values, price) if rows else []
+    # Judged on the §8.8 rows, not on every method computed: a P/B worked out
+    # for a non-lender carries no weight and is not a second method.
+    low = confidence({r["key"]: values[r["key"]] for r in rows}, price) if rows else []
     fair = round(sum(r["value"] * r["weight_pct"] / 100 for r in rows), 2) if rows else None
     # MOS divides by the fair value: only a positive one has a margin of safety.
     measurable = fair is not None and fair > 0 and price is not None and price > 0
