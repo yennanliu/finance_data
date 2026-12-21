@@ -237,6 +237,10 @@ LANG_TEXT = {
     "en": {
         # Name of this language, as the nav tab and language switcher label it.
         "lang_name": "English",
+        "verdict_conflict": "⚠ Fundamental and technical disagree",
+        "verdict_conflict_title": "Latest fundamental rating: {rating} · latest technical signal: {signal} ({score}/100). Each report stands alone; read both.",
+        "signal_bullish": "bullish",
+        "signal_bearish": "bearish",
         "last_updated": "Last updated",
         "last_built": "Last built",
         "sector": "Sector",
@@ -874,6 +878,10 @@ LANG_TEXT = {
         "meta_nav_label": "報告導覽",
         "meta_stale_dropped": "已停止更新：{ticker} 不在每日{type}排程中。這是最後一份{type}報告，日期 {date}（{days} 天前）。",
         "meta_stale_old": "這是 {ticker} 最新的{type}報告，日期 {date}（{days} 天前）。",
+        "verdict_conflict": "⚠ 基本面與技術面結論相反",
+        "verdict_conflict_title": "最新基本面評級：{rating}・最新技術面訊號：{signal}（{score}/100）。兩份報告各自獨立，請一併閱讀。",
+        "signal_bullish": "偏多",
+        "signal_bearish": "偏空",
         "last_updated": "最後更新",
         "last_built": "最後建置",
         "sector": "產業",
@@ -1696,12 +1704,58 @@ def _range_tile(stats: dict, lang: str) -> str:
     )
 
 
+# ── Fundamental vs technical verdict ─────────────────────────────────────────
+# Each report stands alone, so neither mentions the other: NVDA 2026-12-20 was
+# 強烈買入 on fundamentals and bearish 39/100 on technicals with no word about it
+# (docs/REPORT_REVIEW.md §0, N6). Both verdicts are in front matter, so the site
+# says so when the latest of each point opposite ways.
+_BUY_SIDE = frozenset({"買入", "強烈買入"})
+_SELL_SIDE = frozenset({"減碼", "賣出"})
+
+
+def verdict_conflict(fund: "dict | None", tech: "dict | None") -> "dict | None":
+    """``{rating, signal, score}`` when a fundamental rating and a technical
+    signal point opposite ways (a buy-side rating and ``bearish``, or a
+    sell-side rating and ``bullish``), else None. Hold and neutral never
+    conflict."""
+    rating = (fund or {}).get("rating")
+    signal = (tech or {}).get("signal")
+    if (rating in _BUY_SIDE and signal == "bearish") or (rating in _SELL_SIDE and signal == "bullish"):
+        return {"rating": rating, "signal": signal, "score": (tech or {}).get("score", "?")}
+    return None
+
+
+def latest_verdict_conflict(fundamental_md: "list[Path]", technical_md: "list[Path]") -> "dict | None":
+    """:func:`verdict_conflict` on the newest report of each type (newest
+    first, as :func:`split_by_type` returns them)."""
+    if not fundamental_md or not technical_md:
+        return None
+
+    def fields(f: Path) -> dict:
+        yaml_body, _ = split_frontmatter(f.read_text(encoding="utf-8", errors="ignore"))
+        return frontmatter_fields(yaml_body)
+
+    return verdict_conflict(fields(fundamental_md[0]), fields(technical_md[0]))
+
+
+def verdict_conflict_chip(conflict: "dict | None", lang: str, cls: str) -> str:
+    """The warning chip, or "" when there is no conflict. ``cls`` is the
+    chip family (``tkchip`` in the hero, ``rmeta__chip`` in the meta bar)."""
+    if not conflict:
+        return ""
+    title = t(lang, "verdict_conflict_title").format(
+        rating=conflict["rating"], signal=t(lang, f"signal_{conflict['signal']}"), score=conflict["score"])
+    return (f'<span class="{cls} {cls}--warn" title="{_esc(title)}">'
+            f'{_esc(t(lang, "verdict_conflict"))}</span>')
+
+
 def ticker_hero_block(ticker: str, meta: dict, counts: "list[str]",
-                      lang: str) -> str:
+                      lang: str, conflict: "dict | None" = None) -> str:
     """The identity chips and KPI tiles that open a ticker's report index.
 
     Degrades in one step: a ticker with no OHLCV in the store still gets its
     chips, just no tiles — the same rule the chart below already follows.
+    ``conflict`` (:func:`latest_verdict_conflict`) adds a warning chip.
     """
     bars = store_bars(ticker)
     stats = price_analytics.summary(bars) if bars else None
@@ -1713,6 +1767,8 @@ def ticker_hero_block(ticker: str, meta: dict, counts: "list[str]",
                      f'{_esc(" · ".join(counts))}</span>')
     chips.append(f'<span class="tkchip tkchip--dim">'
                  f'{_esc(t(lang, "last_updated"))} {TODAY}</span>')
+    if conflict:
+        chips.append(verdict_conflict_chip(conflict, lang, "tkchip"))
 
     tiles: "list[str]" = []
     if stats:
@@ -2304,13 +2360,16 @@ def stale_notice(ticker: str, f: Path, lang: str) -> str:
 
 
 def report_meta_block(ticker: str, meta: dict, f: Path, fields: dict, lang: str,
-                      *, prev: "Path | None" = None, nxt: "Path | None" = None) -> str:
+                      *, prev: "Path | None" = None, nxt: "Path | None" = None,
+                      conflict: "dict | None" = None) -> str:
     """The chip bar + older/newer stepper that opens a dated report page.
 
     Raw HTML, so every href is written against the page's *directory URL*
     (`reports/<ticker>/<stem>/`): `../` is the ticker index and `../<stem>/` a
     sibling report. MkDocs rewrites Markdown links but never raw-HTML ones.
-    `prev` is the older report of the same type, `nxt` the newer.
+    `prev` is the older report of the same type, `nxt` the newer. `conflict`
+    adds the fundamental-vs-technical warning chip; the caller passes it only
+    for the newest report of each of those two types.
     """
     tk = ticker.upper()
     d = _file_date(f)
@@ -2336,6 +2395,8 @@ def report_meta_block(ticker: str, meta: dict, f: Path, fields: dict, lang: str,
         chips.append(f'<span class="rmeta__chip"><i>{_esc(t(lang, "meta_lang"))}</i>{_esc(fields["language"])}</span>')
     if fields.get("generated_by"):
         chips.append(f'<span class="rmeta__chip rmeta__chip--dim" title="{_esc(t(lang, "meta_generated"))}">{_esc(fields["generated_by"])}</span>')
+    if conflict:
+        chips.append(verdict_conflict_chip(conflict, lang, "rmeta__chip"))
 
     return "\n".join([
         f'<nav class="rmeta" aria-label="{_esc(t(lang, "meta_nav_label"))}">',
@@ -2882,6 +2943,8 @@ def build_reports(lang: str = "en"):
         # Split md files by report type, newest-first so the latest is on top.
         technical_md, fundamental_md, other_md = split_by_type(md_files)
         html_files = by_date_desc(html_files)
+        conflict = latest_verdict_conflict(fundamental_md, technical_md)
+        latest_pair = {fundamental_md[0], technical_md[0]} if conflict else set()
 
         # EN: copy report files; ZH: skip copies — link to EN pages instead
         if lang == "en":
@@ -2906,7 +2969,8 @@ def build_reports(lang: str = "en"):
                           chart_block=report_chart_block(ticker, f),
                           meta_block=report_meta_block(
                               ticker, meta, f, frontmatter_fields(yaml_body), lang,
-                              prev=older, nxt=newer))
+                              prev=older, nxt=newer,
+                              conflict=conflict if f in latest_pair else None))
             for f in html_files + other_files:
                 copy_file(f, dst_dir / f.name)
 
@@ -2956,7 +3020,7 @@ def build_reports(lang: str = "en"):
             # background. The hero carries it instead, on a card, at icon size.
             f"# {meta['name']} ({ticker.upper()})",
             "",
-            ticker_hero_block(ticker, meta, counts, lang),
+            ticker_hero_block(ticker, meta, counts, lang, conflict),
             "",
         ]
         # TradingView-style candlestick chart (30D/180D/360D) as the page hero.

@@ -90,6 +90,13 @@
   font-weight: 500;
 }
 
+/* The fundamental rating and the technical signal point opposite ways. */
+.md-typeset .tkchip--warn {
+  border-color: var(--fp-yellow, #eab308);
+  color: var(--fp-yellow, #eab308);
+  cursor: help;
+}
+
 /* ── KPI tiles ────────────────────────────────────────────────────────────── */
 
 /* Six across, because six is what the hero has: price plus four periods plus

@@ -80,7 +80,11 @@ which keeps the site's numbers testable in pytest. See
   on cards. Each card's badge opens the newest report of that type.
 - **Ticker index** (`docs/reports/<ticker>/`) opens with a **hero**
   (`ticker_hero_block()`) before the candlestick chart:
-  - identity chips: ticker, sector, report count per type
+  - identity chips: ticker, sector, report count per type, and a warning chip
+    when the newest fundamental `rating` and technical `signal` point opposite
+    ways (`latest_verdict_conflict`; buy side against `bearish`, or sell side
+    against `bullish`). The same chip goes in the meta bar of those two newest
+    reports. Each report still stands alone; the chip only says to read both.
   - KPI tiles read from `price_analytics.summary()`
   - a 52-week rail with the last close marked on it
 
