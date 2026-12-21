@@ -13,6 +13,28 @@ from ..utils.formatting import money
 from .prices import load_store, report_key, to_yf_symbol
 
 
+# Yahoo's income statements name revenue "Total Revenue". By 2026-12-21 they
+# carried "Operating Revenue" only (every ticker checked, yfinance 1.7.0), and
+# the 14 readers of "Total Revenue" found none: a company with no SEC rows
+# (2330.TW, TSM, GRAB, SKHY) lost its TTM margin, so its DCF and EV/EBITDA, and
+# TSM's rating went from 買入 to 賣出 on that gap alone. The row is restored
+# under its old name here, once, rather than in every reader.
+REVENUE_ALIASES = ("Operating Revenue",)
+
+
+def with_total_revenue(df):
+    """``df`` with a "Total Revenue" row copied from the first alias present,
+    when it has none. Any other frame, or None, is returned unchanged."""
+    if df is None or "Total Revenue" in df.index:
+        return df
+    alias = next((a for a in REVENUE_ALIASES if a in df.index), None)
+    if alias is None:
+        return df
+    out = df.copy()
+    out.loc["Total Revenue"] = df.loc[alias]
+    return out
+
+
 # ── HTTP helpers ─────────────────────────────────────────────────────
 
 _HEADERS = {
@@ -771,8 +793,8 @@ def fetch_data(ticker: str) -> dict:
 
     # Which sources actually returned data: recorded in the report's front
     # matter, so a header claiming Finviz/Roic.ai can be checked against it.
-    income = _safe_df(lambda: t.financials)
-    income_q = _safe_df(lambda: t.quarterly_financials)
+    income = with_total_revenue(_safe_df(lambda: t.financials))
+    income_q = with_total_revenue(_safe_df(lambda: t.quarterly_financials))
     cashflow_q = _safe_df(lambda: t.quarterly_cashflow)
     source_status = {
         "yfinance_info": bool(info),
