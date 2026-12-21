@@ -103,7 +103,12 @@ that returned the price they were testing, and DCF tables filled in by hand.
   of its own.
 - **Methods.** Each relative method is the **peers' median** multiple (at least
   two peers, outliers dropped) applied to the company's own figure: forward
-  P/E, EV/EBITDA, P/S, P/B. None reads the company's current multiple.
+  P/E, EV/EBITDA, P/S, P/B. None reads the company's current multiple for its
+  value. The own multiple is used only to leave a method out when it is more
+  than 3× the peers' median either way (`PEER_MULTIPLE_RATIO_MAX`,
+  `valuation.incomparable`): the peers or the company's figure are not
+  comparable, and the fact block gives the reason for §8.8. NVDA 2026-12-20 had
+  8.5x against 29.1x, and that one method made the rating Strong Buy.
 - **Weights** are fixed by company type in `config/valuation.py` (profitable,
   cyclical, unprofitable, financial). A method with no value drops out and the
   rest are rescaled; analyst consensus is 10% and never more.

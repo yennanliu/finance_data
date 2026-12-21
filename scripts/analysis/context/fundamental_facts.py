@@ -444,6 +444,7 @@ def render_valuation(f: dict) -> "list[str]":
     if not v["methods"]:
         lines.append("  None could be computed. Write §8.8 as N/A, give no weighted fair value, no MOS and "
                      "no MOS-based rating; say which inputs are missing.")
+        lines += [f"  Left out as not comparable — say so in §8.8: {note}" for note in v.get("notes") or []]
         return lines
     for r in v["methods"]:
         up = f"{(r['value'] / price - 1) * 100:+.1f}%" if price else "N/A"
@@ -461,6 +462,8 @@ def render_valuation(f: dict) -> "list[str]":
     if v["unavailable"]:
         lines.append("  Not computable, so left out and its weight shared among the rest: "
                      + "、".join(v["unavailable"]))
+    for note in v.get("notes") or []:
+        lines.append(f"  Left out as not comparable — say so in §8.8: {note}")
     lines.append("  Relative methods use the peers' median multiple, never this company's own current multiple.")
     return lines
 
