@@ -9,6 +9,7 @@ list of what to improve.
 | | |
 |---|---|
 | **Reviewed** | 2026-11-14, at commit `e89c59ccc` |
+| **Re-checked** | 2026-12-21, on the reports generated after PR #106–#108 (see §0) |
 | **Scope** | The latest report of every ticker: 38 fundamental (30 companies, 8 ETFs) and 26 technical |
 | **Models** | `gpt-6-luna` wrote all 38 fundamental and 24 of the 26 technical reports. The other 2 are `gemini-3.8-flash` |
 | **Rubric** | InvestSkill v1.14.1: `stock-eval`, `technical-analysis`, `result-validator`, and the output contract that `fact-check` enforces |
@@ -18,6 +19,117 @@ list of what to improve.
 The counts below come from the report text, the report front matter, and the
 price and fundamentals stores in `data/`. The earlier filing-level fact-checks
 are in PR #82 (fundamental) and PR #86 (technical).
+
+---
+
+## 0. Follow-up, 2026-12-21
+
+Every item in §3 and §4 was implemented on 2026-11-14 in PR #106 (P0), #107 (P1)
+and #108 (P2). This section re-measures them on the latest report of every
+ticker as of 2026-12-21: 39 fundamental (21 companies with a DCF, 8 without
+one, 3 with no valuation at all, 7 funds) and 28 technical, all written by
+`gpt-6-luna` after those PRs. Sections 1 to 6 below are the 2026-11-14 baseline
+and are left as they were, apart from the three review fixes in F5, §5 and §6.
+
+**Verdict.** The pipeline problems are fixed. The valuation is now computed in
+Python as intended, but on cyclical and high-multiple names the computed
+numbers are as far from the price as the model's were, in both directions. That
+is now the main weakness, and it is in `config/valuation.py` and
+`data/intrinsic_value.py`, not in the prompt.
+
+### 0.1 Status of the 2026-11-14 findings
+
+| Item | Status | Evidence on 2026-12-21 |
+|---|---|---|
+| F1 weights chosen by the model | **Fixed** | Weights come from `VALUATION_WEIGHTS` by company type, and every §8.8 table matches them except 2330.TW. A side effect is N7 |
+| F2 DCF far below the price | **Changed, not fixed** | Below the price in 13 of 21, above in 8. Median gap −20% (was −57%), but the median absolute gap is 59% and 12 of 21 trip `DCF_GAP`. See N1 and N2 |
+| F3 cash omits marketable securities | **Fixed** | Tags mapped in `b3b546966`. NVDA now shows cash and short-term investments of $53.51B and net cash of $21.14B (was net debt of $10.92B) |
+| F4 funds through the company template | **Fixed** | 7 fund reports, 268–328 lines, 7–35 `N/A` each (were ~1,000 lines and 417–461) |
+| F5 methods that return the price | **Fixed** | Relative methods are peer medians × the company's own figure. A new failure mode is N3 |
+| F6 DCF tables estimated by the model | **Fixed** | 10-year FCFF table, grid, scenarios and reverse DCF all computed |
+| F7 §8.8 recheck `unparsed` | **Mostly fixed** | `ok` on every report with a valuation except 2330.TW (`VALUATION_OVERRIDE`: table unreadable). See N5 |
+| F8 missing analysis | **Fixed** | F-Score, DuPont, working-capital days, lender metrics in `context/quality.py` |
+| F9 unsupported content, three scorecards | **Fixed** | One scorecard, composite computed. "資料包" in 4 of 39 reports, once each (was 35 of 38, median 14) |
+| F10 no machine-readable verdict | **Fixed** | `rating`, `score`, `fair_value` in front matter. One wrong value, see N4 |
+| T1 weekly indicators were daily | **Fixed** | Per-timeframe table with X/3 alignment. Spot-checked on NVDA only, not recomputed this time |
+| T2 reward/risk below 1 | **Fixed** | `RR_TOO_LOW` on 0 of the last 3 days' reports (5 of 1,411 overall) |
+| T3 probabilities without a basis | **Fixed** | Base rates from the price store (`data/technical_studies.py`) |
+| T4 no market context | **Fixed** | Relative strength, gaps, next earnings date in the context |
+| T5 no levels at a low | **Fixed** | NVDA now has S1–S3 at $140.85 / $133.83 / $129.33 |
+| T6 too long | **Fixed** | 394–465 lines (target 400–550), no ASCII charts, at most one Mermaid diagram |
+| T7 missing indicators | **Fixed** | Ichimoku, volume profile, anchored VWAP, A/D line |
+| T8 no machine-readable signal, "題示" | **Fixed** | `score` and `signal` in front matter. "題示" in 0 of 28 |
+
+Stage-1 QA over the last three days: 30 of 135 reports flagged, 24 of them for
+`DCF_GAP` only, 5 `DUPLICATE` and 1 `VALUATION_OVERRIDE`. No `ARITHMETIC`,
+`RR_MISMATCH`, `RR_TOO_LOW` or `STALE_PRICE`.
+
+### 0.2 New findings
+
+**N1. The computed DCF is still far from the price, now in both directions.**
+
+| Below the price | Above the price |
+|---|---|
+| TSLA −97%, PLTR −89%, AMD −85%, AMZN −79%, MRVL −78%, KTOS −71%, WDC −50% | SNDK +551%, GRAB +132%, SKHY +102%, VST +99%, MU +59% |
+
+The ratings follow: 4 Strong Buy (MU, NVDA, SNDK, VST) and 13 Sell, with
+nothing at Reduce. `DCF_GAP` flags these, but the report is still published
+with the rating. **Fix:** when the DCF trips `DCF_GAP`, cap its weight (for
+example at 20%) and cap the rating one notch from Hold, and say so in §8.8.
+
+**N2. Cyclicals are normalised to a peak.** SNDK's operating margin fades from
+TTM 72.5% to a three-year median of 61.2%, against 6.9% in FY2025. Capex is
+0.6% of revenue (TTM capex $181M on $28.97B) for a NAND maker. The base DCF is
+$600.58 against $92.32. `FCFF_MARGIN_YEARS = 5` needs five years that a 2025
+spin-off does not have, and the three it does have are the up-cycle.
+**Fix:** for `CYCLICAL`, take the margin over a full cycle (at least 7 years,
+using predecessor history or peers when the company is younger), and floor
+capex at D&A or the long-run capex/revenue.
+
+**N3. One peer method can decide the rating.** NVDA's forward P/E method is
+$484.19, +243% over $141.22: the peer median 29.1x (AMD, AVGO, INTC) times a
+forward EPS of $16.62. The report itself says its forward P/E of 8.50x does not
+agree with the other blocks. That one method takes the weighted fair value to
+$282.77 and the rating to Strong Buy. **Fix:** drop or flag a method more than
+2× from the median of the other methods, and check forward EPS against TTM EPS
+before using it.
+
+**N4. A refusal to rate is read as a rating.** ANT's front matter says
+`rating: 買入`. Its chapter 1 says the opposite: "不能僅依最新季度高速成長或分析師共識給出買入評級".
+`scorecard.stated_rating()` takes the first chapter-1 line containing 評級
+with a single rating word and does not see the negation. **Fix:** skip lines
+that negate or mark the rating N/A, and when Python computed no rating, accept
+none from the text.
+
+**N5. "unparsed" when there is nothing to parse.** ANT, CRWV and SPCX have no
+valuation method, so §8.8 has no table, yet `arithmetic_check` is `unparsed`.
+That reads as a failure. **Fix:** write `n/a` when the valuation block is
+empty. 2330.TW is a real `unparsed` and needs a look.
+
+**N6. The two reports still disagree without saying so.** NVDA's fundamental
+report is Strong Buy, its technical report is bearish at 39/100, and neither
+mentions the other. Both verdicts are now in front matter, so a site badge or a
+one-line note in each report can show the disagreement cheaply.
+
+**N7. Weight collapses onto one method.** When methods are missing, the rest
+are rescaled: PLTR is DCF 90%, and NBIS, ONDS, PL and RKLB are P/S 90%. The
+rating then rests on one number. **Fix:** with one method left, mark the rating
+low-confidence or hold it at Hold.
+
+### 0.3 Suggested order
+
+| Priority | Change | Fixes | Where |
+|---|---|---|---|
+| **P0** | Ignore negated or N/A rating lines; no stated rating without a computed one | N4 | `validate/scorecard.py` |
+| **P0** | Cap DCF weight and rating when `DCF_GAP` trips | N1 | `context/valuation.py`, `config/valuation.py` |
+| **P1** | Full-cycle margin and capex floor for cyclicals | N2 | `data/intrinsic_value.py`, `config/valuation.py` |
+| **P1** | Outlier guard on method values and forward EPS | N3 | `context/valuation.py` |
+| **P2** | `n/a` for an empty valuation; look at 2330.TW | N5 | `validate/arithmetic.py` |
+| **P2** | Single-method confidence rule | N7 | `context/valuation.py` |
+| **P2** | Show fundamental vs technical disagreement | N6 | `build_docs.py` or both prompts |
+
+Not done this time: no `result-validator` re-score of NVDA, so the 61 and 60 in
+§1 are still the last scores; no figure checked against a filing.
 
 ---
 
@@ -160,8 +272,10 @@ funds.
 | GRAB | FCF yield, 5% weight | The value is `N/A` but the weight is kept |
 
 **Fix.** Compute peer-median multiples in Python and require each method to use
-them. Reject in QA any method within 2% of the price, any `N/A` method with a
-weight, and any source counted twice.
+them. Reject in QA any method whose inputs are taken from the current price (a
+multiple "held at the current level", the current FCF yield), any `N/A` method
+with a weight, and any source counted twice. A value close to the price is not
+by itself wrong: an independent method can land there.
 
 ### F6. The DCF tables are estimated by the model, not calculated
 
@@ -348,15 +462,19 @@ Each row is small enough to be one PR.
 | **P2** | Conditional sections, one scorecard, shorter technical template | F9, T6 | both prompts |
 | **P2** | F-Score, working-capital days, bank metrics, base rates, wider level lookback | F8, T3, T5, T7 | `fundamental_facts.py`, `technicals.py` |
 
-After each P0 or P1 change, regenerate one ticker and compare it with this
-baseline: the 61 and 60 scores in §1 and the counts in §3 and §4.
+After each P0 or P1 change, regenerate NVDA and compare it with the 61 and 60
+scores in §1, which were scored on NVDA. The counts in §3 and §4 cover every
+ticker, so compare them only after the whole sample has been regenerated.
 
 ---
 
 ## 6. How to reproduce
 
-- **Rubric.** `claude plugin update us-stock-analysis@invest-skill`, then read
-  `skills/stock-eval`, `skills/technical-analysis` and `skills/result-validator`.
+- **Rubric.** Use the tagged version the scores were given against, not the
+  latest plugin:
+  `git clone https://github.com/yennanliu/InvestSkill && git -C InvestSkill checkout v1.14.1`,
+  then read `stock-eval`, `technical-analysis` and `result-validator` under
+  `InvestSkill/plugins/us-stock-analysis/skills/`.
 - **Sample.** The latest file in each `ai_gen_report/{fundamental,technical}/<ticker>/`.
 - **Counts.** Read from the report text: the §8.8 table (method, value, weight),
   the §1.5 rating box, the strategy table in chapter 8 of the technical report,
