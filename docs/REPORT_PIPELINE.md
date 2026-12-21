@@ -143,7 +143,10 @@ the model's judgement. The composite is their mean, so
 `validate/scorecard.py` computes it after generation, writes it over the stated
 one and records it as `score`. The same module reads the rating the report
 states (`rating`). Rule 20 lets that sit one notch from `rating_computed`;
-stage-1 QA flags a wider gap (`RATING_GAP`).
+stage-1 QA flags a wider gap (`RATING_GAP`). A chapter-1 line that negates a
+rating word ("不能…給出買入評級") or calls the rating N/A is skipped whole, and
+with no computed rating the front matter says `rating: N/A` whatever the text
+says: ANT 2026-12-19 refused to rate and was published as 買入.
 
 Prompt rule 21 makes sub-sections, columns and charts conditional on their data:
 no market-share or TAM chart without a figure to cite, no all-`N/A` column, and
@@ -186,6 +189,8 @@ appends a 「程式複算」 block.
 
 The terms are read from the §8.8 **table** (`arithmetic.table_terms`): the weight
 column is the one headed 權重, and a row's value is the first price before it.
+A value with no currency mark ("2,886.09", 2330.TW 2026-12-20) is read only
+from the column whose header names the value (價值, 合理價, 每股價).
 The one-line formula under the table is only the fallback for a report with no
 readable table. The formula alone left 104 of 1,315 reports `unparsed` whenever
 the model laid the sum out as bullets or LaTeX, and it passed reports that
@@ -330,8 +335,8 @@ Every report records how it was made, so QA can check it later:
 | `levels` | Computed R1–S3 (technical) |
 | `score`, `score_stated` | The scorecard composite Python computed from the sub-scores, and the one the report printed when it differed |
 | `signal`, `signal_stated` | `bullish`, `neutral` or `bearish`, from the technical `score`; the second is set only when the stated score fell in a different band |
-| `rating`, `fair_value` | The rating the report states (else the computed one) and its weighted fair value once rechecked (fundamental, companies) |
-| `arithmetic_check`, `weighted_fair_value_stated` | §8.8 recheck result (fundamental) |
+| `rating`, `fair_value` | The rating the report states (else the computed one; `N/A` when none was computed) and its weighted fair value once rechecked (fundamental, companies) |
+| `arithmetic_check`, `weighted_fair_value_stated` | §8.8 recheck result (fundamental): `ok`, `corrected`, `mismatch`, `unparsed`, or `n/a` when no valuation method could be computed |
 | `valuation`, `fair_value_computed`, `rating_computed`, `dcf_value` | The methods (value and weight), fair value, rating and DCF value Python computed (fundamental, companies) |
 | `instrument` | `fund` when the report came from the ETF branch |
 | `derivation_fixed` | Numbers `derivation.fix()` re-solved in a `$$ … $$` or inline `$ … $` equation chain |
