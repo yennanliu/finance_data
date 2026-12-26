@@ -1,0 +1,44 @@
+
+============================================================
+
+Recent — last 2 UTC days (2026-12-25, 2026-12-26)
+Total scanned : 105
+Bad reports   : 23  (21.9%)
+
+Issue breakdown:
+  DCF_GAP                 13  the computed DCF value is more than 50% away from the price: a reading to review, not an arithmetic error
+  STALE_PRICE              6  a newer completed session existed before the report date
+  RR_MISMATCH              2  a stated R/R matches neither target from its own entry/stop
+  VALUATION_OVERRIDE       1  the §8.8 table is not the methods and weights the pipeline computed (front matter `valuation`)
+  DUPLICATE                1  same ticker+type+date with a -2 / -3 suffix
+  RR_TOO_LOW               1  a recommended strategy's reward/risk to T1 is below 1 : 1.5, or its T1 is the current price
+
+------------------------------------------------------------
+
+All scanned reports
+Total scanned : 1778
+Bad reports   : 411  (23.1%)
+
+Issue breakdown:
+  DCF_GAP                259  the computed DCF value is more than 50% away from the price: a reading to review, not an arithmetic error
+  DUPLICATE              130  same ticker+type+date with a -2 / -3 suffix
+  RR_MISMATCH             13  a stated R/R matches neither target from its own entry/stop
+  STALE_PRICE             11  a newer completed session existed before the report date
+  ARITHMETIC               9  a derived valuation (§8.8 total, MOS, DCF premium) does not recompute from the report's own figures
+  STORE_MISMATCH           8  the close the report was given is not the committed price store's close for that date
+  RR_TOO_LOW               6  a recommended strategy's reward/risk to T1 is below 1 : 1.5, or its T1 is the current price
+  VALUATION_OVERRIDE       5  the §8.8 table is not the methods and weights the pipeline computed (front matter `valuation`)
+
+Top 10 tickers by bad-report count:
+  ktos           29 / 54   bad
+  amd            28 / 53   bad
+  pltr           28 / 53   bad
+  tsla           28 / 53   bad
+  vst            28 / 53   bad
+  amzn           27 / 53   bad
+  mrvl           26 / 26   bad
+  sndk           26 / 26   bad
+  grab           19 / 53   bad
+  nvda           13 / 53   bad
+
+CSV written → qa/bad_reports_2026-12-26.csv
