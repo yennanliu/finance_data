@@ -1,0 +1,42 @@
+
+============================================================
+
+Recent — last 2 UTC days (2026-12-26, 2026-12-27)
+Total scanned : 104
+Bad reports   : 19  (18.3%)
+
+Issue breakdown:
+  DCF_GAP                 12  the computed DCF value is more than 50% away from the price: a reading to review, not an arithmetic error
+  DUPLICATE                3  same ticker+type+date with a -2 / -3 suffix
+  RR_MISMATCH              2  a stated R/R matches neither target from its own entry/stop
+  RR_TOO_LOW               2  a recommended strategy's reward/risk to T1 is below 1 : 1.5, or its T1 is the current price
+
+------------------------------------------------------------
+
+All scanned reports
+Total scanned : 1845
+Bad reports   : 426  (23.1%)
+
+Issue breakdown:
+  DCF_GAP                270  the computed DCF value is more than 50% away from the price: a reading to review, not an arithmetic error
+  DUPLICATE              133  same ticker+type+date with a -2 / -3 suffix
+  RR_MISMATCH             13  a stated R/R matches neither target from its own entry/stop
+  STALE_PRICE             11  a newer completed session existed before the report date
+  ARITHMETIC               9  a derived valuation (§8.8 total, MOS, DCF premium) does not recompute from the report's own figures
+  STORE_MISMATCH           8  the close the report was given is not the committed price store's close for that date
+  RR_TOO_LOW               7  a recommended strategy's reward/risk to T1 is below 1 : 1.5, or its T1 is the current price
+  VALUATION_OVERRIDE       5  the §8.8 table is not the methods and weights the pipeline computed (front matter `valuation`)
+
+Top 10 tickers by bad-report count:
+  ktos           30 / 56   bad
+  amd            29 / 55   bad
+  pltr           29 / 55   bad
+  tsla           29 / 55   bad
+  vst            29 / 55   bad
+  amzn           28 / 55   bad
+  mrvl           27 / 27   bad
+  sndk           27 / 27   bad
+  grab           21 / 55   bad
+  nvda           13 / 55   bad
+
+CSV written → qa/bad_reports_2026-12-27.csv
