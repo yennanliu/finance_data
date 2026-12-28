@@ -7,11 +7,11 @@ an LLM to judge what regex cannot see.
 
 | Field | Value |
 |-------|-------|
-| Last run | 2026-12-27 |
-| Bad reports, last 2 days | 19  (18.3%) |
-| Bad reports, all scanned | 426 |
-| CSV | [bad_reports_2026-12-27.csv](bad_reports_2026-12-27.csv) |
-| Full summary | [summary_2026-12-27.txt](summary_2026-12-27.txt) |
+| Last run | 2026-12-28 |
+| Bad reports, last 2 days | 14  (13.9%) |
+| Bad reports, all scanned | 438 |
+| CSV | [bad_reports_2026-12-28.csv](bad_reports_2026-12-28.csv) |
+| Full summary | [summary_2026-12-28.txt](summary_2026-12-28.txt) |
 | Retention | 10 most recent runs (older files pruned by `scripts/prune_qa.py`) |
 
 ## Latest Summary
@@ -20,45 +20,43 @@ an LLM to judge what regex cannot see.
 
 ============================================================
 
-Recent — last 2 UTC days (2026-12-26, 2026-12-27)
-Total scanned : 104
-Bad reports   : 19  (18.3%)
+Recent — last 2 UTC days (2026-12-27, 2026-12-28)
+Total scanned : 101
+Bad reports   : 14  (13.9%)
 
 Issue breakdown:
   DCF_GAP                 12  the computed DCF value is more than 50% away from the price: a reading to review, not an arithmetic error
-  DUPLICATE                3  same ticker+type+date with a -2 / -3 suffix
-  RR_MISMATCH              2  a stated R/R matches neither target from its own entry/stop
   RR_TOO_LOW               2  a recommended strategy's reward/risk to T1 is below 1 : 1.5, or its T1 is the current price
 
 ------------------------------------------------------------
 
 All scanned reports
-Total scanned : 1845
-Bad reports   : 426  (23.1%)
+Total scanned : 1912
+Bad reports   : 438  (22.9%)
 
 Issue breakdown:
-  DCF_GAP                270  the computed DCF value is more than 50% away from the price: a reading to review, not an arithmetic error
+  DCF_GAP                281  the computed DCF value is more than 50% away from the price: a reading to review, not an arithmetic error
   DUPLICATE              133  same ticker+type+date with a -2 / -3 suffix
   RR_MISMATCH             13  a stated R/R matches neither target from its own entry/stop
   STALE_PRICE             11  a newer completed session existed before the report date
   ARITHMETIC               9  a derived valuation (§8.8 total, MOS, DCF premium) does not recompute from the report's own figures
   STORE_MISMATCH           8  the close the report was given is not the committed price store's close for that date
-  RR_TOO_LOW               7  a recommended strategy's reward/risk to T1 is below 1 : 1.5, or its T1 is the current price
+  RR_TOO_LOW               8  a recommended strategy's reward/risk to T1 is below 1 : 1.5, or its T1 is the current price
   VALUATION_OVERRIDE       5  the §8.8 table is not the methods and weights the pipeline computed (front matter `valuation`)
 
 Top 10 tickers by bad-report count:
-  ktos           30 / 56   bad
-  amd            29 / 55   bad
-  pltr           29 / 55   bad
-  tsla           29 / 55   bad
-  vst            29 / 55   bad
-  amzn           28 / 55   bad
-  mrvl           27 / 27   bad
-  sndk           27 / 27   bad
-  grab           21 / 55   bad
-  nvda           13 / 55   bad
+  ktos           31 / 58   bad
+  amd            30 / 57   bad
+  pltr           30 / 57   bad
+  tsla           30 / 57   bad
+  vst            30 / 57   bad
+  amzn           29 / 57   bad
+  mrvl           28 / 28   bad
+  sndk           28 / 28   bad
+  grab           23 / 57   bad
+  nvda           13 / 57   bad
 
-CSV written → qa/bad_reports_2026-12-27.csv
+CSV written → qa/bad_reports_2026-12-28.csv
 ```
 
 ## Stage 2 — LLM review (`scripts/review_report_quality.py`)
@@ -72,68 +70,64 @@ is given the close each report was built on and stage 1's findings.
 
 | Field | Value |
 |-------|-------|
-| CSV | [llm_review_2026-12-27.csv](llm_review_2026-12-27.csv) |
-| Full summary | [llm_review_2026-12-27.txt](llm_review_2026-12-27.txt) |
+| CSV | [llm_review_2026-12-28.csv](llm_review_2026-12-28.csv) |
+| Full summary | [llm_review_2026-12-28.txt](llm_review_2026-12-28.txt) |
 
 ```
 
 ============================================================
-Reports reviewed : 166
-Mean score       : 4.04 / 5
+Reports reviewed : 163
+Mean score       : 4.08 / 5
 
-Verdict breakdown (166 grounded):
-  pass             100
-  warn              43
-  fail              23
+Verdict breakdown (163 grounded):
+  pass              98
+  warn              47
+  fail              18
 
 Mean score by dimension:
-  data_integrity   4.11
-  completeness     4.56
-  depth            4.07
-  consistency      4.22
-  language         4.64
+  data_integrity   4.15
+  completeness     4.55
+  depth            4.08
+  consistency      4.25
+  language         4.66
 
-Failed review (23):
-  mu           fundamental_analysis         /home/runner/work/finance_data/finance_data/ai_gen_report/fundamental/mu/fundamental_analysis_2026-12-26_openai.md
-      → 報告引用美光 TTM 營業利益率達「79.7%」與毛利率「84.6%」，對記憶體製造商而言屬於極端不合理且失真的財務數據。
+Failed review (18):
   mu           fundamental_analysis         /home/runner/work/finance_data/finance_data/ai_gen_report/fundamental/mu/fundamental_analysis_2026-12-27_openai.md
-      → 報告引用明顯不合理的極端財務數據，記憶體製造商 TTM 營業利益率達 79.7%（最新一季 82.9%）及毛利率 84.6%，嚴重背離半導體硬體製造實務。
-  skhy         fundamental_analysis         /home/runner/work/finance_data/finance_data/ai_gen_report/fundamental/skhy/fundamental_analysis_2026-12-26_openai.md
-      → 報告指出 2026 Q3 營業利益率達 79.7% 且 TTM 營業利益率達 74.5%，對記憶體製造商而言數值明顯失真且不合理。
-  sndk         fundamental_analysis         /home/runner/work/finance_data/finance_data/ai_gen_report/fundamental/sndk/fundamental_analysis_2026-12-26_openai.md
-      → 第 3.3 節將記憶體製造商之「TTM 毛利率 80.0%」與「最新季營業利益率 79.6%」列為實際數據，明顯脫離儲存硬體產業的合理財務現實。
-  2330.tw      market_news                  /home/runner/work/finance_data/finance_data/ai_gen_report/market_news/2330.tw/market_news_2026-12-26_gemini.md
-      → 報告將「2026-12-23」列為「Q1 FY2026 earnings call transcript」新聞日期，並稱第一季財報為近期資訊；第一季財報時點與此日期明顯不合，核心數據的時序可信度存疑。
-  ant          market_news                  /home/runner/work/finance_data/finance_data/ai_gen_report/market_news/ant/market_news_2026-12-26_gemini.md
-      → 報告將 Anthropic 描述為「NASDAQ: ANT」，並稱其「正式被納入 Nasdaq-100」；這些關鍵上市與指數身分主張可信度極低，卻被當作已確認事實反覆分析。
-  goog         market_news                  /home/runner/work/finance_data/finance_data/ai_gen_report/market_news/goog/market_news_2026-12-26_gemini.md
-      → 報告稱「蘋果產生的自由現金流甚至達到微軟、Meta、Alphabet 與亞馬遜總和的兩倍」，這一財務比較明顯不合理，足以動搖數據可信度。
-  grab         market_news                  /home/runner/work/finance_data/finance_data/ai_gen_report/market_news/grab/market_news_2026-12-26_gemini.md
-      → 公司概覽稱 Grab 業務涵蓋「柬埔寨、印尼、馬來西亞、緬甸、菲律賓、新加坡、泰國及越南等八個國家」，其中柬埔寨與緬甸業務資訊已過時，造成公司營運版圖的重大事實錯誤。
-  ktos         market_news                  /home/runner/work/finance_data/finance_data/ai_gen_report/market_news/ktos/market_news_2026-12-26_gemini.md
-      → 報告稱 Ondas「獲得美國陸軍價值最高達 5 億美元」合約，但所列新聞標題指出陸軍選定的是 DZYNE，將合約錯誤歸給 Ondas。
-  mrvl         market_news                  /home/runner/work/finance_data/finance_data/ai_gen_report/market_news/mrvl/market_news_2026-12-26_gemini.md
-      → 報告多次稱 Marvell 與 Lumentum 有「1,150 億美元」交易，金額極不尋常，卻未提供交易結構或估值脈絡，屬重大數據可信度疑慮。
+      → 報告列出「TTM 營業利益率 79.7%」與「最新一季營業利益率 82.9%」，嚴重背離記憶體製造商合理獲利水準，屬明顯不合理之捏造數據。
+  mu           fundamental_analysis         /home/runner/work/finance_data/finance_data/ai_gen_report/fundamental/mu/fundamental_analysis_2026-12-28_openai.md
+      → 報告出現嚴重捏造且不合常理的財務數字：宣稱 Micron（MU）TTM 營收達「$183.16B」且年增「332.9%」、FY2026 營收達「$133.19B」，遠超該公司實際歷史規模。
+  sndk         fundamental_analysis         /home/runner/work/finance_data/finance_data/ai_gen_report/fundamental/sndk/fundamental_analysis_2026-12-27_openai.md
+      → 第 3.3 節出現記憶體儲存製造商「最新一季則為 79.6%」之營業利益率及第 7.1 節「毛利率（TTM） 80.0%」，數據明顯偏離半導體硬體製造業常態。
+  2330.tw      market_news                  /home/runner/work/finance_data/finance_data/ai_gen_report/market_news/2330.tw/market_news_2026-12-27_gemini.md
+      → 報告稱「2026 會計年度第一季法說會」於「12 月 23 日」公布；第一季尚未結束便發布該季業績，時間邏輯不成立，且此數據是報告核心論據。
+  amd          market_news                  /home/runner/work/finance_data/finance_data/ai_gen_report/market_news/amd/market_news_2026-12-27_gemini.md
+      → 報告稱股價「近期交易價格已接近 490 美元」，但可信流水線紀錄的 2026-12-24 收盤價為 481.1，引用股價與基準不符。
+  ant          market_news                  /home/runner/work/finance_data/finance_data/ai_gen_report/market_news/ant/market_news_2026-12-28_gemini.md
+      → 報告把 Anthropic 寫成「NASDAQ: ANT」，並多次把「IPO 五週後」及「2026 年 12 月 24 日收盤報 157.05 美元」當作既定事實；Anthropic 並非公開上市公司，核心股價與上市敘述
   mrvl         market_news                  /home/runner/work/finance_data/finance_data/ai_gen_report/market_news/mrvl/market_news_2026-12-27_gemini.md
-      → 報告多處將「Lumentum 與 Marvell 規模達 1,150 億美元的交易案」當作待北京核准的重大交易，金額與交易敘述極不可信，並據此推演監管及股價影響。
-  msft         market_news                  /home/runner/work/finance_data/finance_data/ai_gen_report/market_news/msft/market_news_2026-12-26_gemini.md
-      → 「美國超大規模廠商 2027 年的支出規模將達到約 1.7 兆美元」作為單一年度支出數字極不合理，且報告未說明它是其他期間或口徑的數字。
-  mu           market_news                  /home/runner/work/finance_data/finance_data/ai_gen_report/market_news/mu/market_news_2026-12-26_gemini.md
-      → 公司概覽稱美光採「四大營運部門」並列出雲端記憶體、核心資料中心等部門，與美光實際對外揭露的業務分部不符。
+      → 報告多次稱「Lumentum 與 Marvell 高達 1,150 億美元的交易案」，金額極不合理，疑似將小數或單位誤植，卻據此分析重大併購風險。
+  mrvl         market_news                  /home/runner/work/finance_data/finance_data/ai_gen_report/market_news/mrvl/market_news_2026-12-28_gemini.md
+      → 報告多次將「Lumentum 1,150 億美元收購案」及「Lumentum 與 Marvell 涉及的 1,150 億美元交易案」當作重大事實；此交易規模相對相關公司極不合理，且報告未能說清交易內容，構成重大數據可信度
   mu           market_news                  /home/runner/work/finance_data/finance_data/ai_gen_report/market_news/mu/market_news_2026-12-27_gemini.md
-      → 報告稱美光「承諾提撥 30 億美元確保稀土供應穩定」，並將其描述為供應鏈投資與資本承諾，但未交代這項異常龐大的安排如何落實，數字可信度存疑。
-  qqq          market_news                  /home/runner/work/finance_data/finance_data/ai_gen_report/market_news/qqq/market_news_2026-12-26_gemini.md
-      → 報告稱「Anthropic（NASDAQ:ANT）」股價達「160 美元」、估值「2.1 兆美元」，並稱其在 QQQ 中有顯著權重；這些關鍵數字與其作為 QQQ 成分股的說法極不可信，且支撐了多處分析結論。
+      → 公司概覽將美光列為「雲端記憶體、核心資料中心、行動與客戶端、車用與嵌入式」四大部門，並稱其「積極開發」SiC 解決方案；這些業務描述與美光既有記憶體、儲存產品定位不符，疑有捏造或錯置。
   qqq          market_news                  /home/runner/work/finance_data/finance_data/ai_gen_report/market_news/qqq/market_news_2026-12-27_gemini.md
-      → 報告稱「Anthropic（NASDAQ: ANT）」並稱其股價達「160 美元」、市值「2.1 兆美元」，但把 Anthropic 當作上市公司及 QQQ 成分股的核心敘述明顯不可信。
-  rklb         market_news                  /home/runner/work/finance_data/finance_data/ai_gen_report/market_news/rklb/market_news_2026-12-26_gemini.md
-      → 報告多處將「正式完成了對 Iridium Communications 高達 80 億美元的收購」寫成既成事實，並據此推導營收、現金流與競爭地位轉變；這項重大交易主張高度可疑，足以使核心分析失真。
-  skhy         market_news                  /home/runner/work/finance_data/finance_data/ai_gen_report/market_news/skhy/market_news_2026-12-26_gemini.md
-      → 公司概覽稱 SK hynix「成立於 1949 年」，此公司成立年份有誤。
-  sndk         market_news                  /home/runner/work/finance_data/finance_data/ai_gen_report/market_news/sndk/market_news_2026-12-26_gemini.md
-      → 核心合約金額出現十倍單位矛盾：文中寫「88.9 億美元（$88.9 Billion）」；88.9 億美元等於 $8.89 billion，而非 $88.9 billion。
+      → 報告稱「Anthropic（NASDAQ: ANT）」且股價「160 美元」、市值「2.1 兆美元」；Anthropic 並非 Nasdaq 上市公司，這些數字及上市身分屬重大失實。
+  qqq          market_news                  /home/runner/work/finance_data/finance_data/ai_gen_report/market_news/qqq/market_news_2026-12-28_gemini.md
+      → 報告稱「金百利克拉克……納入 QQQ」，但該公司在紐約證券交易所上市，與納斯達克 100 指數的上市資格不符，這項成分股事件及其後續分析不可信。
+  skhy         market_news                  /home/runner/work/finance_data/finance_data/ai_gen_report/market_news/skhy/market_news_2026-12-27_gemini.md
+      → 公司概覽稱 SK hynix「成立於 1949 年」，此公司沿革資訊錯誤，降低報告基本事實的可信度。
+  skhy         market_news                  /home/runner/work/finance_data/finance_data/ai_gen_report/market_news/skhy/market_news_2026-12-28_gemini.md
+      → 公司概覽稱 SK hynix「成立於 1949 年」；公司實際創立於 1983 年，屬明確的基本事實錯誤。
   sndk         market_news                  /home/runner/work/finance_data/finance_data/ai_gen_report/market_news/sndk/market_news_2026-12-27_gemini.md
-      → 合約金額前後不一：多處寫「889 億美元（$88.9 Billion）」，但「關鍵洞察」寫成「88.9 億美元」，相差十倍。
+      → 合約金額前後相差十倍：摘要寫「889 億美元（$88.9 Billion）」，但多處改寫為「88.9 億美元」，兩者不是同一數值。
+  spcx         market_news                  /home/runner/work/finance_data/finance_data/ai_gen_report/market_news/spcx/market_news_2026-12-27_gemini.md
+      → 報告把「Space Exploration Technologies Corp.（SPCX.US）」當作已上市股票，並列出「155.15 美元」股價、「市值已達 2 兆美元」及「40 位華爾街分析師」等市場數據；Spac
+  spcx         market_news                  /home/runner/work/finance_data/finance_data/ai_gen_report/market_news/spcx/market_news_2026-12-28_gemini.md
+      → 公司概覽將 SPCX 定義為「三大營運部門：太空（Space）、連網（Connectivity）與人工智慧（AI）」，後文又稱「AI 部門」；報告其餘內容僅描述 AI 願景與測試，將願景寫成現有營運部門，造成重大事實混淆
+  wdc          market_news                  /home/runner/work/finance_data/finance_data/ai_gen_report/market_news/wdc/market_news_2026-12-27_gemini.md
+      → 報告將「69.2% 的利潤率」反覆當作 WDC 已實現的獲利數據，並據此推論其現金流與估值；此數字對硬碟製造商極不尋常，且報告未說明利潤率的口徑。
+  wdc          market_news                  /home/runner/work/finance_data/finance_data/ai_gen_report/market_news/wdc/market_news_2026-12-28_gemini.md
+      → 報告多次將「69.2% 的毛利率」列為 WDC 的核心財務事實；對硬碟製造商而言此數值極不合理，且報告據此推導盈利韌性與估值重評，構成重大數據誠信風險。
 
-CSV written → qa/llm_review_2026-12-27.csv (66 row(s))
+CSV written → qa/llm_review_2026-12-28.csv (65 row(s))
 ```
