@@ -199,6 +199,10 @@
    consecutive tables in one chapter ended at three different right edges.
    Every table fills the column; a wider one still scrolls inside its wrap. */
 .md-typeset .md-typeset__table { display: block; width: 100%; }
+/* Our own scroll wrap can reach a table before Material's wrapper does, and
+   an unwrapped Material table is `inline-block`: its border box stretched
+   while its rows stayed content-wide. Inside the wrap it is always a table. */
+.md-typeset .md-table-scroll > table:not([class]) { display: table; }
 /* Material wraps every table in .md-typeset__scrollwrap, which carries the
    vertical rhythm; the inner wrappers add none of their own. */
 .md-typeset .md-typeset__scrollwrap { margin-top: 1.2rem; margin-bottom: 1.4rem; }
