@@ -111,6 +111,14 @@ which keeps the site's numbers testable in pytest. See
   would otherwise say so. Bare `%` (a TeX comment), `$` and, outside `\begin`,
   `&` are escaped. `math.js` fetches KaTeX (pinned on jsDelivr) only on a page
   with an `.arithmatex` element. `tests/js/math_harness.mjs` covers it.
+- **Tables** fill the content column (`report.css` overrides Material's
+  shrink-wrapped `.md-typeset__table`), so consecutive tables share one right
+  edge. `responsive-tables.js` also tags a short first-column cell `.is-label`
+  so a row label stays on one line.
+- **Header and footer.** Home is the logo, the site title and the first tab,
+  which `build_nav_pages()` titles `nav_home` so it does not repeat the site
+  name. The footer's prev/next strip is hidden on the landing page, which ends
+  on its own call to action.
 - **Inner pages** get a linked breadcrumb trail from `overrides/main.html`
   (`.crumbs`; Material's own `navigation.path` is Insiders-only) and a
   reading-progress bar from `hub.js`.
@@ -175,6 +183,9 @@ arrives, so a failed fetch shows nothing rather than stale numbers.
   | `ticker.css` | Ticker hero, KPI tiles, scenario rail |
   | `hub.css` | Section index cards and stats, meta bar, breadcrumbs, reading-progress bar |
   | `report.css` | Report pages: headings, body, lists, quotes, code, admonitions, tables. Loaded last in `extra_css` |
+
+  `report.css` styles every `.md-typeset h2` / `h3`, the landing page
+  included, so `home.html` switches the chapter accents off for `.lp-page`.
 
   Don't reintroduce article typography into `extra.css`. The old scattered rules,
   including a mobile block that set body text to `1rem` (20px), made reports read

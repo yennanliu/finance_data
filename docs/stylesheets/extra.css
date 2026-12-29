@@ -228,27 +228,6 @@ body { background: var(--fp-bg); }
   letter-spacing: -0.02em;
 }
 
-/* Header "Home" link (injected by overrides/main.html) — quiet text link. */
-.md-header__home-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  min-height: 2.2rem;
-  padding: 0 0.7rem;
-  margin-right: 0.25rem;
-  border-radius: var(--fp-pill);
-  font-size: 0.7rem;
-  font-weight: 400;
-  color: var(--fp-text-secondary) !important;
-  text-decoration: none !important;
-  transition: color 0.15s, background 0.15s;
-}
-
-.md-header__home-btn:hover {
-  color: var(--fp-text) !important;
-  background: var(--fp-accent-dim);
-}
-
 /* Header release pill (injected by overrides/main.html) — hairline mono chip. */
 .md-header__release {
   display: inline-flex;
@@ -326,7 +305,7 @@ body { background: var(--fp-bg); }
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.25rem 0 0.7rem;
+  padding: 0.25rem 0.6rem 0.7rem;
 }
 
 .md-tabs__item {
@@ -887,11 +866,39 @@ body { background: var(--fp-bg); }
   color: var(--fp-text);
 }
 .md-nav--primary .md-nav__link--active,
-.md-nav--primary .md-nav__item--active > .md-nav__link,
-.md-nav--primary .md-nav__link--active * {
+.md-nav--primary .md-nav__item--active > .md-nav__link {
   background: var(--fp-accent-dim);
   color: var(--fp-text) !important;
   font-weight: 500;
+}
+.md-nav--primary .md-nav__link--active * { color: var(--fp-text) !important; }
+
+/* navigation.indexes wraps a section's link in a second `.md-nav__link`
+   (`.md-nav__container`). Styled like a link it doubled the row's padding and
+   drew a second highlight around the active one. It is only a wrapper. */
+.md-nav--primary .md-nav__item .md-nav__link.md-nav__container {
+  margin-top: 0;
+  padding: 0;
+  background: none;
+}
+.md-nav--primary .md-nav__container > .md-nav__link { flex-grow: 1; }
+
+/* The current section's own row is pinned to the top of the rail while the
+   ticker list scrolls under it (navigation.tabs "lifts" it), so it needs an
+   opaque ground: with the translucent highlight the rows showed through it. */
+@media screen and (min-width: 76.25em) {
+  .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link.md-nav__container {
+    background: var(--fp-bg);
+    box-shadow: 0 0 0.4rem 0.4rem var(--fp-bg);
+  }
+}
+
+/* navigation.prune leaves every other ticker an empty nested list, which
+   still took a few pixels under each row of the desktop rail. */
+@media screen and (min-width: 76.25em) {
+  .md-nav--primary .md-nav__item--section > .md-nav:not(:has(.md-nav__item)) {
+    display: none;
+  }
 }
 .md-nav__title {
   font-family: var(--fp-font-display);
@@ -968,6 +975,14 @@ body { background: var(--fp-bg); }
 .md-typeset a:not(.report-link):not(.card-cta):not(.pdf-btn):not(.headerlink):not(.md-button):not([class*="lp-"]):not([class*="fp-"]):hover {
   color: var(--fp-link-hover);
   text-decoration-color: currentcolor;
+}
+
+/* Content-tab labels are anchors too, but they are controls: the tab bar
+   draws their state, so they take no body-link underline. */
+.md-typeset .tabbed-labels a,
+.md-typeset .tabbed-labels a:hover {
+  color: inherit !important;
+  text-decoration: none !important;
 }
 
 /* Table links (ticker index) stay bold so whole-row clicks read as intentional. */
@@ -1186,24 +1201,38 @@ body { background: var(--fp-bg); }
   font-family: "JetBrains Mono", ui-monospace, monospace;
 }
 
-/* Site-wide footer build info */
+/* Site-wide footer. The prev/next strip sits on the page colour above a
+   hairline; the copyright row and the build line below it read as one quiet
+   block instead of three differently tinted bands. */
+.md-footer {
+  border-top: 1px solid var(--fp-border);
+  background: var(--fp-bg);
+}
+.md-footer__link { opacity: 1; }
+.md-footer__title { font-family: var(--fp-font-display); font-size: 0.8rem; }
+.md-footer__direction { color: var(--fp-text-muted); opacity: 1; }
+.md-footer-meta {
+  border-top: 1px solid var(--fp-border-dim);
+  background: var(--fp-bg);
+}
 .md-footer__build-info {
-  padding: 0.75rem 0;
-  text-align: center;
-  font-size: 0.7rem;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  border-top: 1px solid var(--md-default-fg-color--lightest);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem 1.1rem;
+  padding: 0.7rem 0.8rem 1rem;
+  background: var(--fp-bg);
+  color: var(--fp-text-muted);
+  font-size: 0.62rem;
+  font-variant-numeric: tabular-nums;
 }
+.md-footer__build-info a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.md-footer__build-info a:hover { color: var(--fp-text); }
 
-[data-md-color-scheme="slate"] .md-footer__build-info {
-  color: #71717a;
-  border-top-color: #27272a;
-}
-
-[data-md-color-scheme="default"] .md-footer__build-info {
-  color: #71717a;
-  border-top-color: #e4e4e7;
-}
+/* The landing page ends on its own call to action; a "Next: Analysis
+   Reports" strip under it repeats that button in a different voice. */
+body:has(.lp-page) .md-footer__inner { display: none; }
+body:has(.lp-page) .md-footer { border-top: 0; }
 
 /* ══════════════════════════════════════════════════════════════
    Mobile — Prevent pull-to-refresh auto-reload

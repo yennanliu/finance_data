@@ -10,7 +10,10 @@
       the browser-chrome colour and Open Graph / Twitter cards so a shared link
       unfurls with a title, summary and image instead of a bare URL. -#}
   {% set on_zh = page and page.url and page.url.startswith("zh/") %}
-  {% set meta_title = config.site_name if not page or page.is_homepage or not page.title else page.title ~ " - " ~ config.site_name %}
+  {#- meta.title first: the home pages are titled "Home" in the nav (the tab
+      row), which is not what a shared link should be called. -#}
+  {% set page_title = (page.meta.title if page and page.meta and page.meta.title else page.title) if page else "" %}
+  {% set meta_title = config.site_name if not page or page.is_homepage or not page_title else page_title ~ " - " ~ config.site_name %}
   {% set meta_desc = (page.meta.description if page and page.meta and page.meta.description else config.site_description) | striptags | trim %}
   {% set og_image = config.site_url ~ "assets/og-image.png" %}
   <link rel="icon" type="image/png" sizes="32x32" href="{{ 'assets/favicon-32.png' | url }}">
@@ -70,24 +73,13 @@
 {% block scripts %}
   {{ super() }}
   <script>
-    // Add home button and set build date after page loads
+    // The header's release pill. Home is the logo, the site title and the
+    // first tab; a fourth "Home" link here cost a phone the site title.
     function initCustomElements() {
-      // Add home button if not already present
       var header = document.querySelector(".md-header__inner");
-      if (header && !header.querySelector(".md-header__home-btn")) {
-        var homeBtn = document.createElement("a");
-        homeBtn.href = "{{ config.site_url }}";
-        homeBtn.className = "md-header__home-btn";
-        homeBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1rem;height:1rem"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg><span>Home</span>';
-
-        var title = header.querySelector(".md-header__title");
-        if (title && title.parentNode) {
-          title.parentNode.insertBefore(homeBtn, title.nextSibling);
-        }
-      }
 
       // Release pill (config.extra.release, scripts/mkdocs_release_hook.py),
-      // after the home button; links to the commit the site was built from.
+      // after the title; links to the commit the site was built from.
       var release = {{ (config.extra.release or {}) | tojson }};
       if (header && release.version && !header.querySelector(".md-header__release")) {
         var pill = document.createElement(release.commit_url ? "a" : "span");
@@ -97,7 +89,7 @@
           pill.href = release.commit_url;
           pill.title = "Release v" + release.version + " · commit " + release.commit;
         }
-        var anchor = header.querySelector(".md-header__home-btn") || header.querySelector(".md-header__title");
+        var anchor = header.querySelector(".md-header__title");
         if (anchor && anchor.parentNode) {
           anchor.parentNode.insertBefore(pill, anchor.nextSibling);
         }
@@ -159,11 +151,9 @@
 {% block footer %}
   {{ super() }}
   <div class="md-footer__build-info">
-    <span>Build: __BUILD_DATE__</span>
-    <span style="margin: 0 0.5rem;">|</span>
     {% set release = config.extra.release or {} %}
-    <span>v{{ release.version or "dev" }}{% if release.commit %} (<a href="{{ release.commit_url }}">{{ release.commit }}</a>){% endif %}</span>
-    <span style="margin: 0 0.5rem;">|</span>
-    <span>MkDocs Material</span>
+    <span>Built __BUILD_DATE__</span>
+    <span>v{{ release.version or "dev" }}{% if release.commit %} · <a href="{{ release.commit_url }}">{{ release.commit }}</a>{% endif %}</span>
+    <span>AI-generated research · not investment advice</span>
   </div>
 {% endblock %}

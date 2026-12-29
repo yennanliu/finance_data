@@ -318,6 +318,7 @@ LANG_TEXT = {
         "investor_day_desc": "Company presentations from investor days and analyst events",
         "presentations": "Presentations",
         "download_scripts": "Download Scripts",
+        "nav_home": "Home",
         "scripts_desc": "Python and Bash tools for batch-downloading SEC filings",
         # ── Price Data section ──
         "p_download": "📥 Download",
@@ -958,6 +959,7 @@ LANG_TEXT = {
         "investor_day_desc": "來自投資者日和分析師活動的公司簡報",
         "presentations": "簡報",
         "download_scripts": "下載腳本",
+        "nav_home": "首頁",
         "scripts_desc": "用於批量下載 SEC 文件的 Python 和 Bash 工具",
         # ── Price Data section ──
         "p_download": "📥 下載",
@@ -5389,7 +5391,10 @@ def build_nav_pages(lang: str = "en"):
     # Market Data pages existed but nothing on the site linked to them.
     # overrides/partials/tabs.html reads this subtree to build the ZH tab row.
     nav_sections = [
-        "  - index.md",
+        # Titled for the tab row only: untitled, the first tab repeated the
+        # site name that already sits beside the logo above it. The page's own
+        # front-matter title still names it in <title> and in shared links.
+        f"  - {t(lang, 'nav_home')}: index.md",
         "  - reports",
         "  - data",
         "  - market_news",

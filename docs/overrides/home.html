@@ -87,6 +87,12 @@
   text-wrap: balance;
 }
 .md-typeset .lp-page h2 { font-size: clamp(1.5rem, 3.4vw, 2.1rem) !important; line-height: 1.1 !important; }
+/* report.css marks a report's chapters with an accent segment under each h2
+   and a bar before each h3. Here those landed under the first word of every
+   band's headline and, on the centred ones, off at the left edge. */
+.md-typeset .lp-page h2::after,
+.md-typeset .lp-page h3::before { content: none; }
+.md-typeset .lp-page h3 { display: block; }
 
 .lp-band { position: relative; padding: clamp(3.5rem, 8vw, 5.5rem) 0; }
 
@@ -560,6 +566,8 @@
   transition: transform .2s var(--lp-ease);
 }
 .lp-feat[hidden] { display: none; }
+/* On the dark scheme the card is nearly the page colour; an edge keeps it a card. */
+[data-md-color-scheme="slate"] .lp-feat { box-shadow: 0 0 0 1px var(--fp-border-strong); }
 .lp-feat:hover { transform: translateY(-.2rem); }
 .lp-feat-top { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
 .lp-feat-tag { color: #9aa6b8; font-size: 0.7rem; }

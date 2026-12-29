@@ -597,9 +597,21 @@
   .md-typeset .hub-grid { grid-template-columns: 1fr; }
   .md-typeset .hub-filter { max-width: none; }
   .md-typeset .rmeta__backlabel { display: none; }
-  .md-typeset .rmeta__nav { width: 100%; }
-  .md-typeset .rmeta__step { flex: 1 1 0; justify-content: center; }
+  /* Older / newer share one row; wrapping stacked them into two full-width
+     pills that pushed the report itself below the fold. */
+  .md-typeset .rmeta__nav { width: 100%; flex-wrap: nowrap; }
+  .md-typeset .rmeta__step { flex: 1 1 0; justify-content: center; gap: 0.25rem; min-width: 0; padding: 0.35rem 0.3rem; font-size: 0.66rem; white-space: nowrap; overflow: hidden; }
+  .md-typeset .rmeta__chips { gap: 0.3rem; }
+  /* Which script produced the report is a detail for a wide screen. */
+  .md-typeset .rmeta__chip--dim { display: none; }
+  .crumbs { margin-bottom: 0.9rem; }
 }
+
+/* A generated page has no source in the repository to edit: the theme's
+   pencil button led to a 404 on GitHub. */
+.md-content__inner:has(> .hub-stats) > .md-content__button,
+.md-content__inner:has(> .tkhero) > .md-content__button,
+.md-content__inner:has(> .tabcue) > .md-content__button { display: none; }
 
 /* ===========================================================================
    Editorial pass (finlab.finance/en/blog)

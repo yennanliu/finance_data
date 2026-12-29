@@ -1240,6 +1240,18 @@ def test_en_nav_carries_the_zh_tree(monkeypatch, tmp_path):
     assert not nav.startswith("title:")
 
 
+def test_home_tab_is_titled_home_in_both_languages(monkeypatch, tmp_path):
+    """Untitled, the first tab takes the page's own title and repeats the site
+    name that already sits beside the logo directly above it."""
+    monkeypatch.setattr(bd, "DOCS", tmp_path / "docs")
+    monkeypatch.setattr(bd, "DOCS_ZH", tmp_path / "docs" / "zh")
+    monkeypatch.setattr(bd, "ROOT", tmp_path)
+    bd.build_nav_pages(lang="en")
+    bd.build_nav_pages(lang="zh")
+    assert f"  - {bd.t('en', 'nav_home')}: index.md\n" in (tmp_path / "docs" / ".pages").read_text(encoding="utf-8")
+    assert f"  - {bd.t('zh', 'nav_home')}: index.md\n" in (tmp_path / "docs" / "zh" / ".pages").read_text(encoding="utf-8")
+
+
 def test_zh_nav_is_titled_and_does_not_nest_itself(monkeypatch, tmp_path):
     monkeypatch.setattr(bd, "DOCS_ZH", tmp_path / "docs" / "zh")
     monkeypatch.setattr(bd, "ROOT", tmp_path)
