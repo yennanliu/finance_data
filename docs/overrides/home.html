@@ -185,6 +185,9 @@
   margin-bottom: 1.1rem !important;
   animation-delay: .16s;
 }
+/* Chinese breaks between any two characters, which split 研究 across lines;
+   keep-all leaves only the break after the comma. Sized so that clause fits. */
+.md-typeset .lp-page[lang="zh-Hant"] .lp-hero-title { font-size: clamp(1.6rem, 4vw, 2.7rem) !important; line-height: 1.18 !important; word-break: keep-all; overflow-wrap: anywhere; }
 .lp-hero-sub { max-width: 25rem; color: var(--fp-text-secondary); font-size: clamp(0.85rem, 1.5vw, 0.95rem); font-weight: 300; line-height: 1.65; margin-bottom: 1.8rem !important; animation-delay: .28s; }
 
 /* The terminal — a macOS Terminal window running the repo's real CLI.
@@ -852,8 +855,8 @@
 }
 @media (max-width: 40rem) {
   /* Three figures stay on one row; their labels may wrap under them. */
-  .md-typeset .lp-page .lp-hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
-  .md-typeset .lp-page .lp-hero-stats dd { font-size: 1.05rem; }
+  .md-typeset .lp-page .lp-hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; align-items: end; }
+  .md-typeset .lp-page .lp-hero-stats dd { font-size: 0.95rem; white-space: nowrap; }
   .md-typeset .lp-page .lp-hero-stats dt { font-size: 0.58rem; line-height: 1.35; }
   .lp-term-title { display: none; }
   .lp-step { grid-template-columns: 1.1em 8em minmax(0, 1fr); }
