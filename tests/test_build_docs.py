@@ -1240,6 +1240,92 @@ def test_en_nav_carries_the_zh_tree(monkeypatch, tmp_path):
     assert not nav.startswith("title:")
 
 
+# ── report verdict strip ──────────────────────────────────────────────────────
+
+FUND_FIELDS = {"rating": "強烈買入", "price": "141.85", "price_date": "2026-12-28",
+               "fair_value": "277.14", "mos_recomputed_pct": "48.8", "score": "8.5"}
+TECH_FIELDS = {"signal": "bearish", "price": "141.85", "score": "33",
+               "levels": "R1 171.23; R2 188.92; R3 193.17; S1 124.30; S2 118.25"}
+
+
+def test_verdict_strip_quotes_a_fundamental_reports_front_matter():
+    html = bd.report_verdict_block(FUND_FIELDS, "en")
+    assert 'rverdict__v is-up">Strong buy<' in html
+    # Quoted as written: nothing here is recomputed from price and fair value.
+    for figure in ("141.85", "2026-12-28", "277.14", "48.8%", "8.5"):
+        assert figure in html
+    assert bd.t("en", "verdict_of").format(n=10) in html
+
+
+def test_verdict_strip_reads_the_nearest_levels_of_a_technical_report():
+    html = bd.report_verdict_block(TECH_FIELDS, "en")
+    assert 'rverdict__v is-down">bearish<' in html
+    assert ">124.30<" in html and ">171.23<" in html
+    assert "188.92" not in html and "118.25" not in html
+    assert bd.t("en", "verdict_of").format(n=100) in html
+
+
+def test_verdict_strip_tones_only_a_directional_verdict():
+    assert "is-down" in bd.report_verdict_block({"rating": "賣出"}, "en")
+    hold = bd.report_verdict_block({"rating": "持有"}, "en")
+    assert "is-up" not in hold and "is-down" not in hold
+    assert "is-down" in bd.report_verdict_block({**FUND_FIELDS, "mos_recomputed_pct": "-12.5"}, "en")
+
+
+def test_verdict_strip_is_absent_without_a_verdict():
+    """Market news, funds rated N/A and older reports carry neither field; a
+    strip of price alone would be a verdict strip with no verdict."""
+    assert bd.report_verdict_block({"price": "10.00"}, "en") == ""
+    assert bd.report_verdict_block({"rating": "N/A", "price": "10.00"}, "en") == ""
+    assert bd.report_verdict_block({"signal": "sideways"}, "en") == ""
+
+
+def test_verdict_strip_skips_missing_figures():
+    html = bd.report_verdict_block({"rating": "買入", "fair_value": "N/A"}, "zh")
+    assert html.count("rverdict__tile") == 1
+    assert bd.t("zh", "rating_buy") in html
+
+
+# ── hub card sparkline ───────────────────────────────────────────────────────
+
+def _bars(closes):
+    return [{"close": c} for c in closes]
+
+
+def test_sparkline_plots_only_the_last_window_and_tones_by_its_direction(monkeypatch):
+    closes = [999.0] * 10 + [float(i) for i in range(1, bd.SPARK_BARS + 1)]
+    monkeypatch.setattr(bd, "store_bars", lambda key: _bars(closes))
+    svg = bd.sparkline_svg("nvda", "en")
+    assert 'class="hub-spark is-up"' in svg
+    line = svg.split('<polyline class="hub-spark__line" points="')[1].split('"')[0].split()
+    assert len(line) == bd.SPARK_BARS
+    # Lowest close sits on the bottom padding, highest on the top one.
+    assert line[0].endswith(f",{bd.SPARK_H - 2:.1f}") and line[-1].endswith(",2.0")
+    monkeypatch.setattr(bd, "store_bars", lambda key: _bars(closes[:10] + closes[:9:-1]))
+    assert 'class="hub-spark is-down"' in bd.sparkline_svg("nvda", "en")
+
+
+def test_sparkline_survives_a_flat_or_missing_series(monkeypatch):
+    monkeypatch.setattr(bd, "store_bars", lambda key: _bars([5.0, 5.0, 5.0]))
+    assert "NaN" not in bd.sparkline_svg("x", "en") and "hub-spark" in bd.sparkline_svg("x", "en")
+    monkeypatch.setattr(bd, "store_bars", lambda key: _bars([5.0]))
+    assert bd.sparkline_svg("x", "en") == ""
+    monkeypatch.setattr(bd, "store_bars", lambda key: [])
+    assert bd.sparkline_svg("x", "en") == ""
+
+
+def test_home_tab_is_titled_home_in_both_languages(monkeypatch, tmp_path):
+    """Untitled, the first tab takes the page's own title and repeats the site
+    name that already sits beside the logo directly above it."""
+    monkeypatch.setattr(bd, "DOCS", tmp_path / "docs")
+    monkeypatch.setattr(bd, "DOCS_ZH", tmp_path / "docs" / "zh")
+    monkeypatch.setattr(bd, "ROOT", tmp_path)
+    bd.build_nav_pages(lang="en")
+    bd.build_nav_pages(lang="zh")
+    assert f"  - {bd.t('en', 'nav_home')}: index.md\n" in (tmp_path / "docs" / ".pages").read_text(encoding="utf-8")
+    assert f"  - {bd.t('zh', 'nav_home')}: index.md\n" in (tmp_path / "docs" / "zh" / ".pages").read_text(encoding="utf-8")
+
+
 def test_zh_nav_is_titled_and_does_not_nest_itself(monkeypatch, tmp_path):
     monkeypatch.setattr(bd, "DOCS_ZH", tmp_path / "docs" / "zh")
     monkeypatch.setattr(bd, "ROOT", tmp_path)

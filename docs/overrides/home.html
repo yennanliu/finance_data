@@ -87,6 +87,12 @@
   text-wrap: balance;
 }
 .md-typeset .lp-page h2 { font-size: clamp(1.5rem, 3.4vw, 2.1rem) !important; line-height: 1.1 !important; }
+/* report.css marks a report's chapters with an accent segment under each h2
+   and a bar before each h3. Here those landed under the first word of every
+   band's headline and, on the centred ones, off at the left edge. */
+.md-typeset .lp-page h2::after,
+.md-typeset .lp-page h3::before { content: none; }
+.md-typeset .lp-page h3 { display: block; }
 
 .lp-band { position: relative; padding: clamp(3.5rem, 8vw, 5.5rem) 0; }
 
@@ -135,18 +141,17 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-height: min(86vh, 46rem);
+  min-height: min(82vh, 44rem);
   padding: 0 1.2rem;
   overflow: hidden;
-  text-align: center;
 }
 .lp-hero::before { content: ""; flex-grow: 1; }
 .lp-hero-ambient {
   position: absolute;
   top: 50%;
-  left: 50%;
-  width: 34rem;
-  height: 34rem;
+  left: 72%;
+  width: 38rem;
+  height: 38rem;
   border-radius: 50%;
   background: radial-gradient(closest-side, var(--fp-bg-raised), transparent);
   filter: blur(40px);
@@ -157,26 +162,39 @@
 [data-md-color-scheme="default"] .lp-hero-ambient { background: radial-gradient(closest-side, rgba(229, 231, 235, .8), transparent); }
 @keyframes lp-breathe { to { transform: translate(-50%, -50%) scale(1.06); } }
 
-.lp-hero-inner { position: relative; z-index: 1; width: min(100%, 44rem); }
+/* Copy on the left, the terminal on the right; one centred column below 60rem. */
+.lp-hero-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(1.6rem, 4vw, 3.4rem);
+  align-items: center;
+  width: min(100%, 64rem);
+  padding: 2.2rem 0 0.6rem;
+}
 
 .lp-in { opacity: 0; transform: translateY(14px); filter: blur(5px); animation: lp-copy-in .62s var(--lp-expo) forwards; }
 @keyframes lp-copy-in { to { opacity: 1; transform: none; filter: none; } }
 
 .lp-hero-kicker { color: var(--fp-text-secondary); font-size: 0.75rem; margin-bottom: 0.6rem !important; animation-delay: .08s; }
 .md-typeset .lp-page .lp-hero-title {
-  font-size: clamp(1.8rem, 4.6vw, 2.6rem) !important;
-  line-height: 1.12 !important;
-  letter-spacing: -0.03em !important;
-  margin-bottom: 0.9rem !important;
+  font-size: clamp(1.9rem, 4.3vw, 3.1rem) !important;
+  line-height: 1.06 !important;
+  letter-spacing: -0.038em !important;
+  margin-bottom: 1.1rem !important;
   animation-delay: .16s;
 }
-.lp-hero-sub { color: var(--fp-text-secondary); font-size: clamp(0.85rem, 1.6vw, 1rem); font-weight: 300; line-height: 1.6; margin-bottom: 2rem !important; animation-delay: .28s; }
+/* Chinese breaks between any two characters, which split 研究 across lines;
+   keep-all leaves only the break after the comma. Sized so that clause fits. */
+.md-typeset .lp-page[lang="zh-Hant"] .lp-hero-title { font-size: clamp(1.6rem, 4vw, 2.7rem) !important; line-height: 1.18 !important; word-break: keep-all; overflow-wrap: anywhere; }
+.lp-hero-sub { max-width: 25rem; color: var(--fp-text-secondary); font-size: clamp(0.85rem, 1.5vw, 0.95rem); font-weight: 300; line-height: 1.65; margin-bottom: 1.8rem !important; animation-delay: .28s; }
 
 /* The terminal — a macOS Terminal window running the repo's real CLI.
    Always dark, like Terminal's default profile, in both site schemes. */
 .lp-term {
-  width: min(100%, 37rem);
-  margin: 0 auto 2.2rem;
+  width: 100%;
+  margin: 0;
   border-radius: 0.7rem;
   overflow: hidden;
   text-align: left;
@@ -248,7 +266,60 @@
 }
 @keyframes lp-blink { 50% { opacity: 0; } }
 
-.lp-hero-action { animation-delay: 1.1s; }
+.lp-hero-action { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.4rem; animation-delay: .4s; }
+
+/* Headline figures under the call to action, from hub.json (stats). */
+.md-typeset .lp-page .lp-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.2rem;
+  margin: 2rem 0 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--fp-border);
+  animation-delay: .52s;
+}
+.lp-hero-stats[hidden] { display: none !important; }
+.md-typeset .lp-page .lp-hero-stats dt { color: var(--fp-text-muted); font-size: 0.64rem; font-weight: 400; }
+.md-typeset .lp-page .lp-hero-stats dd {
+  margin: 0.15rem 0 0;
+  color: var(--fp-text);
+  font-family: var(--fp-font-display);
+  font-size: 1.35rem;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── 0. Ticker tape — every covered ticker's last close and 1-day change ───
+   Filled from hub.json (tape); the list is written twice so the track can loop
+   by sliding exactly half its width. Hovering or tabbing into it pauses it. */
+.lp-tape {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--fp-border);
+  background: var(--fp-bg-card);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 3.5rem, #000 calc(100% - 3.5rem), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 3.5rem, #000 calc(100% - 3.5rem), transparent);
+}
+.lp-tape[hidden] { display: none; }
+.lp-tape-track { display: flex; width: max-content; animation: lp-tape var(--lp-tape-s, 90s) linear infinite; }
+.lp-tape:hover .lp-tape-track, .lp-tape:focus-within .lp-tape-track { animation-play-state: paused; }
+@keyframes lp-tape { to { transform: translateX(-50%); } }
+.lp-tape a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.5rem 1.05rem;
+  color: var(--fp-text-secondary) !important;
+  font-size: 0.64rem;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: background .15s;
+}
+.lp-tape a:hover { background: var(--fp-bg-raised); }
+.lp-tape a b { color: var(--fp-text); font-family: var(--fp-font-display); font-weight: 500; letter-spacing: 0.01em; }
 .lp-scroll {
   position: relative;
   z-index: 1;
@@ -257,7 +328,7 @@
   justify-content: center;
   width: 1.6rem;
   height: 2.8rem;
-  margin: 0.6rem 0 1.4rem;
+  margin: 0.2rem 0 1.2rem;
   color: var(--fp-text-muted) !important;
   animation: lp-cue 2.8s var(--lp-ease) 1.6s infinite;
 }
@@ -560,6 +631,8 @@
   transition: transform .2s var(--lp-ease);
 }
 .lp-feat[hidden] { display: none; }
+/* On the dark scheme the card is nearly the page colour; an edge keeps it a card. */
+[data-md-color-scheme="slate"] .lp-feat { box-shadow: 0 0 0 1px var(--fp-border-strong); }
 .lp-feat:hover { transform: translateY(-.2rem); }
 .lp-feat-top { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
 .lp-feat-tag { color: #9aa6b8; font-size: 0.7rem; }
@@ -773,10 +846,18 @@
 
 /* ─── Responsive ─── */
 @media (max-width: 60rem) {
+  .lp-hero-inner { grid-template-columns: 1fr; width: min(100%, 37rem); padding-top: 2.6rem; text-align: center; }
+  .lp-hero-sub { margin-left: auto; margin-right: auto; }
+  .lp-hero-action, .md-typeset .lp-page .lp-hero-stats { justify-content: center; }
+  .lp-term { text-align: left; }
   .lp-show-grid, .lp-data-grid, .lp-res-grid, .lp-run-shell, .lp-wheel-grid, .lp-watch-grid { grid-template-columns: 1fr; }
   .lp-ggrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 40rem) {
+  /* Three figures stay on one row; their labels may wrap under them. */
+  .md-typeset .lp-page .lp-hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; align-items: end; }
+  .md-typeset .lp-page .lp-hero-stats dd { font-size: 0.95rem; white-space: nowrap; }
+  .md-typeset .lp-page .lp-hero-stats dt { font-size: 0.58rem; line-height: 1.35; }
   .lp-term-title { display: none; }
   .lp-step { grid-template-columns: 1.1em 8em minmax(0, 1fr); }
   .lp-wrap { padding: 0 0.8rem; }
@@ -796,6 +877,9 @@
 @media (prefers-reduced-motion: reduce) {
   .lp-in { animation: none !important; opacity: 1; transform: none; filter: none; }
   .lp-hero-ambient, .lp-scroll, .lp-cursor { animation: none !important; }
+  /* No marquee: the tape becomes a strip the reader scrolls by hand. */
+  .lp-tape { overflow-x: auto; }
+  .lp-tape-track { animation: none !important; }
   /* The pulse bubbles and breadth bar would otherwise glide on every tab
      change, and the wheel's centre would cross-fade. */
   .lp-seg-arc, .lp-dot, .lp-swarm, .lp-breadth-bar i, .lp-tip, .lp-core > *, .lp-chapter { transition: none !important; }
@@ -818,6 +902,8 @@
     "t_pub": "publish",
     "t_saved": "saved",
     "cta": "Read today's reports",
+    "tape_label": "Last close and 1-day change for every covered ticker",
+    "hero_latest": "Latest report day",
     "scroll": "Scroll down for more",
     "watch_kick": "Watch",
     "watch_h": "From SEC filing to published report, in a minute",
@@ -928,6 +1014,8 @@
     "t_pub": "發布",
     "t_saved": "已存",
     "cta": "閱讀今日報告",
+    "tape_label": "所有涵蓋標的的最新收盤價與單日漲跌",
+    "hero_latest": "最新報告日",
     "scroll": "向下捲動查看更多",
     "watch_kick": "影片",
     "watch_h": "一分鐘看完：從 SEC 文件到發布報告",
@@ -1039,13 +1127,29 @@
      data-hub-labels='{{ C.labels | tojson }}'
      data-hub-copy='{{ {"t_fetch": C.t_fetch, "t_write": C.t_write, "t_pub": C.t_pub, "t_saved": C.t_saved, "copied": C.copied, "copy": C.copy_btn} | tojson }}'>
 
+  <!-- ── 0. Ticker tape ── -->
+  <nav class="lp-tape" aria-label="{{ C.tape_label }}" data-hub-tape hidden>
+    <div class="lp-tape-track" data-tape-track></div>
+  </nav>
+
   <!-- ── 1. Hero ── -->
   <section class="lp-hero">
     <div class="lp-hero-ambient" aria-hidden="true"></div>
     <div class="lp-hero-inner">
-      <p class="lp-hero-kicker lp-in">{{ C.kicker }}</p>
-      <h1 class="lp-hero-title lp-in">{{ C.title }}</h1>
-      <p class="lp-hero-sub lp-in">{{ C.sub }}</p>
+      <div class="lp-hero-copy">
+        <p class="lp-hero-kicker lp-in">{{ C.kicker }}</p>
+        <h1 class="lp-hero-title lp-in">{{ C.title }}</h1>
+        <p class="lp-hero-sub lp-in">{{ C.sub }}</p>
+        <div class="lp-hero-action lp-in">
+          <a class="lp-btn lp-btn--lg" href="reports/">{{ C.cta }} <span class="lp-arr" aria-hidden="true">→</span></a>
+          <a class="lp-link" href="data/">{{ C.data_cta }} <span class="lp-arr" aria-hidden="true">→</span></a>
+        </div>
+        <dl class="lp-hero-stats lp-in" data-hub-stats hidden>
+          <div><dt>{{ C.g_tickers }}</dt><dd data-hub-num="tickers">—</dd></div>
+          <div><dt>{{ C.g_reports }}</dt><dd data-hub-num="reports">—</dd></div>
+          <div><dt>{{ C.hero_latest }}</dt><dd data-hub-num="latest_day">—</dd></div>
+        </dl>
+      </div>
 
       {#- Static session: the generic command with neutral output. With data it
           is re-run for the featured report (ticker, type, model, date, figures). -#}
@@ -1061,10 +1165,6 @@
           <div class="lp-tl lp-step"><span class="lp-ok">✓</span><span>{{ C.t_pub }}</span><span class="lp-dim">GitHub Pages</span></div>
           <div class="lp-tl"><span class="lp-ps">you@research-hub</span> <span class="lp-path">~/finance_data</span> <span class="lp-pr">%</span> <span class="lp-cursor"></span></div>
         </div>
-      </div>
-
-      <div class="lp-hero-action lp-in">
-        <a class="lp-btn lp-btn--lg" href="reports/">{{ C.cta }} <span class="lp-arr" aria-hidden="true">→</span></a>
       </div>
     </div>
     <div class="lp-hero-foot">
@@ -1794,6 +1894,21 @@
         });
         var days = $("[data-hub-days]");
         if (days && d.retention_days != null) days.textContent = d.retention_days;
+        var hs = $("[data-hub-stats]");
+        if (hs && stats.tickers != null) hs.hidden = false;
+
+        // 0. the ticker tape — last close and 1-day change, as hub.json gives them
+        var tp = $("[data-hub-tape]"), track = tp && $("[data-tape-track]", tp);
+        if (track && d.tape && d.tape.length) {
+          var items = d.tape.map(function (t) {
+            return '<a href="' + esc(base + t.href) + '"><b>' + esc(t.sym) + '</b><span>' + esc(t.px) +
+              '</span><span class="' + tone(t.chg) + '">' + pct(t.chg) + '</span></a>';
+          }).join("");
+          // The second copy only exists to make the loop seamless.
+          track.innerHTML = items + (reduce ? "" : items.replace(/<a /g, '<a tabindex="-1" aria-hidden="true" '));
+          track.style.setProperty("--lp-tape-s", Math.max(45, d.tape.length * 2.6) + "s");
+          tp.hidden = false;
+        }
 
         // 1. the terminal — re-run the CLI for the featured report
         var term = $("[data-hub-term]");

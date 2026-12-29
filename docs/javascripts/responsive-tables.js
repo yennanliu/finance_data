@@ -22,8 +22,9 @@
     });
   }
 
-  // Tag figure columns so report.css can right-align them, and mark cells that
-  // open with an explicit sign. Text inspection only — nothing is computed.
+  // Tag figure columns so report.css can right-align them, mark cells that
+  // open with an explicit sign, and mark short first-column labels. Text
+  // inspection only — nothing is computed.
   // A column counts as figures when at least 60% of its non-empty body cells
   // read as a number with an optional sign, currency, unit or trailing note.
   const NUM = /^[~≈≥≤<>]?\s*[+\-−]?\s*(?:US\$|NT\$|[$¥€£])?\s*\d[\d,]*(?:\.\d+)?\s*(?:%|x|X|倍|B|M|K|bp|bps|pp|億|萬|元)?(?:\s*[(（][^)）]{0,24}[)）])?$/;
@@ -40,6 +41,11 @@
       table.dataset.figures = '1';
       const rows = Array.from(table.tBodies[0] ? table.tBodies[0].rows : []);
       if (!rows.length) return;
+      // A short row label keeps to one line (report.css `.is-label`).
+      rows.forEach(r => {
+        const first = r.cells[0];
+        if (first && Array.from(first.textContent.trim()).length <= 12) first.classList.add('is-label');
+      });
       const cols = Math.max(...rows.map(r => r.cells.length));
       for (let c = 1; c < cols; c++) {           // column 0 names the row
         let filled = 0, nums = 0;

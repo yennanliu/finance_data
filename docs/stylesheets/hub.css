@@ -597,9 +597,87 @@
   .md-typeset .hub-grid { grid-template-columns: 1fr; }
   .md-typeset .hub-filter { max-width: none; }
   .md-typeset .rmeta__backlabel { display: none; }
-  .md-typeset .rmeta__nav { width: 100%; }
-  .md-typeset .rmeta__step { flex: 1 1 0; justify-content: center; }
+  /* Older / newer share one row; wrapping stacked them into two full-width
+     pills that pushed the report itself below the fold. */
+  .md-typeset .rmeta__nav { width: 100%; flex-wrap: nowrap; }
+  .md-typeset .rmeta__step { flex: 1 1 0; justify-content: center; gap: 0.25rem; min-width: 0; padding: 0.35rem 0.3rem; font-size: 0.66rem; white-space: nowrap; overflow: hidden; }
+  .md-typeset .rmeta__chips { gap: 0.3rem; }
+  /* Which script produced the report is a detail for a wide screen. */
+  .md-typeset .rmeta__chip--dim { display: none; }
+  .crumbs { margin-bottom: 0.9rem; }
 }
+
+/* ── price sparkline on a ticker card ─────────────────────────────────────────
+   A static SVG from build_docs.sparkline_svg(): every point is computed in
+   Python and the viewBox is stretched to the card's width, so the stroke is
+   kept at a constant width rather than scaled with it. */
+.md-typeset .hub-spark {
+  display: block;
+  width: 100%;
+  height: 2.1rem;
+  margin: 0.05rem 0 0.1rem;
+  overflow: visible;
+  color: var(--fp-text-muted);
+}
+.md-typeset .hub-spark.is-up { color: var(--fp-green); }
+.md-typeset .hub-spark.is-down { color: var(--fp-red); }
+.md-typeset .hub-spark__line {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.md-typeset .hub-spark__area { fill: currentcolor; opacity: 0.08; }
+
+/* ── report verdict strip ─────────────────────────────────────────────────────
+   build_docs.report_verdict_block(): the rating or signal and the figures it
+   rests on, quoted from front matter. Tiles carry their own hairlines so a
+   short last row on a phone leaves no grey cell behind. */
+.md-typeset .rverdict {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.6rem, 1fr));
+  gap: 1px;
+  margin-top: 0.9rem;
+  border: 1px solid var(--fp-border);
+  border-radius: var(--fp-radius-sm);
+  overflow: hidden;
+  background: var(--fp-bg-raised);
+}
+.md-typeset .rverdict__tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+  padding: 0.7rem 0.9rem 0.75rem;
+  background: var(--fp-bg-raised);
+  box-shadow: 1px 0 0 var(--fp-border), 0 1px 0 var(--fp-border);
+}
+.md-typeset .rverdict__k { font-size: 0.64rem; color: var(--fp-text-muted); }
+.md-typeset .rverdict__v {
+  font-family: var(--fp-font-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--fp-text);
+  font-variant-numeric: tabular-nums;
+}
+.md-typeset .rverdict__v.is-up { color: var(--fp-green); }
+.md-typeset .rverdict__v.is-down { color: var(--fp-red); }
+.md-typeset .rverdict__s { font-size: 0.62rem; color: var(--fp-text-muted); font-variant-numeric: tabular-nums; }
+/* The verdict itself: heavier, and its tile takes a wash of its own tone. */
+.md-typeset .rverdict__tile.is-lead { background: var(--fp-bg-card); }
+.md-typeset .rverdict__tile.is-lead .rverdict__v { font-weight: 500; text-transform: capitalize; }
+.md-typeset .rverdict__tile.is-lead:has(.is-up) { background: color-mix(in srgb, var(--fp-green) 9%, var(--fp-bg-card)); }
+.md-typeset .rverdict__tile.is-lead:has(.is-down) { background: color-mix(in srgb, var(--fp-red) 8%, var(--fp-bg-card)); }
+
+/* A generated page has no source in the repository to edit: the theme's
+   pencil button led to a 404 on GitHub. */
+.md-content__inner:has(> .hub-stats) > .md-content__button,
+.md-content__inner:has(> .tkhero) > .md-content__button,
+.md-content__inner:has(> .tabcue) > .md-content__button { display: none; }
 
 /* ===========================================================================
    Editorial pass (finlab.finance/en/blog)

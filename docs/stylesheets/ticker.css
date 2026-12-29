@@ -358,3 +358,15 @@
   font-weight: 300;
   letter-spacing: -0.03em;
 }
+
+/* The TTM row on a wide screen: every tile on one line, however many there
+   are. auto-fit packed six and left the seventh alone on a second row. */
+@media screen and (min-width: 60em) {
+  .md-typeset .tkstats--fin {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  .md-typeset .tkstats--fin .tkstat { padding: 0.6rem 0.65rem 0.65rem; }
+  .md-typeset .tkstats--fin .tkstat__v { font-size: 1rem; }
+}

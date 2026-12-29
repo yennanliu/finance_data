@@ -29,7 +29,7 @@
 .md-typeset p { margin: 0 0 1em; }
 
 .md-content__inner {
-  padding-top: 2rem !important;
+  padding-top: 1.2rem !important;
   padding-bottom: 5rem !important;
 }
 
@@ -195,6 +195,14 @@
   margin: 1.4rem 0;
 }
 .md-typeset .md-table-scroll { margin: 0; border-radius: 0.75rem; }
+/* Material shrink-wraps a table to its content (`display: inline-block`), so
+   consecutive tables in one chapter ended at three different right edges.
+   Every table fills the column; a wider one still scrolls inside its wrap. */
+.md-typeset .md-typeset__table { display: block; width: 100%; }
+/* Our own scroll wrap can reach a table before Material's wrapper does, and
+   an unwrapped Material table is `inline-block`: its border box stretched
+   while its rows stayed content-wide. Inside the wrap it is always a table. */
+.md-typeset .md-table-scroll > table:not([class]) { display: table; }
 /* Material wraps every table in .md-typeset__scrollwrap, which carries the
    vertical rhythm; the inner wrappers add none of their own. */
 .md-typeset .md-typeset__scrollwrap { margin-top: 1.2rem; margin-bottom: 1.4rem; }
@@ -234,6 +242,9 @@
   color: var(--fp-text);
   font-weight: 500;
 }
+/* A short row label (tagged by responsive-tables.js) stays on one line, so
+   "投資論點 ①" does not drop its numeral under the words. */
+.md-typeset table:not([class]) td.is-label { white-space: nowrap; }
 .md-typeset table:not([class]) td strong { color: var(--fp-text); font-weight: 600; }
 
 /* Figure columns (tagged by responsive-tables.js). !important because
@@ -263,6 +274,8 @@
 /* ── small screens ───────────────────────────────────────────────────────── */
 
 @media (max-width: 768px) {
+  /* A phone opened every page on a third of a screen of empty paper. */
+  .md-content__inner { padding-top: 0.4rem !important; }
   .md-typeset { font-size: 0.8rem; line-height: 1.8; }
   .md-typeset h1 { font-size: 1.35rem !important; }
   .md-typeset h2 { font-size: 1.12rem !important; margin-top: 2.1rem !important; }
