@@ -77,7 +77,10 @@ which keeps the site's numbers testable in pytest. See
 - **Section indexes** (`docs/reports/`, `docs/market_news/`): a stats strip
   (`hub_stats_block`), a one-line disclaimer, a filter box and a **card grid**
   (`hub_card`), all static HTML. `docs/javascripts/hub.js` only toggles `hidden`
-  on cards. Each card's badge opens the newest report of that type.
+  on cards. Each card's badge opens the newest report of that type. A report
+  card also carries a sparkline of the last `SPARK_BARS` closes
+  (`sparkline_svg()`), a static SVG with every point computed in Python and
+  toned by whether the window ended above or below where it began.
 - **Ticker index** (`docs/reports/<ticker>/`) opens with a **hero**
   (`ticker_hero_block()`) before the candlestick chart:
   - identity chips: ticker, sector, report count per type, and a warning chip
@@ -100,6 +103,13 @@ which keeps the site's numbers testable in pytest. See
   directory URL (`../`, `../<stem>/`); MkDocs rewrites Markdown links, never raw
   ones. `copy_file(..., meta_block=...)` swaps it in. Without a meta block the
   table is still emitted, and tests pin both.
+
+  Under the chips sits a **verdict strip** (`report_verdict_block`): the
+  `rating` (fundamental) or `signal` (technical) with the figures it rests on:
+  `price`, `fair_value`, `mos_recomputed_pct`, `score`, and the `S1` / `R1`
+  entries of `levels`. Every value is quoted from front matter as text; none
+  is recomputed. A report with neither a rating nor a signal gets no strip,
+  and a field that is missing or `N/A` gets no tile.
 - **Equations.** Reports write worked maths as `$$ … $$` and inline `$ … $`
   LaTeX (about 6,500 spans in 330 reports). Before 2026-10-30 nothing rendered
   it, so pages showed raw `\frac{…}`. `copy_file` runs `display_math()`, which
@@ -135,6 +145,8 @@ arrives, so a failed fetch shows nothing rather than stale numbers.
 
 | Section | Driven by |
 |---------|-----------|
+| **Ticker tape** — every priced ticker's last close and 1-day change, scrolling above the hero | Tape entries (`sym`, `px`, `chg`, `href`). The list is written twice so the loop is seamless; it pauses on hover and focus and does not move under `prefers-reduced-motion` |
+| **Hero figures** — tickers, reports, latest report day | `hub_payload()["stats"]`; hidden until the payload arrives |
 | **Terminal hero** — a macOS Terminal window running the real CLI (`python scripts/generate_analysis.py <TICKER> --analysis-type …`) | Re-runs for the featured report and prints its model, date, figures and link. Without data the static session stays |
 | **Market pulse** — a beeswarm of every priced ticker on a diverging return axis, with 1D / 1M / YTD / 1Y tabs | Tape entries carry `chg`, `chg_1m`, `ytd`, `chg_1y`. `hub_payload()["breadth"]` (`_breadth()`) supplies up/down/flat counts, best/worst, the axis half-width `span`, and `scale` |
 | **Analysis wheel** — the pipeline's twelve types | `hub_payload()["types"]` (`_type_counts()`), from `ANALYSIS_TYPES`, counting `.md` and `.html` reports in the retention window |

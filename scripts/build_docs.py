@@ -241,6 +241,23 @@ LANG_TEXT = {
         "verdict_conflict_title": "Latest fundamental rating: {rating} · latest technical signal: {signal} ({score}/100). Each report stands alone; read both.",
         "signal_bullish": "bullish",
         "signal_bearish": "bearish",
+        "signal_neutral": "neutral",
+        "rating_strong_buy": "Strong buy",
+        "rating_buy": "Buy",
+        "rating_hold": "Hold",
+        "rating_reduce": "Reduce",
+        "rating_sell": "Sell",
+        "verdict_label": "The report's verdict and the figures it was written against",
+        "verdict_rating": "Rating",
+        "verdict_signal": "Signal",
+        "verdict_price": "Price",
+        "verdict_fair": "Fair value",
+        "verdict_mos": "Margin of safety",
+        "verdict_score": "Score",
+        "verdict_of": "of {n}",
+        "verdict_support": "Support (S1)",
+        "verdict_resistance": "Resistance (R1)",
+        "hub_spark": "Last {n} closes",
         "last_updated": "Last updated",
         "last_built": "Last built",
         "sector": "Sector",
@@ -883,6 +900,23 @@ LANG_TEXT = {
         "verdict_conflict_title": "最新基本面評級：{rating}・最新技術面訊號：{signal}（{score}/100）。兩份報告各自獨立，請一併閱讀。",
         "signal_bullish": "偏多",
         "signal_bearish": "偏空",
+        "signal_neutral": "中性",
+        "rating_strong_buy": "強烈買入",
+        "rating_buy": "買入",
+        "rating_hold": "持有",
+        "rating_reduce": "減碼",
+        "rating_sell": "賣出",
+        "verdict_label": "報告結論與撰寫當下的數據",
+        "verdict_rating": "評級",
+        "verdict_signal": "訊號",
+        "verdict_price": "股價",
+        "verdict_fair": "合理價值",
+        "verdict_mos": "安全邊際",
+        "verdict_score": "評分",
+        "verdict_of": "滿分 {n}",
+        "verdict_support": "支撐 (S1)",
+        "verdict_resistance": "壓力 (R1)",
+        "hub_spark": "最近 {n} 個收盤價",
         "last_updated": "最後更新",
         "last_built": "最後建置",
         "sector": "產業",
@@ -2361,6 +2395,71 @@ def stale_notice(ticker: str, f: Path, lang: str) -> str:
     return f'  <p class="rmeta__stale" role="note">{_esc(text)}</p>'
 
 
+# ── Report verdict strip ─────────────────────────────────────────────────────
+# A fundamental report states its rating in §1 and again in §11; a technical one
+# buries its signal under the chart. Both are already in front matter, written
+# by the pipeline, so the page opens with them. Every figure here is quoted from
+# front matter as text: nothing is recomputed, and a field that is absent or
+# "N/A" simply has no tile.
+_RATING_KEYS = {"強烈買入": "strong_buy", "買入": "buy", "持有": "hold",
+                "減碼": "reduce", "賣出": "sell"}
+_SIGNALS = ("bullish", "bearish", "neutral")
+_LEVEL = re.compile(r"\b([RS]\d)\s+([0-9][0-9,]*(?:\.[0-9]+)?)")
+
+
+def _field(fields: dict, key: str) -> str:
+    """A front-matter value, or "" when it is missing or a stated blank."""
+    value = str(fields.get(key, "")).strip()
+    return "" if value.upper() in ("", "N/A", "NA", "NONE", "NULL") else value
+
+
+def report_verdict_block(fields: dict, lang: str) -> str:
+    """The verdict tiles for a dated report, or "" when front matter carries
+    neither a rating nor a signal (market news, older reports, funds)."""
+    rating, signal = _field(fields, "rating"), _field(fields, "signal")
+    tiles: "list[str]" = []
+
+    def tile(label: str, value: str, *, sub: str = "", tone: str = "", lead: bool = False) -> None:
+        tiles.append(
+            f'<div class="rverdict__tile{" is-lead" if lead else ""}">'
+            f'<span class="rverdict__k">{_esc(label)}</span>'
+            f'<span class="rverdict__v{tone}">{_esc(value)}</span>'
+            + (f'<span class="rverdict__s">{_esc(sub)}</span>' if sub else "")
+            + '</div>')
+
+    if rating in _RATING_KEYS:
+        tone = " is-up" if rating in _BUY_SIDE else " is-down" if rating in _SELL_SIDE else ""
+        tile(t(lang, "verdict_rating"), t(lang, f"rating_{_RATING_KEYS[rating]}"), tone=tone, lead=True)
+    elif signal in _SIGNALS:
+        tone = {"bullish": " is-up", "bearish": " is-down"}.get(signal, "")
+        tile(t(lang, "verdict_signal"), t(lang, f"signal_{signal}"), tone=tone, lead=True)
+    else:
+        return ""
+
+    if _field(fields, "price"):
+        tile(t(lang, "verdict_price"), _field(fields, "price"), sub=_field(fields, "price_date"))
+    if rating in _RATING_KEYS:
+        if _field(fields, "fair_value"):
+            tile(t(lang, "verdict_fair"), _field(fields, "fair_value"))
+        mos = _field(fields, "mos_recomputed_pct")
+        if mos:
+            tone = " is-down" if mos.startswith(("-", "−")) else " is-up"
+            tile(t(lang, "verdict_mos"), f"{mos}%", tone=tone)
+        if _field(fields, "score"):
+            tile(t(lang, "verdict_score"), _field(fields, "score"), sub=t(lang, "verdict_of").format(n=10))
+    else:
+        if _field(fields, "score"):
+            tile(t(lang, "verdict_score"), _field(fields, "score"), sub=t(lang, "verdict_of").format(n=100))
+        levels = dict(_LEVEL.findall(_field(fields, "levels")))
+        if levels.get("S1"):
+            tile(t(lang, "verdict_support"), levels["S1"])
+        if levels.get("R1"):
+            tile(t(lang, "verdict_resistance"), levels["R1"])
+
+    return (f'<div class="rverdict" role="group" aria-label="{_esc(t(lang, "verdict_label"))}">'
+            + "".join(tiles) + '</div>')
+
+
 def report_meta_block(ticker: str, meta: dict, f: Path, fields: dict, lang: str,
                       *, prev: "Path | None" = None, nxt: "Path | None" = None,
                       conflict: "dict | None" = None) -> str:
@@ -2412,6 +2511,7 @@ def report_meta_block(ticker: str, meta: dict, f: Path, fields: dict, lang: str,
         '    </div>',
         '  </div>',
         f'  <div class="rmeta__chips">{"".join(chips)}</div>',
+        *([verdict] if (verdict := report_verdict_block(fields, lang)) else []),
         *([stale_notice(ticker, f, lang)] if nxt is None else []),
         '</nav>',
     ])
@@ -2461,9 +2561,39 @@ def hub_filter_block(lang: str, count: int) -> str:
     ])
 
 
+SPARK_BARS = 60
+SPARK_W, SPARK_H = 120, 32
+
+
+def sparkline_svg(ticker: str, lang: str) -> str:
+    """The last ``SPARK_BARS`` closes from the price store as a static SVG
+    line, or "" for an unpriced ticker. Every coordinate is computed here; the
+    browser only paints it. The line is toned by whether the window's last
+    close is above or below its first."""
+    closes = [b["close"] for b in store_bars(ticker)[-SPARK_BARS:] if b.get("close") is not None]
+    if len(closes) < 2:
+        return ""
+    lo, hi = min(closes), max(closes)
+    span = (hi - lo) or 1.0
+    pad = 2.0
+    step = (SPARK_W - 2 * pad) / (len(closes) - 1)
+    pts = [(pad + i * step, pad + (SPARK_H - 2 * pad) * (1 - (c - lo) / span))
+           for i, c in enumerate(closes)]
+    line = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+    area = f"{pts[0][0]:.1f},{SPARK_H} {line} {pts[-1][0]:.1f},{SPARK_H}"
+    tone = _tone(closes[-1] - closes[0])
+    title = t(lang, "hub_spark").format(n=len(closes))
+    return (f'<svg class="hub-spark{tone}" viewBox="0 0 {SPARK_W} {SPARK_H}" '
+            f'preserveAspectRatio="none" role="img" aria-label="{_esc(title)}">'
+            f'<title>{_esc(title)}</title>'
+            f'<polygon class="hub-spark__area" points="{area}"/>'
+            f'<polyline class="hub-spark__line" points="{line}"/>'
+            '</svg>')
+
+
 def hub_card(*, href: str, flag: str, ticker: str, name: str, sector: str,
              badges: "list[tuple[str, str | None]]", latest: "str | None",
-             change: "float | None", lang: str) -> str:
+             change: "float | None", lang: str, spark: str = "") -> str:
     """One ticker card. `badges` are (label, href-or-None); a badge with a href
     opens the newest report of that type and sits above the card's own link."""
     tk = ticker.upper()
@@ -2483,6 +2613,8 @@ def hub_card(*, href: str, flag: str, ticker: str, name: str, sector: str,
         parts.append(f'<span class="hub-card__chg{_tone(change)}">{_signed_pct(change)}</span>')
     parts.append('</div>')
     parts.append(f'<div class="hub-card__sector">{_esc(sector)}</div>')
+    if spark:
+        parts.append(spark)
     parts.append('<div class="hub-card__foot"><span class="hub-card__badges">')
     for label, bhref in badges:
         if bhref:
@@ -3139,6 +3271,7 @@ def build_reports(lang: str = "en"):
             sector=meta["sector"], badges=badges,
             latest=newest_date.isoformat() if newest_date else None,
             change=_ticker_change(ticker), lang=lang,
+            spark=sparkline_svg(ticker, lang),
         ))
         index_totals["reports"] += len(md_files) + len(html_files)
         index_totals["types"].update(report_type_key(f) for f in md_files)
