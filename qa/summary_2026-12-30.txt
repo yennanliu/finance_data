@@ -1,0 +1,42 @@
+
+============================================================
+
+Recent — last 2 UTC days (2026-12-29, 2026-12-30)
+Total scanned : 124
+Bad reports   : 30  (24.2%)
+
+Issue breakdown:
+  DCF_GAP                 22  the computed DCF value is more than 50% away from the price: a reading to review, not an arithmetic error
+  DUPLICATE               13  same ticker+type+date with a -2 / -3 suffix
+  ARITHMETIC               1  a derived valuation (§8.8 total, MOS, DCF premium) does not recompute from the report's own figures
+  VALUATION_OVERRIDE       1  the §8.8 table is not the methods and weights the pipeline computed (front matter `valuation`)
+
+------------------------------------------------------------
+
+All scanned reports
+Total scanned : 2046
+Bad reports   : 471  (23.0%)
+
+Issue breakdown:
+  DCF_GAP                306  the computed DCF value is more than 50% away from the price: a reading to review, not an arithmetic error
+  DUPLICATE              146  same ticker+type+date with a -2 / -3 suffix
+  RR_MISMATCH             13  a stated R/R matches neither target from its own entry/stop
+  STALE_PRICE             11  a newer completed session existed before the report date
+  ARITHMETIC              10  a derived valuation (§8.8 total, MOS, DCF premium) does not recompute from the report's own figures
+  STORE_MISMATCH           8  the close the report was given is not the committed price store's close for that date
+  RR_TOO_LOW               8  a recommended strategy's reward/risk to T1 is below 1 : 1.5, or its T1 is the current price
+  VALUATION_OVERRIDE       6  the §8.8 table is not the methods and weights the pipeline computed (front matter `valuation`)
+
+Top 10 tickers by bad-report count:
+  ktos           33 / 62   bad
+  amd            32 / 61   bad
+  pltr           32 / 61   bad
+  tsla           32 / 61   bad
+  vst            32 / 61   bad
+  amzn           31 / 61   bad
+  mrvl           30 / 30   bad
+  sndk           30 / 30   bad
+  grab           25 / 61   bad
+  mu             14 / 31   bad
+
+CSV written → qa/bad_reports_2026-12-30.csv
